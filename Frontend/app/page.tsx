@@ -98,7 +98,7 @@ export default async function HomePage() {
           app.hero?.primaryCtaLabel &&
           !app.hero.primaryCtaLabel.toLowerCase().includes('download')
             ? app.hero.primaryCtaLabel
-            : 'Join via Livengage',
+            : 'Join as an Agent',
         heroImage: app.hero?.heroImage?.url ? { url: app.hero.heroImage.url } : undefined,
       },
       videoPreview: {

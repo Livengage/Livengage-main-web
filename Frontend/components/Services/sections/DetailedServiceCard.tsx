@@ -51,10 +51,10 @@ export function DetailedServiceCard({
   const normalizedFeatures = features || (rest as any).Features;
   const accent = accentMap[accentColor] || accentMap.primary;
 
-  // Sanitize links according to Task 9: no links to /join-us, /contact-us
-  let targetHref = href || '/become-a-host';
+  // Sanitize links: route fallback / legacy join links to Agent registration
+  let targetHref = href || '/become-an-agent';
   if (targetHref === '/join-us' || targetHref === '/contact-us' || targetHref.includes('google.com')) {
-    targetHref = '/become-a-host';
+    targetHref = '/become-an-agent';
   }
   if (targetHref === '/agent-onboarding') {
     targetHref = '/become-an-agent';

@@ -8,48 +8,43 @@ import { VONE_LINKS } from '@/constants/site-stats';
 
 const FAQS = [
   {
-    question: 'Vone App kya hai aur kya yeh Poppo Live ka India version hai?',
+    question: 'Vone App Agent (Poppo Live India) कैसे बनें?',
     answer:
-      'हाँ, Vone App भारत में Poppo Live लाइव स्ट्रीमिंग नेटवर्क का आधिकारिक इंडियन वर्जन है। भारतीय होस्ट्स Vone App पर सोलो लाइव, पार्टी रूम्स और PK बैटल्स के जरिए वर्चुअल पॉइंट्स कमाते हैं और UPI या बैंक अकाउंट में साप्ताहिक भुगतान प्राप्त करते हैं।',
+      'Livengage पर Become an Agent फॉर्म भरें और हमारे आधिकारिक Download VONE App लिंक से ऐप इंस्टॉल करें। 24 घंटे में आपको सब-एजेंसी कोड और होस्ट ऑनबोर्डिंग डैशबोर्ड मिल जाता है।',
   },
   {
-    question: 'Vone App se paise kaise kamaye?',
+    question: 'Vone App एजेंट बनकर कमीशन कैसे कमाएं?',
     answer:
-      'Vone App पर होस्ट्स लाइव स्ट्रीम के दौरान दर्शकों से मिलने वाले वर्चुअल गिफ्ट्स, मल्टी-सीट पार्टी रूम्स, PK बैटल इवेंट्स और दैनिक लाइव टास्क्स से पॉइंट्स कमाते हैं। प्लेटफॉर्म नियम के अनुसार 10,000 पॉइंट्स $1 USD के बराबर होते हैं और 1,00,000 पॉइंट्स ($10) पूरे होने पर विड्रॉल किया जा सकता है।',
+      'जब आपके द्वारा जोड़े गए सक्रिय होस्ट्स सोलो लाइव, पार्टी रूम्स और PK बैटल्स से पॉइंट्स कमाते हैं, तो प्लेटफॉर्म आपकी टीम के कुल वॉल्यूम पर टियर्ड एजेंसी कमीशन प्रदान करता है।',
   },
   {
     question: 'क्या Livengage Vone App एजेंसी जॉइन करने की कोई फीस है?',
     answer:
-      'बिल्कुल नहीं। Livengage के माध्यम से Vone App होस्ट या सब-एजेंट बनना 100% मुफ्त है। कोई रजिस्ट्रेशन शुल्क, ट्रेनिंग फीस या सिक्योरिटी डिपॉजिट नहीं लिया जाता। यदि कोई फीस मांगे तो तुरंत हमारी सपोर्ट टीम को बताएं।',
+      'बिल्कुल नहीं। Livengage के माध्यम से Vone App एजेंट बनना 100% मुफ्त है। कोई रजिस्ट्रेशन शुल्क, सॉफ्टवेयर फीस या सिक्योरिटी डिपॉजिट नहीं लिया जाता।',
   },
   {
-    question: 'भारत में Vone App की पेमेंट कैसे और कब आती है?',
+    question: 'भारत में Vone App एजेंसी कमीशन की पेमेंट कैसे आती है?',
     answer:
-      'जब आपके Vone वॉलेट में न्यूनतम विड्रॉल बैलेंस पूरा हो जाता है, तो आप सीधे अपने वेरिफाइड UPI ID (PhonePe, Google Pay, Paytm), IMPS/NEFT भारतीय बैंक खाते या Epay के माध्यम से साप्ताहिक आधार पर भुगतान प्राप्त कर सकते हैं।',
+      'वेरिफाइड एजेंसी कमीशन हर हफ्ते सीधे आपके भारतीय UPI ID (PhonePe, Google Pay, Paytm), IMPS/NEFT बैंक खाते या Epay वॉलेट में सेटल किया जाता है।',
   },
   {
-    question: 'क्या नए होस्ट्स बिना किसी अनुभव के Vone App पर जुड़ सकते हैं?',
+    question: 'Vone सब-एजेंसी शुरू करने के लिए कितने होस्ट्स चाहिए?',
     answer:
-      'हाँ, इसके लिए पहले से फॉलोअर्स या अनुभव की आवश्यकता नहीं है। Livengage की टीम आपको कैमरा सेटअप, लाइटिंग, फेस वेरिफिकेशन और पहले हफ्ते की स्ट्रीमिंग रणनीति के लिए 1-ऑन-1 मार्गदर्शन प्रदान करती है।',
-  },
-  {
-    question: 'Vone App पर सब-एजेंट (Agency Partner) कैसे बनें?',
-    answer:
-      'यदि आप 5 या अधिक सक्रिय होस्ट्स की टीम बना सकते हैं और उनका मार्गदर्शन कर सकते हैं, तो आप Livengage के साथ फ्री में Vone सब-एजेंट बन सकते हैं। एजेंट कमीशन सीधे प्लेटफॉर्म द्वारा दिया जाता है, होस्ट की कमाई से नहीं काटा जाता।',
+      'आप केवल 5 या अधिक सक्रिय होस्ट्स की टीम के साथ Vone App सब-एजेंट के रूप में शुरुआत कर सकते हैं। एजेंट कमीशन सीधे प्लेटफॉर्म द्वारा दिया जाता है, होस्ट की कमाई से नहीं काटा जाता।',
   },
 ];
 
 const STEPS = [
-  { name: 'Livengage पर फ्री आवेदन भरें', text: 'Become a Host फॉर्म में अपना नाम, WhatsApp नंबर और Vone App चुनकर सबमिट करें।' },
-  { name: 'आधिकारिक Vone App इंस्टॉल करें', text: 'हमारे कोऑर्डिनेटर द्वारा दिए गए सुरक्षित लिंक से ऐप डाउनलोड करें और प्रोफाइल बनाएं।' },
-  { name: 'फेस वेरिफिकेशन और एजेंसी बाइंडिंग', text: 'ऐप के भीतर फेस ऑथेंटिकेशन पूरा करें और Livengage एजेंसी ID लिंक करें।' },
-  { name: 'लाइव आएं और UPI/बैंक सेटअप करें', text: 'शाम के पीक आवर्स में नियमित स्ट्रीम करें और वेरिफाइड वॉलेट से साप्ताहिक भुगतान पाएं।' },
+  { name: 'Livengage पर एजेंट आवेदन भरें', text: 'Become an Agent फॉर्म में अपना नाम, WhatsApp नंबर और Vone App चुनकर फ्री सबमिट करें।' },
+  { name: 'आधिकारिक Vone App डाउनलोड करें', text: 'इस पेज के Download VONE App बटन से आधिकारिक ऐप इंस्टॉल करें और प्रोफाइल बनाएं।' },
+  { name: 'एजेंसी कोड और डैशबोर्ड एक्सेस पाएं', text: '24 घंटे में हमारे डायरेक्टर द्वारा आपको Vone सब-एजेंसी कोड और रिक्रूटमेंट गाइड मिलेगी।' },
+  { name: 'होस्ट्स जोड़ें और साप्ताहिक कमीशन पाएं', text: 'अपनी टीम के होस्ट्स को ऑनबोर्ड करें और UPI या बैंक ट्रांसफर द्वारा साप्ताहिक कमीशन प्राप्त करें।' },
 ];
 
 export const metadata: Metadata = {
-  title: 'Vone App Agency India: Vone App Se Paise Kaise Kamaye | Livengage',
+  title: 'Vone App Agent India: Become a VONE Agent (Poppo Live) | Livengage',
   description:
-    'Vone App (Poppo Live India) पर होस्ट या एजेंट बनें। Vone App से पैसे कैसे कमाएं, UPI और बैंक पेआउट, फ्री रजिस्ट्रेशन और 24/7 हिंदी सपोर्ट।',
+    'Vone App (Poppo Live India) पर एजेंट बनें। Vone App डाउनलोड करें, अपनी सब-एजेंसी शुरू करें और UPI व बैंक में साप्ताहिक कमीशन कमाएं — 100% फ्री।',
   alternates: {
     canonical: 'https://www.livengage.com/hi/vone-app-agency',
     languages: {
@@ -60,9 +55,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Vone App Agency India: Vone App Se Paise Kaise Kamaye | Livengage',
+    title: 'Vone App Agent India: Become a VONE Agent (Poppo Live) | Livengage',
     description:
-      'Vone App (Poppo Live India) पर होस्ट या एजेंट बनें। फ्री रजिस्ट्रेशन, UPI और बैंक पेआउट की पूरी जानकारी।',
+      'Vone App (Poppo Live India) पर आधिकारिक एजेंट बनें। फ्री रजिस्ट्रेशन, Vone App डाउनलोड और साप्ताहिक UPI/बैंक कमीशन।',
     url: 'https://www.livengage.com/hi/vone-app-agency',
     siteName: 'Livengage',
     images: [{ url: '/og/vone-app-agency.png', width: 1200, height: 630 }],
@@ -86,72 +81,64 @@ export default function HindiVoneAppAgencyPage() {
       <section className="px-6 md:px-12 max-w-5xl mx-auto py-12 space-y-12">
         <div className="text-center space-y-5">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
-            Vone App (Poppo Live India) · हिंदी गाइड
+            Vone App (Poppo Live India) · एजेंट प्रोग्राम
           </span>
           <h1 className="font-display-lg text-3xl md:text-5xl font-black text-on-surface dark:text-white leading-tight">
-            Vone App Agency India: <span className="text-gradient">Vone App Se Paise Kaise Kamaye</span>
+            Vone App Agency India: <span className="text-gradient">Become a VONE Agent</span>
           </h1>
           <p className="text-on-surface-variant text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            Vone App भारत में Poppo Live का आधिकारिक और सुरक्षित लाइव स्ट्रीमिंग प्लेटफॉर्म है। Livengage के साथ फ्री में वेरिफाइड होस्ट या सब-एजेंट बनकर सोलो लाइव, पार्टी रूम्स और PK बैटल्स के जरिए साप्ताहिक UPI व बैंक पेआउट प्राप्त करें।
+            Vone App भारत में Poppo Live का आधिकारिक और सुरक्षित लाइव स्ट्रीमिंग प्लेटफॉर्म है। Livengage के साथ 100% फ्री Vone App एजेंट बनकर अपनी होस्ट टीम तैयार करें और साप्ताहिक UPI व बैंक कमीशन प्राप्त करें।
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
-              href="/become-a-host"
+              href="/become-an-agent"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
             >
-              <span>Join via Livengage (फ्री आवेदन)</span>
+              <span>Become a VONE Agent (फ्री आवेदन)</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <TrackedWhatsAppLink
-              app="vone"
-              source="hi_vone_agency"
-              message="नमस्ते Livengage! मुझे Vone App (Poppo Live) पर होस्ट या एजेंट बनना है।"
-              className="px-8 py-4 rounded-full border-2 border-[#25D366]/60 bg-[#25D366]/10 text-[#128C7E] dark:text-[#4ade80] font-bold inline-flex items-center justify-center gap-2"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>WhatsApp पर हिंदी सहायता</span>
-            </TrackedWhatsAppLink>
-            <TrackedInviteLink
-              app="vone"
-              href={VONE_LINKS.hostInviteUrl}
-              className="px-7 py-4 rounded-full border border-primary/40 bg-primary/10 text-primary font-bold inline-flex items-center justify-center gap-2 hover:bg-primary/20 transition-colors"
-            >
-              <span>Vone Host Invite Link</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </TrackedInviteLink>
             <TrackedInviteLink
               app="vone"
               href={VONE_LINKS.agentDownloadUrl}
               className="px-7 py-4 rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center justify-center gap-2 hover:bg-secondary/20 transition-colors"
             >
-              <span>Vone Agent / App Download</span>
+              <span>Download VONE App</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </TrackedInviteLink>
+            <TrackedWhatsAppLink
+              app="vone"
+              source="hi_vone_agency"
+              message="नमस्ते Livengage! मुझे Vone App (Poppo Live) का आधिकारिक एजेंट बनना है।"
+              className="px-8 py-4 rounded-full border-2 border-[#25D366]/60 bg-[#25D366]/10 text-[#128C7E] dark:text-[#4ade80] font-bold inline-flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp पर हिंदी सहायता</span>
+            </TrackedWhatsAppLink>
           </div>
           <p className="text-xs text-on-surface-variant">
             English version:{' '}
             <Link href="/vone-app-agency" className="text-primary font-bold underline">
-              Vone App (Poppo Live) Agency India
+              Vone App (Poppo Live) Agent Program India
             </Link>
           </p>
         </div>
 
         <article className="glass-card p-8 md:p-10 rounded-3xl border border-outline-variant/30 space-y-6">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            Vone App Kya Hai और होस्ट्स कैसे कमाई करते हैं?
+            Vone App एजेंट कैसे बनें और कमीशन कैसे कमाएं?
           </h2>
           <p className="text-on-surface-variant leading-relaxed">
-            भारत में Poppo Live को <strong>Vone App</strong> के नाम से जाना जाता है। इस ऐप पर 18 वर्ष से अधिक उम्र के भारतीय क्रिएटर्स अपने स्मार्टफोन से लाइव ब्रॉडकास्टिंग, ग्रुप वॉइस/वीडियो पार्टी रूम्स और फ्रेंडली PK मुकाबलों में भाग लेते हैं। दर्शक इन-ऐप कॉइन्स खरीदकर अपने पसंदीदा होस्ट्स को वर्चुअल गिफ्ट्स भेजते हैं, जो तुरंत होस्ट वॉलेट में <strong>पॉइंट्स (Points)</strong> के रूप में जुड़ जाते हैं।
+            भारत में Poppo Live को <strong>Vone App</strong> के नाम से जाना जाता है। Livengage के माध्यम से आप 100% मुफ्त में आधिकारिक <strong>Vone App Agent (Sub-Agency)</strong> बनकर सक्रिय क्रिएटर्स को ऑनबोर्ड कर सकते हैं। जब आपके होस्ट्स सोलो लाइव, पार्टी रूम्स और PK बैटल्स से पॉइंट्स कमाते हैं, तो प्लेटफॉर्म आपकी टीम के कुल वॉल्यूम पर साप्ताहिक कमीशन देता है।
           </p>
           <p className="text-on-surface-variant leading-relaxed">
-            प्लेटफॉर्म के मानक नियम के अनुसार <strong>10,000 पॉइंट्स = $1 USD</strong> होते हैं। जैसे ही आपके वॉलेट में 1,00,000 पॉइंट्स ($10) पूरे होते हैं, आप भारतीय बैंक खाते (IMPS/NEFT), UPI या Epay के माध्यम से भुगतान निकाल सकते हैं।
+            प्लेटफॉर्म के मानक नियम के अनुसार <strong>10,000 पॉइंट्स = $1 USD</strong> होते हैं। आपका एजेंट कमीशन सीधे प्लेटफॉर्म द्वारा दिया जाता है — होस्ट्स की कमाई से कोई कटौती नहीं की जाती, और आप सीधे UPI या भारतीय बैंक खाते में साप्ताहिक सेटलमेंट प्राप्त कर सकते हैं।
           </p>
           <ul className="space-y-3 pt-2">
             {[
-              '100% फ्री एजेंसी रजिस्ट्रेशन — कोई जॉइनिंग या ट्रेनिंग फीस नहीं',
-              'वेरिफाइड होस्ट बैज और 24 घंटे के भीतर एजेंसी ID बाइंडिंग',
-              'सीधे UPI (PhonePe, Google Pay, Paytm) और बैंक ट्रांसफर में साप्ताहिक भुगतान',
-              'नए होस्ट्स के लिए हिंदी में 1-ऑन-1 लाइटिंग, कैमरा और स्ट्रीमिंग ट्रेनिंग',
+              '100% फ्री Vone App एजेंट रजिस्ट्रेशन — कोई जॉइनिंग या सॉफ्टवेयर फीस नहीं',
+              '24 घंटे के भीतर आधिकारिक Vone सब-एजेंसी कोड और डैशबोर्ड एक्सेस',
+              'सीधे UPI (PhonePe, Google Pay, Paytm) और बैंक ट्रांसफर में साप्ताहिक कमीशन',
+              'होस्ट भर्ती के लिए हिंदी ट्रेनिंग गाइड और 24/7 WhatsApp एजेंसी सपोर्ट',
             ].map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 text-sm md:text-base text-on-surface-variant">
                 <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
@@ -192,13 +179,10 @@ export default function HindiVoneAppAgencyPage() {
 
         <div className="flex flex-wrap gap-4 text-sm font-semibold">
           <Link href="/hi/blog/vone-app-kya-hai" className="text-primary underline">
-            पढ़ें: Vone App Kya Hai और इससे पैसे कैसे कमाएं?
+            पढ़ें: Vone App Kya Hai और एजेंट/होस्ट गाइड
           </Link>
-          <Link href="/hi/chill-chat-agency" className="text-primary underline">
-            देखें: Chill Chat (Chamet) Agency India गाइड
-          </Link>
-          <Link href="/earning-apps" className="text-primary underline">
-            सभी Live Earning Apps की तुलना करें
+          <Link href="/vone-app-agency" className="text-primary underline">
+            Vone App Agent Program (English)
           </Link>
         </div>
 

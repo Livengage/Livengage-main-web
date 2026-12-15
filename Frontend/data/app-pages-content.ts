@@ -59,9 +59,10 @@ export interface AppRichContent {
     posterUrl: string;
   };
   whatsappMessage: string;
+  isExclusiveLanding?: boolean;
   inviteLinks?: {
-    hostLabel: string;
-    hostUrl: string;
+    hostLabel?: string;
+    hostUrl?: string;
     agentLabel: string;
     agentUrl: string;
   };
@@ -74,126 +75,121 @@ export const APP_RICH_CONTENT: Record<string, AppRichContent> = {
   'vone-app-agency': {
     slug: 'vone-app-agency',
     appKey: 'vone',
+    isExclusiveLanding: true,
     displayName: 'Vone App (Poppo Live)',
     alternateName: 'Poppo Live',
-    indiaNameNote: 'In India, Poppo Live officially operates under the compliant app name Vone App.',
+    indiaNameNote: 'VONE App Official Agency Partner Program (Poppo Live India)',
     ogImage: '/og/vone-app-agency.png',
-    metaTitle: 'Vone App (Poppo Live) Agency India – Livengage',
+    metaTitle: 'Become a VONE App (Poppo Live) Agent India – Livengage',
     metaDescription:
-      'Join the Vone app (Poppo Live) as a host or agent in India. How Vone works, how hosts earn, payouts via UPI and bank, and free registration with Livengage.',
+      'Join VONE App (Poppo Live) as an Agent in India with Livengage. Free sub-agency setup, VONE App download, recruitment support, and weekly commission payouts via UPI & bank.',
     hiAlternate: 'https://www.livengage.com/hi/vone-app-agency',
-    introHeading: 'What Is Vone App (Poppo Live in India) and How Does It Work?',
+    introHeading: 'Become a VONE App Agent (Poppo Live India) & Build Your Agency',
     introParagraphs: [
-      'Vone App is the dedicated Indian version of the globally popular Poppo Live social broadcasting and video party network. Built specifically for Indian creators, Vone App connects hosts with active viewers across India, Southeast Asia, the Middle East, and global diaspora communities through solo live rooms, multi-seat audio and video party rooms, and interactive PK competitions.',
-      'Unlike traditional social media networks where creators must build tens of thousands of subscribers before seeing ad revenue, Vone App allows verified hosts to earn virtual points from their very first broadcast. Viewers purchase coins in-app and send animated gifts, join live party seats, or support hosts during friendly PK battles. Those gifts automatically convert into withdrawable host points inside your account wallet.',
-      'Partnering with an experienced agency like Livengage streamlines your entire onboarding journey. From linking your host ID under our agency code to coaching you on lighting, room moderation, PK scheduling, and Indian UPI or bank payout verification, Livengage supports both individual broadcasters and aspiring sub-agents with zero joining fees. Searching in Hindi? Read our Hindi Vone App agency guide or explore our full Earning Apps comparison to compare platforms side by side.',
+      'VONE App is the dedicated Indian platform connected to the global Poppo Live live-streaming network. Through Livengage, ambitious entrepreneurs, talent scouts, and community managers can launch an official VONE App sub-agency at zero cost and earn recurring platform-funded commissions.',
+      'As a VONE App Agent, you recruit creators, guide them through in-app verification and live streaming best practices, and track their verified Points volume directly in your agency portal. Every gift and daily task completed by your host roster contributes to your rolling agency commission tier.',
+      'Livengage supports VONE App Agents end-to-end—from issuing your official sub-agency setup and sharing the verified VONE App download link to providing host training playbooks and weekly Indian UPI or bank payout support. Prefer Hindi? Read our Hindi VONE App Agent guide.',
     ],
-    whoCanJoinHeading: 'Who Can Join Vone App as a Host or Sub-Agent?',
+    whoCanJoinHeading: 'Who Can Join as a VONE App Agent?',
     whoCanJoinIntro:
-      'Vone App welcomes both newcomers and experienced digital performers across India. You do not need an existing social media following or studio camera gear to apply.',
+      'Anyone with strong communication skills and the drive to recruit and guide 5+ active streamers can become a VONE App Agent with Livengage—zero upfront capital required.',
     eligibilityBullets: [
-      'Age & Identity: Applicants must be 18 years or older and able to complete standard in-app facial authentication and government KYC verification.',
-      'Broadcast Style: Confident conversationalists, singers, dancers, entertainers, regional language talk-show hosts, and friendly party-room moderators all perform well on Vone.',
-      'Consistency: Creators who can dedicate 2 to 3 focused hours per day during peak evening windows build repeat viewer communities fastest.',
-      'Sub-Agents & Recruiters: Community managers, talent scouts, and entrepreneurs who want to recruit and guide 5+ hosts can register as a Vone App sub-agent under Livengage.',
+      'Age & KYC: Applicants must be 18 years or older with valid Indian KYC and a verified UPI ID or Indian bank account for commission settlements.',
+      'Recruit & Mentor Hosts: Talent managers, social media community leads, and college/creator networkers who can onboard and support 5+ active streamers.',
+      'Agency Management: Ability to coordinate daily streaming schedules, host onboarding checks, and friendly PK events using your VONE agency dashboard.',
+      'Sub-Agent Expansion: Experienced recruiters can also build multi-tier sub-agent networks on VONE App under Livengage.',
     ],
     requirementsTable: [
-      { category: 'Operating System', android: 'Android 8.0 or newer (Google Play / official APK)', ios: 'iOS 13.0 or newer (Apple App Store)' },
-      { category: 'Camera & Audio', android: 'Clear front camera (8MP+ recommended) & clean mic', ios: 'iPhone front camera with clear built-in mic' },
-      { category: 'Internet Speed', android: 'Stable Wi-Fi or 4G/5G (min. 10 Mbps upload)', ios: 'Stable Wi-Fi or 4G/5G (min. 10 Mbps upload)' },
-      { category: 'Verification', android: 'Live face authentication + valid Indian KYC ID', ios: 'Live face authentication + valid Indian KYC ID' },
-      { category: 'Payout Setup', android: 'Verified UPI ID or Indian Bank Account (IFSC)', ios: 'Verified UPI ID or Indian Bank Account (IFSC)' },
+      { category: 'Operating System', android: 'Android 8.0 or newer (Official VONE App download)', ios: 'iOS 13.0 or newer (Apple App Store / VONE link)' },
+      { category: 'Agency Tools', android: 'VONE App + Agency CRM & tracking portal', ios: 'VONE App + Agency CRM & tracking portal' },
+      { category: 'Internet & Device', android: 'Smartphone with stable Wi-Fi or 4G/5G', ios: 'iPhone with stable Wi-Fi or 4G/5G' },
+      { category: 'Verification', android: '18+ valid KYC & agency binding verification', ios: '18+ valid KYC & agency binding verification' },
+      { category: 'Commission Payout', android: 'Verified UPI ID or Indian Bank Account (IFSC)', ios: 'Verified UPI ID or Indian Bank Account (IFSC)' },
     ],
-    stepsHeading: 'Step-by-Step Vone App Registration Guide Through Livengage',
+    stepsHeading: 'Step-by-Step VONE App Agent Registration Guide',
     steps: [
       {
-        name: 'Submit Your Free Livengage Host or Agent Application',
-        text: 'Complete the short Become a Host or Become an Agent form on Livengage with your name, active WhatsApp number, and platform preference (Vone App). Our coordinator contacts you within 24 hours.',
+        name: 'Apply to Become a VONE Agent',
+        text: 'Submit the free Become an Agent registration form on Livengage with your name, active WhatsApp number, and target app selected as VONE App.',
       },
       {
-        name: 'Install the Official Vone App and Create Your Profile',
-        text: 'Download Vone App from the verified store link shared by your Livengage manager, register with your phone number, and upload a bright, clear portrait photo with a professional display alias.',
+        name: 'Download Official VONE App',
+        text: 'Download and install VONE App using the official Download VONE App link on this page and set up your account profile.',
       },
       {
-        name: 'Complete Face Authentication and Link Your Agency ID',
-        text: 'Finish the quick in-app facial authentication check required by the platform for creator safety, then enter the Livengage Agency ID in your profile settings to bind your host account.',
+        name: 'Receive Sub-Agency Code & Setup',
+        text: 'Our agency director contacts you via WhatsApp within 24 hours to activate your VONE App sub-agency ID and dashboard access.',
       },
       {
-        name: 'Attend a 15-Minute Onboarding & Technical Setup Check',
-        text: 'Your Livengage mentor checks your lighting, camera height, audio clarity, and party-room rules, and walks you through daily host tasks and PK battle etiquette.',
+        name: 'Onboard & Train Your Host Roster',
+        text: 'Use Livengage recruitment templates and onboarding checklists to bind your first 5+ hosts and coach them on daily milestones.',
       },
       {
-        name: 'Go Live, Complete Daily Tasks, and Withdraw Weekly',
-        text: 'Begin broadcasting during peak traffic hours, track your live points inside the Vone wallet, and withdraw verified balances to your Indian bank account or UPI.',
+        name: 'Track Volume & Withdraw Commissions Weekly',
+        text: 'Monitor your team Points volume inside your VONE agency portal and receive platform-funded commission payouts weekly via UPI or bank.',
       },
     ],
-    earningsHeading: 'How Vone App Points, Coins & Indian Payouts Work',
+    earningsHeading: 'How VONE App Agent Commissions & Payouts Work',
     earningsParagraphs: [
-      'On Vone App (Poppo Live), viewers spend Coins to send gifts, unlock party room features, and participate in live events. When you receive gifts or complete eligible daily live-hour tasks, your host wallet is credited in Points. Under standard Poppo/Vone platform conversion mechanics, 10,000 Points equal $1 USD (converted to INR at prevailing settlement rates when withdrawn).',
-      'Indian hosts can request withdrawals once they meet the platform minimum withdrawal threshold ($10 equivalent / 100,000 Points). Payouts are settled on a verified weekly schedule via direct Indian bank transfer (IMPS/NEFT), registered UPI ID, or supported digital wallets such as Epay, depending on your selected method in the app.',
-      'Sub-agents earn tiered agency commission overrides paid directly by the platform based on the combined verified points generated by their host team. Crucially, agency commission is paid by the platform as an operational reward and is never deducted from your hosts’ earned points.',
+      'On VONE App (Poppo Live), viewers spend Coins to send gifts and join live party rooms, which credit hosts in Points (10,000 Points = $1 USD platform baseline). As a VONE App Agent, you earn tiered agency commission overrides based on the total verified Points generated by your active host roster.',
+      'Crucially, agency commission is paid directly by the platform as a partner management reward and is never deducted from your hosts’ earned Points. Your hosts keep 100% of their earnings while you earn scalable override percentages as your active team grows.',
+      'Agency commissions settle on a verified weekly schedule via direct Indian bank transfer (IMPS/NEFT), registered UPI ID, or supported digital wallets such as Epay.',
     ],
     payoutFacts: [
-      { label: 'Host Wallet Currency', value: 'Points (10,000 Points = $1 USD platform baseline)' },
-      { label: 'Minimum Withdrawal', value: '100,000 Points ($10 USD equivalent)' },
+      { label: 'Commission Source', value: 'Platform-funded override (0% deducted from hosts)' },
+      { label: 'Starter Requirement', value: '5+ active hosts to unlock standard agency tiers' },
       { label: 'India Payout Methods', value: 'UPI, Direct Bank Transfer (IMPS/NEFT), Epay' },
-      { label: 'Settlement Cycle', value: 'Weekly verified settlement schedule' },
-      { label: 'Agency Joining Cost', value: '100% Free — zero registration or training fees' },
+      { label: 'Settlement Cycle', value: 'Weekly verified agency settlement schedule' },
+      { label: 'Agency Joining Cost', value: '100% Free — zero license or startup fees' },
     ],
-    firstWeekHeading: 'First-Week Tips for New Vone App Hosts',
+    firstWeekHeading: 'First-Week Playbook for New VONE App Agents',
     firstWeekTips: [
-      { title: 'Pick One Consistent Daily Slot', detail: 'Go live at the same time every evening (for example, 8:00 PM to 10:30 PM IST) so returning viewers know exactly when to find your room.' },
-      { title: 'Complete Beginner Daily Tasks First', detail: 'During your first 7 days, Vone offers starter live-hour tasks that reward consistent solo streaming even while you are still building regular fans.' },
-      { title: 'Greet Every Viewer Within 5 Seconds', detail: 'Welcome new visitors by their display name as soon as they enter the room and ask an easy icebreaker question to spark chat activity.' },
-      { title: 'Use Eye-Level Phone Framing', detail: 'Place your smartphone at eye level with soft front lighting instead of holding it by hand. Clear video quality keeps callers in your room longer.' },
-      { title: 'Try Friendly Agency PK Matches', detail: 'Ask your Livengage mentor to pair you with another beginner host for a 5-minute friendly PK battle—even small micro-gifts build strong engagement.' },
+      { title: 'Activate Your First 5 Hosts Quickly', detail: 'Start with friends, college performers, or short-video creators who are comfortable speaking on camera 2–3 hours daily.' },
+      { title: 'Verify Every Host Properly', detail: 'Ensure each recruited creator finishes VONE face authentication and binds your agency ID before starting their first broadcast.' },
+      { title: 'Coach Peak-Hour Consistency', detail: 'Encourage your roster to stream consistently during peak evening IST hours (8:00 PM – 11:00 PM) for stronger viewer traffic.' },
+      { title: 'Organize Friendly Agency PKs', detail: 'Pair your VONE hosts in friendly 5-minute PK battles to boost gift velocity and keep new creators motivated during week one.' },
+      { title: 'Scale with Sub-Agents', detail: 'Once your core roster is active, recruit regional sub-agents under your VONE agency to multiply monthly team Points volume.' },
     ],
     faqs: [
       {
-        question: 'Is Vone App the same as Poppo Live in India?',
-        answer: 'Yes. Vone App is the official India-compliant mobile application connected to the Poppo Live streaming network. Indian hosts use Vone App to access live rooms, party seats, and PK events while receiving localized INR payout options through UPI and bank transfer.',
+        question: 'How do I become a VONE App Agent in India?',
+        answer: 'Click Become a VONE Agent on this page to submit your agent application for free, and download the VONE App via our official VONE download button. Our coordinator activates your agency setup via WhatsApp within 24 hours.',
       },
       {
-        question: 'How do hosts earn money on Vone App?',
-        answer: 'Hosts earn virtual Points through viewer gifts sent during solo live broadcasts, multi-guest party rooms, friendly PK battles, and eligible daily live-hour tasks. Once your balance reaches the 100,000-point minimum threshold, you can withdraw directly to your verified payout account.',
+        question: 'How much does it cost to start a VONE App agency?',
+        answer: 'Joining Livengage as a VONE App Agent is 100% free. There are zero registration fees, security deposits, or software charges.',
       },
       {
-        question: 'How much does it cost to join a Vone App agency?',
-        answer: 'Joining Livengage as a Vone App host or sub-agent is completely free. We never ask for registration fees, deposits, or training payments. If anyone requests money to activate your agency ID, treat it as unauthorized and contact Livengage support immediately.',
+        question: 'Are VONE App agent commissions deducted from host earnings?',
+        answer: 'No. VONE App agency commissions are funded separately by the platform based on your team volume. Hosts keep 100% of their earned Points.',
       },
       {
-        question: 'How and when are Vone App payouts sent in India?',
-        answer: 'Once you reach the platform minimum withdrawal balance in your Vone wallet, payouts are processed on a weekly schedule via Indian UPI, IMPS/NEFT bank transfer, or Epay. Processing times depend on bank verification and platform settlement cutoffs.',
+        question: 'How and when are VONE App agency commissions paid in India?',
+        answer: 'Verified VONE App commissions settle on a weekly schedule directly to your Indian UPI ID, IMPS/NEFT bank account, or Epay wallet.',
       },
       {
-        question: 'Can I become a Vone App (Poppo Live) agent in India?',
-        answer: 'Yes. Anyone with strong communication skills and the ability to recruit and mentor at least 5 active hosts can apply as a Vone sub-agent through Livengage. You receive dashboard access, recruitment guidance, and platform-paid commission overrides.',
+        question: 'How many hosts do I need to start a VONE sub-agency?',
+        answer: 'You can start a VONE App sub-agency with as few as 5 active hosts, and scale upward to Gold and Master agency tiers as your roster grows.',
       },
       {
-        question: 'Is Vone App safe for female hosts?',
-        answer: 'Vone App includes built-in moderation tools allowing hosts to mute, kick, or permanently block disruptive viewers instantly. Hosts stream under a chosen screen alias and should never share personal phone numbers, home addresses, or banking OTPs during broadcasts.',
-      },
-      {
-        question: 'What if I have zero live streaming experience?',
-        answer: 'Prior experience is not required. Livengage provides step-by-step onboarding, camera and lighting setup feedback, conversation ideas, and ongoing WhatsApp mentorship so complete beginners feel confident going live within 24 to 48 hours.',
+        question: 'What support does Livengage provide to VONE Agents?',
+        answer: 'Livengage provides official VONE agency ID onboarding, recruitment pitch templates, host camera/lighting checklists, dispute support, and 24/7 WhatsApp guidance.',
       },
     ],
     relatedBlogs: [
-      { title: 'Vone App (Poppo Live): Real or Fake? An Honest Host Guide', slug: '/blog/vone-app-poppo-live-real-or-fake', desc: 'Honest review of Vone App safety, payouts, and what to expect.' },
-      { title: 'Live Streaming Camera Setup: 9 Phone-Only Tips', slug: '/blog/live-streaming-camera-setup-tips', desc: 'Improve video clarity using only your smartphone and home lighting.' },
-      { title: 'How to Build a Successful Live Streaming Agency', slug: '/blog/how-to-build-a-live-streaming-agency', desc: 'Step-by-step playbook for recruiting and scaling a sub-agency.' },
+      { title: 'Vone App (Poppo Live): Real or Fake? An Honest Guide', slug: '/blog/vone-app-poppo-live-real-or-fake', desc: 'Transparent look at Vone App safety, verification, and payouts in India.' },
+      { title: 'How to Build a Successful Live Streaming Agency', slug: '/blog/how-to-build-a-live-streaming-agency', desc: 'Step-by-step playbook for recruiting hosts and scaling a sub-agency.' },
+      { title: 'Live Streaming Camera Setup: 9 Phone-Only Tips', slug: '/blog/live-streaming-camera-setup-tips', desc: 'Training guide you can share with your newly recruited Vone hosts.' },
     ],
     video: {
-      title: 'Vone App (Poppo Live) Host & Party Room Preview',
-      description: 'Preview of Vone App live streaming rooms, interactive video party seats, and creator broadcasting experience via Livengage.',
+      title: 'Vone App (Poppo Live) Agency & Broadcast Preview',
+      description: 'Preview of Vone App live streaming rooms, interactive video party seats, and creator ecosystem for Vone App Agents.',
       contentUrl: 'https://api.livengage.com/uploads/Poppo_Live_Video_8251861183.mp4',
       posterUrl: 'https://api.livengage.com/uploads/Gemini_Generated_Image_35wf8235wf8235wf_61fde5c937.png',
     },
-    whatsappMessage: 'Hello Livengage! I want to join Vone App (Poppo Live) as a Host or Agent.',
+    whatsappMessage: 'Hello Livengage! I want to join Vone App (Poppo Live) as an Agent.',
     inviteLinks: {
-      hostLabel: 'Vone Host Invite Link',
-      hostUrl: VONE_LINKS.hostInviteUrl,
-      agentLabel: 'Vone Agent / App Download',
+      agentLabel: 'Download VONE App',
       agentUrl: VONE_LINKS.agentDownloadUrl,
     },
   },

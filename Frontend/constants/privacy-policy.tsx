@@ -98,6 +98,6 @@ export const PRIVACY_CTA: PrivacyCTAContent = {
     'Our compliance team is available 24/7 to address any data protection or privacy concerns.',
   primaryButtonText: 'Contact Support',
   primaryButtonLink: '/contact-us',
-  secondaryButtonText: 'Become a Host',
-  secondaryButtonLink: '/become-a-host',
+  secondaryButtonText: 'Join as an Agent',
+  secondaryButtonLink: '/become-an-agent',
 };

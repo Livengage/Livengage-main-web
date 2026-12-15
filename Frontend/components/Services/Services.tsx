@@ -82,7 +82,7 @@ export function Services({ data }: Props) {
                 </div>
                 {service.linkText && (
                   <Link
-                    href={service.href || (idx === 0 ? '/become-a-host' : '/growth-strategy')}
+                    href={service.href || (idx === 0 ? '/become-an-agent' : '/growth-strategy')}
                     className="inline-flex items-center gap-2 font-bold text-primary dark:text-white dark:group-hover:text-primary-container transition-colors group"
                   >
                     <span>{service.linkText}</span>

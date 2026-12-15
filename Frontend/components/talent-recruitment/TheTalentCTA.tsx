@@ -29,7 +29,7 @@ export function TalentCTA({
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
               {primaryButtonText && (
                 <Link
-                  href="/become-a-host"
+                  href="/become-an-agent"
                   className="cursor-pointer btn-gradient text-white px-12 py-6 rounded-full font-black text-lg hover:shadow-lg hover:scale-105 transition-all"
                 >
                   {primaryButtonText}

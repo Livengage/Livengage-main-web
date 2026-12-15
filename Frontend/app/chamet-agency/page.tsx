@@ -92,10 +92,10 @@ export default function ChametAgencyPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/become-a-host"
+                href="/become-an-agent"
                 className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-all shadow-lg"
               >
-                <span>Join via Livengage</span>
+                <span>Join as an Agent</span>
                 <ArrowRight className="w-5 h-5" aria-hidden="true" />
               </Link>
               <TrackedWhatsAppLink

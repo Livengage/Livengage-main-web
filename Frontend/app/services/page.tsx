@@ -54,7 +54,7 @@ export default async function ServicesPage() {
 
   const heroData = {
     ...((pageData.hero || pageData.Hero) || SERVICES_HERO),
-    heading: 'Live Streaming Agency Services for Hosts and Agents',
+    heading: 'Live Streaming Agency Services for Partner Agents',
   };
   const servicesListData = pageData.servicesList || pageData.ServicesList || { items: SERVICES_LIST };
   const partnerAppsData = pageData.partnerApps || pageData.PartnerApps || PARTNER_APPS_SECTION;
@@ -70,8 +70,10 @@ export default async function ServicesPage() {
   const statsData = { ...rawStatsObj, Stats: sanitizedStats, stats: sanitizedStats };
   const ctaData = {
     ...((pageData.cta || pageData.CTA) || SERVICES_CTA),
-    primaryCtaLabel: 'Start My Journey Now',
-    primaryCtaHref: '/become-a-host',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Explore Agent Ecosystem',
+    secondaryCtaHref: '/agent-ecosystem',
   };
 
   const breadcrumbs = [

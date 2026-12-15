@@ -1,13 +1,13 @@
 export const ABOUT_US_PAGE_DATA = {
   hero: {
     badge: 'OUR STORY',
-    heading: 'About Livengage: The Team Behind Your Live Streaming Career',
-    description: 'Transforming passion into profession. We are the architects behind the world’s most successful live-streaming creators, building sustainable careers and global media brands.',
+    heading: 'About Livengage: Powering Global Live Streaming Agencies',
+    description: 'Empowering ambitious agency partners with enterprise-grade infrastructure, direct platform onboarding, and scalable commission structures.',
     bgImage: { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80' },
-    primaryCtaLabel: "I'm Ready",
-    primaryCtaHref: '/become-a-host',
-    secondaryCtaLabel: 'Show Me How',
-    secondaryCtaHref: '/become-an-agent',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Explore Agent Program',
+    secondaryCtaHref: '/agent-ecosystem',
   },
   missionVision: {
     missionHeading: 'Our Mission',
@@ -111,9 +111,9 @@ export const ABOUT_US_PAGE_DATA = {
   },
   cta: {
     heading: 'Be Part of the Story',
-    description: 'Whether you are a creator looking for management or a brand seeking partnerships, we want to hear from you.',
-    primaryCtaLabel: 'Apply as Creator',
-    primaryCtaHref: '/become-a-host',
+    description: 'Ready to launch and scale your live streaming agency? Partner with Livengage for free setup and 24/7 support.',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
     secondaryCtaLabel: 'Contact Us',
     secondaryCtaHref: '/contact-us'
   }

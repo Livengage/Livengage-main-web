@@ -139,8 +139,8 @@ export default function HindiChillChatBlogPage() {
               Chill Chat Agency India पेज
             </Link>{' '}
             देखें या सीधे{' '}
-            <Link href="/become-a-host" className="text-primary font-bold underline">
-              Become a Host फॉर्म
+            <Link href="/become-an-agent" className="text-primary font-bold underline">
+              Become an Agent फॉर्म
             </Link>{' '}
             भरें।
           </p>
@@ -172,8 +172,8 @@ export default function HindiChillChatBlogPage() {
             </h2>
             <p className="text-sm text-on-surface-variant">100% फ्री रजिस्ट्रेशन · साप्ताहिक UPI/बैंक भुगतान</p>
           </div>
-          <Link href="/become-a-host" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2 shrink-0">
-            <span>Join via Livengage</span>
+          <Link href="/become-an-agent" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2 shrink-0">
+            <span>Join as an Agent</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

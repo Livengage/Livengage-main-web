@@ -32,7 +32,7 @@ export function ServicesHero({ data }: ServicesHeroProps) {
         <h1 className="font-display-lg text-4xl sm:text-5xl md:text-6xl lg:text-[76px] font-black text-on-surface dark:text-white mb-8 tracking-tight leading-tight drop-shadow-sm">
           Live Streaming Agency Services{' '}
           <span className="text-gradient italic pr-2 block sm:inline">
-            for Hosts and Agents
+            for Partner Agents
           </span>
         </h1>
 

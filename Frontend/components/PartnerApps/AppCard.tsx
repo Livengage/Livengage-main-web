@@ -29,8 +29,10 @@ export function AppCard({
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   return (
-    <div
-      className="app-wheel-card relative flex-1 min-w-[200px] min-h-[280px] lg:h-full rounded-[2.5rem] bg-surface-container overflow-hidden p-8 group"
+    <Link
+      href={targetUrl}
+      aria-label={`${title} — ${applyLabel && !applyLabel.toLowerCase().startsWith('download') ? applyLabel : 'Join as an Agent'}`}
+      className="app-wheel-card relative flex-1 min-w-[200px] min-h-[280px] lg:h-full rounded-[2.5rem] bg-surface-container overflow-hidden p-8 group block cursor-pointer"
       onMouseEnter={() => {
         if (videoUrl) setShouldLoadVideo(true);
       }}
@@ -95,15 +97,12 @@ export function AppCard({
           </p>
         </div>
 
-        <Link
-          href={targetUrl}
-          className="cursor-pointer text-center w-full py-4 rounded-full bg-white text-primary font-bold opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 shadow-lg"
-        >
+        <span className="cursor-pointer text-center w-full py-4 rounded-full bg-white text-primary font-bold max-lg:opacity-100 max-lg:translate-y-0 lg:opacity-0 lg:group-hover:opacity-100 transition-all lg:translate-y-4 lg:group-hover:translate-y-0 shadow-lg block">
           {applyLabel && !applyLabel.toLowerCase().startsWith('download')
             ? applyLabel
-            : 'Join via Livengage'}
-        </Link>
+            : 'Join as an Agent'}
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }

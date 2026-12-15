@@ -68,10 +68,10 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
 
-      // 2. /join-us duplicate of host page
+      // 2. /join-us redirect to Agent registration
       {
         source: '/join-us',
-        destination: '/become-a-host',
+        destination: '/become-an-agent',
         statusCode: 301,
       },
 

@@ -28,14 +28,16 @@ function InviteLinksButtons({
   if (!inviteLinks) return null;
   return (
     <>
-      <TrackedInviteLink
-        app={appKey}
-        href={inviteLinks.hostUrl}
-        className={`${paddingClass} rounded-full border border-primary/40 bg-primary/10 text-primary font-bold inline-flex items-center gap-2 hover:bg-primary/20 transition-colors`}
-      >
-        <span>{inviteLinks.hostLabel}</span>
-        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-      </TrackedInviteLink>
+      {inviteLinks.hostUrl && inviteLinks.hostLabel && (
+        <TrackedInviteLink
+          app={appKey}
+          href={inviteLinks.hostUrl}
+          className={`${paddingClass} rounded-full border border-primary/40 bg-primary/10 text-primary font-bold inline-flex items-center gap-2 hover:bg-primary/20 transition-colors`}
+        >
+          <span>{inviteLinks.hostLabel}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </TrackedInviteLink>
+      )}
       <TrackedInviteLink
         app={appKey}
         href={inviteLinks.agentUrl}
@@ -85,10 +87,10 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/become-a-host"
+              href="/become-an-agent"
               className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold text-sm md:text-base inline-flex items-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
             >
-              <span>Join via Livengage</span>
+              <span>{content.isExclusiveLanding ? 'Become a VONE Agent' : 'Join as an Agent'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink
@@ -105,13 +107,15 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
               inviteLinks={content.inviteLinks}
               paddingClass="px-6 py-3.5 text-sm md:text-base"
             />
-            <Link
-              href="/earning-apps"
-              className="px-6 py-3.5 rounded-full border border-outline-variant text-on-surface dark:text-white font-semibold text-sm md:text-base inline-flex items-center gap-2 hover:bg-surface-container transition-colors"
-            >
-              <span>Compare All Earning Apps</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            {!content.isExclusiveLanding && (
+              <Link
+                href="/earning-apps"
+                className="px-6 py-3.5 rounded-full border border-outline-variant text-on-surface dark:text-white font-semibold text-sm md:text-base inline-flex items-center gap-2 hover:bg-surface-container transition-colors"
+              >
+                <span>Compare All Earning Apps</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -308,10 +312,12 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
               Keep Learning Before You Go Live
             </h2>
           </div>
-          <Link href="/earning-apps" className="text-primary font-bold text-sm inline-flex items-center gap-1 hover:underline">
-            <span>View Full Earning Apps Comparison</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          {!content.isExclusiveLanding && (
+            <Link href="/earning-apps" className="text-primary font-bold text-sm inline-flex items-center gap-1 hover:underline">
+              <span>View Full Earning Apps Comparison</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {content.relatedBlogs.map((b, i) => (
@@ -350,10 +356,10 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/become-a-host"
+              href="/become-an-agent"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
             >
-              <span>Join via Livengage</span>
+              <span>Join as an Agent</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink

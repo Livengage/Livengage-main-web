@@ -56,11 +56,11 @@ export default async function AboutPage() {
   const rawHero = (strapiData.Hero || strapiData.hero) || ABOUT_US_PAGE_DATA.hero;
   const heroData = {
     ...rawHero,
-    heading: 'About Livengage: The Team Behind Your Live Streaming Career',
-    primaryCtaLabel: "I'm Ready",
-    primaryCtaHref: '/become-a-host',
-    secondaryCtaLabel: 'Show Me How',
-    secondaryCtaHref: '/become-an-agent',
+    heading: 'About Livengage: Powering Global Live Streaming Agencies',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Explore Agent Program',
+    secondaryCtaHref: '/agent-ecosystem',
   };
   const missionVisionData = (strapiData.MissionVision || strapiData.missionVision) || ABOUT_US_PAGE_DATA.missionVision;
   const coreValuesData = (strapiData.CoreValues || strapiData.coreValues) || { items: ABOUT_US_PAGE_DATA.coreValues.items };
@@ -103,9 +103,10 @@ export default async function AboutPage() {
   const rawCta = (strapiData.CTA || strapiData.cta) || ABOUT_US_PAGE_DATA.cta;
   const ctaData = {
     ...rawCta,
-    primaryCtaLabel: rawCta?.primaryCtaLabel || 'Join Livengage Now',
-    primaryCtaHref: '/become-a-host',
-    secondaryCtaHref: '/become-an-agent',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Contact Us',
+    secondaryCtaHref: '/contact-us',
   };
 
   const breadcrumbs = [

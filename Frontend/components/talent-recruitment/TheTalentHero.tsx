@@ -46,7 +46,7 @@ export function TalentHero({
             {primaryButtonText && (
               <Link
                 className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-lg dark:shadow-[0_0_20px_rgba(124,58,237,0.3)]"
-                href="/become-a-host"
+                href="/become-an-agent"
               >
                 <span>{primaryButtonText}</span>
                 <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function TalentHero({
             {secondaryButtonText && (
               <Link
                 className="px-8 py-4 rounded-full border-2 border-outline-variant text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container dark:hover:border-primary-container transition-colors"
-                href="/become-a-host"
+                href="/agent-ecosystem"
               >
                 {secondaryButtonText}
               </Link>

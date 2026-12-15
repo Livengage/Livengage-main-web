@@ -2,6 +2,7 @@ import { Icon } from '@/components/ui/Icon';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getMediaUrl } from '@/lib/api';
+import { TrackedInviteLink } from '@/components/TrackedInviteLink';
 
 export function PartnerAppHero({ data }: { data: any }) {
   if (!data) return null;
@@ -68,12 +69,22 @@ export function PartnerAppHero({ data }: { data: any }) {
                   <Icon name="arrow_forward" className="" aria-hidden="true" />
                 </Link>
               )}
-              {showSecondaryBtn && (
-                <Link href={secondaryCtaUrl} className="px-8 py-4 rounded-full border-2 border-primary/20 dark:border-white/20 text-primary dark:text-white font-bold text-lg flex items-center justify-center gap-2 hover:bg-primary/5 dark:hover:bg-white/10 transition-colors">
-                  <Icon name="play_circle" className="" aria-hidden="true" />
-                  {secondaryCtaLabel}
-                </Link>
-              )}
+              {showSecondaryBtn &&
+                (secondaryCtaUrl.startsWith('http') ? (
+                  <TrackedInviteLink
+                    app="vone"
+                    href={secondaryCtaUrl}
+                    className="px-8 py-4 rounded-full border-2 border-primary/20 dark:border-white/20 text-primary dark:text-white font-bold text-lg flex items-center justify-center gap-2 hover:bg-primary/5 dark:hover:bg-white/10 transition-colors"
+                  >
+                    <Icon name="download" className="" aria-hidden="true" />
+                    {secondaryCtaLabel}
+                  </TrackedInviteLink>
+                ) : (
+                  <Link href={secondaryCtaUrl} className="px-8 py-4 rounded-full border-2 border-primary/20 dark:border-white/20 text-primary dark:text-white font-bold text-lg flex items-center justify-center gap-2 hover:bg-primary/5 dark:hover:bg-white/10 transition-colors">
+                    <Icon name="play_circle" className="" aria-hidden="true" />
+                    {secondaryCtaLabel}
+                  </Link>
+                ))}
             </div>
           )}
           

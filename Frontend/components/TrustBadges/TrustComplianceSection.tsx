@@ -7,30 +7,30 @@ export function TrustComplianceSection() {
   const complianceFeatures = [
     {
       icon: ShieldCheck,
-      title: 'Direct Agency Representation',
+      title: 'Direct Sub-Agency Representation',
       description:
-        'Verified host onboarding on Chill Chat (Chamet India), Vone App (Poppo Live), Niki Live, Chamet Global, and Bigo Live with zero middleman deductions.',
+        'Official agency ID onboarding on Vone App (Poppo Live), Chill Chat (Chamet India), Niki Live, Chamet Global, and Bigo Live with transparent commission overrides.',
       tag: 'Direct Onboarding',
     },
     {
       icon: CreditCard,
       title: 'Structured Weekly Settlements',
       description:
-        'Transparent weekly payout guidance via Indian UPI, IMPS/NEFT bank transfer, or Payoneer across 50+ supported countries.',
+        'Transparent weekly commission payout guidance via Indian UPI, IMPS/NEFT bank transfer, or Payoneer across 50+ supported countries.',
       tag: 'Weekly Payouts',
     },
     {
       icon: Headphones,
-      title: 'Dedicated Round-the-Clock Support',
+      title: 'Dedicated 24/7 Agency Support',
       description:
-        'Continuous talent coaching, stream optimization, lighting/audio guides, and priority dispute mediation from experienced managers.',
-      tag: '24/7 Mentorship',
+        'Continuous agent mentorship, host recruitment playbooks, CRM tracking setup, and priority dispute mediation from experienced managers.',
+      tag: '24/7 Support',
     },
     {
       icon: Lock,
       title: 'Zero Upfront Fees & Safety',
       description:
-        '100% free registration for hosts and partner agents. No registration fees, no hidden startup costs, and full privacy protection.',
+        '100% free registration for partner agents and sub-agencies. No license fees, no hidden startup costs, and full operational privacy.',
       tag: '0% Startup Fees',
     },
   ];
@@ -104,7 +104,7 @@ export function TrustComplianceSection() {
               Explore Our Partner Streaming Apps
             </h3>
             <p className="text-xs text-on-surface-variant dark:text-[#94A3B8]">
-              Dedicated host onboarding, mentor support, and verified weekly payout guidance.
+              Dedicated sub-agency onboarding, CRM support, and weekly commission settlements.
             </p>
           </div>
 

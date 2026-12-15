@@ -51,7 +51,7 @@ const AGENT_HELP_TOPICS = [
   {
     title: 'Weekly Payout Schedules & Bank Setup',
     desc: 'Everything you need to know about settlement cutoff days, UPI transfer rules, and Indian bank account verification.',
-    href: '/become-a-host',
+    href: '/become-an-agent',
   },
   {
     title: 'App Community Policies & Ban Appeals',

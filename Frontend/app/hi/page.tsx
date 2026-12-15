@@ -6,24 +6,24 @@ import { SITE_STATS } from '@/constants/site-stats';
 
 const HINDI_FAQS = [
   {
-    question: 'लाइव स्ट्रीमिंग होस्ट कैसे बनें?',
-    answer:
-      'हमारे "होस्ट बनें" फॉर्म को भरें या व्हाट्सएप पर हमसे संपर्क करें। हमारी टीम 24 घंटे में आपका प्रोफाइल बनाकर आपको Vone (Poppo) या Chill Chat (Chamet) पर लाइव शुरू करवाएगी।',
-  },
-  {
-    question: 'भारत में कमाई का भुगतान कैसे मिलता है?',
-    answer:
-      'Livengage के माध्यम से आपको हर हफ्ते सीधे आपके बैंक खाते या UPI (Google Pay, PhonePe, Paytm) में आपकी कमाई बिना किसी कटौती के प्राप्त होती है।',
-  },
-  {
-    question: 'क्या जॉइन करने के लिए कोई फीस देनी होती है?',
-    answer:
-      'बिल्कुल नहीं। Livengage में होस्ट या सब-एजेंट बनना 100% मुफ्त है। कभी भी किसी भी एजेंट को कोई रजिस्ट्रेशन फीस न दें।',
-  },
-  {
     question: 'एजेंसी पार्टनर (सब-एजेंट) बनकर कमाई कैसे होती है?',
     answer:
       'सब-एजेंट अपने द्वारा जोड़े गए और प्रशिक्षित किए गए होस्ट्स की कुल वेरिफाइड कमाई पर प्लेटफॉर्म द्वारा दिया जाने वाला टियर्ड कमीशन प्राप्त करते हैं। यह कमीशन प्लेटफॉर्म द्वारा दिया जाता है और होस्ट की कमाई से नहीं काटा जाता।',
+  },
+  {
+    question: 'भारत में एजेंसी कमीशन का भुगतान कैसे मिलता है?',
+    answer:
+      'Livengage के माध्यम से आपको हर हफ्ते सीधे आपके बैंक खाते या UPI (Google Pay, PhonePe, Paytm) में आपका कमीशन बिना किसी कटौती के प्राप्त होता है।',
+  },
+  {
+    question: 'क्या एजेंट के रूप में जॉइन करने के लिए कोई फीस देनी होती है?',
+    answer:
+      'बिल्कुल नहीं। Livengage में सब-एजेंट या एजेंसी पार्टनर बनना 100% मुफ्त है। कभी भी किसी को कोई रजिस्ट्रेशन या लाइसेंस फीस न दें।',
+  },
+  {
+    question: 'लाइव स्ट्रीमिंग एजेंट के रूप में शुरुआत कैसे करें?',
+    answer:
+      'हमारे "एजेंट के रूप में जुड़ें" फॉर्म को भरें या व्हाट्सएप पर हमसे संपर्क करें। हमारी टीम 24 घंटे में आपका एजेंसी कोड बनाकर Vone (Poppo) या Chill Chat (Chamet) पर शुरुआत करवाएगी।',
   },
 ];
 
@@ -56,28 +56,28 @@ export default function HindiHomePage() {
           वेरिफाइड लाइव स्ट्रीमिंग एजेंसी
         </div>
         <h1 className="font-display-lg text-4xl md:text-6xl font-black text-on-surface dark:text-white mb-6 leading-tight max-w-4xl mx-auto">
-          लाइव स्ट्रीमिंग होस्ट या एजेंसी पार्टनर बनकर{' '}
+          लाइव स्ट्रीमिंग एजेंसी पार्टनर बनकर{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
             हर महीने कमाई करें
           </span>
         </h1>
         <p className="text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Livengage भारत और दुनिया भर में {SITE_STATS.creators} से अधिक क्रिएटर्स और एजेंट्स का भरोसेमंद नेटवर्क है। Vone App (Poppo Live), Chill Chat (Chamet) और Niki Live पर सीधे बैंक व UPI में साप्ताहिक भुगतान पाएं।
+          Livengage भारत और दुनिया भर में {SITE_STATS.creators} से अधिक क्रिएटर्स और पार्टनर एजेंट्स का भरोसेमंद नेटवर्क है। Vone App (Poppo Live), Chill Chat (Chamet) और Niki Live पर अपनी एजेंसी शुरू करें और सीधे बैंक व UPI में साप्ताहिक कमीशन पाएं।
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
           <Link
-            href="/become-a-host"
+            href="/become-an-agent"
             className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-xl"
           >
-            <span>होस्ट के लिए आवेदन करें</span>
+            <span>एजेंट के रूप में जुड़ें</span>
             <ArrowRight className="w-5 h-5" />
           </Link>
           <Link
-            href="/become-an-agent"
+            href="/agent-ecosystem"
             className="px-8 py-4 rounded-full border-2 border-outline-variant text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container transition-colors"
           >
-            एजेंट के रूप में जुड़ें
+            एजेंसी इकोसिस्टम देखें
           </Link>
         </div>
 

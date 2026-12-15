@@ -65,7 +65,7 @@ export default function GrowthStrategyPage() {
           headingHighlight: 'Command the Market?',
           description: GROWTH_CTA_DATA.description,
           primaryCtaLabel: GROWTH_CTA_DATA.buttonText,
-          primaryCtaHref: '/become-a-host',
+          primaryCtaHref: '/become-an-agent',
         }} 
       />
     </main>

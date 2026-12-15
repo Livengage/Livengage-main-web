@@ -1,3 +1,5 @@
+import { VONE_LINKS } from '@/constants/site-stats';
+
 export interface FallbackPartnerApp {
   slug: string;
   name: string;
@@ -46,63 +48,63 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
     slug: 'vone-app-agency',
     name: 'Vone App (Poppo Live)',
     appName: 'Vone App',
-    metaTitle: 'Vone App (Poppo Live) Agency India – Livengage',
+    metaTitle: 'Become a VONE App (Poppo Live) Agent India – Livengage',
     metaDescription:
-      'Join the Vone app (Poppo Live) as a host or agent in India. How Vone works, how hosts earn, payouts via UPI and bank, and free registration with Livengage.',
+      'Become a VONE App (Poppo Live) Agent in India with Livengage. Launch your free sub-agency, recruit creators, download VONE App, and earn weekly commissions via UPI & bank.',
     operatingSystem: 'Android, iOS',
     ratingValue: '4.9',
     reviewCount: '3420',
     hero: {
-      badgeText: 'Verified Agency Program',
-      titlePart1: 'Earn on the Vone App (Poppo Live) as a Host or Agent',
+      badgeText: 'Official VONE App Agency Program',
+      titlePart1: 'Become a VONE App (Poppo Live) Agent',
       titleHighlight: '',
       description:
-        'Connect with global callers, convert virtual gifts to Points, and scale your sub-agency with high caller engagement and weekly UPI & bank settlements.',
-      primaryCtaLabel: 'Join via Livengage',
-      primaryCtaUrl: '/become-a-host',
-      secondaryCtaLabel: 'Register Sub-Agency',
-      secondaryCtaUrl: '/become-an-agent',
+        'Build and scale your own VONE App sub-agency with Livengage. Recruit creators, track team volume, and earn platform-funded weekly commissions via UPI and Indian bank transfer.',
+      primaryCtaLabel: 'Become a VONE Agent',
+      primaryCtaUrl: '/become-an-agent',
+      secondaryCtaLabel: 'Download VONE App',
+      secondaryCtaUrl: VONE_LINKS.agentDownloadUrl,
       statsValue: 'Weekly',
-      statsLabel: 'Direct Bank & UPI Settlements',
+      statsLabel: 'Agent Commission Settlements',
       heroImage: {
         url: 'https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1200&auto=format&fit=crop',
-        alternativeText: 'Vone App live streaming interface and host broadcast',
+        alternativeText: 'Vone App live streaming agency partner program',
       },
     },
     benefits: {
-      heading: 'Why Stream on Vone App with Livengage?',
+      heading: 'Why Launch Your VONE App Agency with Livengage?',
       description:
-        'Vone App delivers explosive engagement for 1-on-1 video match callers and party room entertainers with unmatched agency backing.',
+        'VONE App delivers high host engagement across solo live rooms and PK battles, giving partner agents strong recurring commission potential.',
       benefits: [
         {
-          title: 'High Call Velocity',
-          description: 'Instant global call queueing keeps your screen active and multiplies your earning potential.',
-          icon: 'call',
+          title: 'Platform-Funded Commissions',
+          description: 'Earn tiered commission overrides paid by the platform without deducting anything from your hosts.',
+          icon: 'payments',
         },
         {
-          title: 'Direct Agency VIP Status',
-          description: 'Livengage provides verified host shields, priority server ranking, and dispute mediation.',
+          title: 'Official Agency Dashboard',
+          description: 'Track host broadcast hours, points volume, and weekly commission summaries in real time.',
           icon: 'verified',
         },
         {
-          title: 'Instant Weekly Withdrawals',
-          description: 'Weekly automated transfers directly to your bank account, UPI, or Payoneer.',
-          icon: 'payments',
+          title: 'Weekly India Payouts',
+          description: 'Receive weekly agency settlements directly via UPI or IMPS/NEFT bank transfer.',
+          icon: 'account_balance_wallet',
         },
       ],
     },
     faqs: {
-      heading: 'Vone App FAQs',
+      heading: 'Vone App Agent FAQs',
       faqs: [
         {
-          question: 'What is Vone App?',
+          question: 'How do I become a VONE App agent?',
           answer:
-            'Vone App is a premier video calling and live streaming application partnered with Poppo Live, offering high-paying 1-on-1 interactions and party broadcasting.',
+            'Apply free through Livengage on our Become an Agent page, download the VONE App using our official link, and receive your sub-agency code within 24 hours.',
         },
         {
-          question: 'How do I join Vone App as an agency creator?',
+          question: 'How much does it cost to start a VONE App agency?',
           answer:
-            'Apply through Livengage by submitting your basic details on our Become a Host page. We assign your agency ID and complete verification within 24 hours.',
+            'Starting a VONE App sub-agency with Livengage is 100% free with zero registration fees or security deposits.',
         },
       ],
     },
@@ -123,10 +125,10 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       titleHighlight: '',
       description:
         'Chamet is now Chill Chat in India. Join as a verified host or Indian sub-agent for 1-on-1 video calls, virtual gifts, and weekly UPI & Indian bank payouts.',
-      primaryCtaLabel: 'Join via Livengage',
-      primaryCtaUrl: '/become-a-host',
-      secondaryCtaLabel: 'Become an Agent',
-      secondaryCtaUrl: '/become-an-agent',
+      primaryCtaLabel: 'Join as an Agent',
+      primaryCtaUrl: '/become-an-agent',
+      secondaryCtaLabel: 'Learn More',
+      secondaryCtaUrl: '#benefits',
       statsValue: 'Weekly',
       statsLabel: 'UPI & INR Bank Payouts',
       heroImage: {
@@ -183,10 +185,10 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       titleHighlight: '',
       description:
         'Turn your talent into daily earnings with flexible party room streaming, accessible payout targets, and high commission agency structures.',
-      primaryCtaLabel: 'Join via Livengage',
-      primaryCtaUrl: '/become-a-host',
-      secondaryCtaLabel: 'Agency Registration',
-      secondaryCtaUrl: '/become-an-agent',
+      primaryCtaLabel: 'Join as an Agent',
+      primaryCtaUrl: '/become-an-agent',
+      secondaryCtaLabel: 'Agency Program',
+      secondaryCtaUrl: '/agent-ecosystem',
       statsValue: '100% Free',
       statsLabel: 'Agency Onboarding',
       heroImage: {
@@ -226,24 +228,24 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
     slug: 'poppo-live-agency',
     name: 'Poppo Live',
     appName: 'Poppo Live',
-    metaTitle: 'Poppo Live Agency: Earn as a Host – Livengage',
+    metaTitle: 'Become a VONE / Poppo Live Agent – Livengage',
     metaDescription:
-      'Join the international Poppo Live agency program with Livengage. Global host opportunities, verified agency support. Indian creators should visit our official Vone App page.',
+      'Launch your VONE App (Poppo Live) sub-agency with Livengage. Free agent onboarding, VONE App download, and weekly payouts.',
     operatingSystem: 'Android, iOS',
     ratingValue: '4.8',
     reviewCount: '4500',
     hero: {
-      badgeText: 'International Agency Program',
-      titlePart1: 'Earn on Poppo Live with a Verified Agency',
+      badgeText: 'Official VONE / Poppo Agency Program',
+      titlePart1: 'Become a VONE App (Poppo Live) Agent',
       titleHighlight: '',
       description:
-        'Start your international live streaming career or build your sub-agency network on Poppo Live. Note: For creators based in India, please apply through our official Vone App program for direct UPI and Indian bank settlements.',
-      primaryCtaLabel: 'Apply as a Host',
-      primaryCtaUrl: '/become-a-host',
-      secondaryCtaLabel: 'Indian Creators: Vone App',
-      secondaryCtaUrl: '/vone-app-agency',
+        'Build your sub-agency network on VONE App (Poppo Live) with Livengage. Get official agency setup, recruitment support, and weekly commission payouts.',
+      primaryCtaLabel: 'Become a VONE Agent',
+      primaryCtaUrl: '/become-an-agent',
+      secondaryCtaLabel: 'Download VONE App',
+      secondaryCtaUrl: VONE_LINKS.agentDownloadUrl,
       statsValue: '24/7',
-      statsLabel: 'Active Host Community',
+      statsLabel: 'Active Agency Support',
       heroImage: {
         url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop',
         alternativeText: 'Poppo Live verified host and agency community',

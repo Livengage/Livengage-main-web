@@ -50,12 +50,12 @@ export function Footer() {
         <div>
           <p className="font-bold text-on-surface mb-6 font-headline-lg text-base">Solutions</p>
           <ul className="space-y-3.5 text-on-surface-variant text-sm">
-            <li><Link href="/become-a-host" className="hover:text-primary transition-colors">Become a Host</Link></li>
-            <li><Link href="/become-an-agent" className="hover:text-primary transition-colors">Become an Agent</Link></li>
+            <li><Link href="/become-an-agent" className="hover:text-primary transition-colors">Join as an Agent</Link></li>
             <li><Link href="/agent-ecosystem" className="hover:text-primary transition-colors">Agent Ecosystem</Link></li>
             <li><Link href="/agent-help" className="hover:text-primary transition-colors">Agent Help Center</Link></li>
             <li><Link href="/services" className="hover:text-primary transition-colors">Agency Services</Link></li>
-            <li><Link href="/blog" className="hover:text-primary transition-colors">Host &amp; Agency Guides</Link></li>
+            <li><Link href="/growth-strategy" className="hover:text-primary transition-colors">Growth Strategy</Link></li>
+            <li><Link href="/blog" className="hover:text-primary transition-colors">Agent &amp; App Guides</Link></li>
           </ul>
         </div>
 

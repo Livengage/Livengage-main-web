@@ -6,13 +6,13 @@ import {
 } from '@/types/talent-recruitment';
 
 export const TALENT_HERO: TalentHeroContent = {
-  badge: 'Livengage Scouting Program',
+  badge: 'Livengage Agency Scouting Program',
   titleLight: 'Live Streaming Talent Recruitment:',
-  titleHighlight: 'Apply to Become a Host',
+  titleHighlight: 'Join as an Agent',
   description:
-    'We scout and train new live streaming talent. Apply, get matched to the right app and start streaming with a dedicated Livengage manager.',
-  primaryButtonText: 'Submit Application',
-  secondaryButtonText: 'Learn More',
+    'Launch your live streaming agency with Livengage. Recruit and train creators, place them on top partner apps, and earn tiered commissions with a dedicated Livengage manager.',
+  primaryButtonText: 'Join as an Agent',
+  secondaryButtonText: 'Explore Agent Ecosystem',
   imageUrl:
     'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop',
   imageAlt:
@@ -61,10 +61,10 @@ export const VALUE_PROPOSITION: ValuePropositionContent = {
 };
 
 export const TALENT_CTA: TalentCTAContent = {
-  heading: 'Your Journey Starts Here',
+  heading: 'Your Agency Journey Starts Here',
   description:
-    "The Livengage recruitment cycle is currently open. Submit your application today.",
-  primaryButtonText: 'Submit Your Application',
+    "Livengage agent onboarding is open. Submit your partner agency application today.",
+  primaryButtonText: 'Join as an Agent',
   secondaryButtonText: 'Contact Us',
   footerText: 'Your application data is handled with 100% privacy.',
 };

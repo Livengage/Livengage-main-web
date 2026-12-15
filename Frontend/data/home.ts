@@ -1,14 +1,14 @@
 export const HOME_PAGE_DATA = {
   hero: {
     badgeText: 'Verified Live Streaming Agency',
-    headingPart1: 'Earn as a',
-    headingHighlight: 'Live Streaming Host',
-    headingPart3: 'or Agency Partner',
-    description: 'Livengage is a dedicated live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join with dedicated India support.',
-    primaryCtaLabel: 'Become a Host',
-    primaryCtaHref: '/become-a-host',
-    secondaryCtaLabel: 'Become an Agent',
-    secondaryCtaHref: '/become-an-agent',
+    headingPart1: 'Join as an',
+    headingHighlight: 'Agency Partner',
+    headingPart3: 'on Top Live Apps',
+    description: 'Livengage is a dedicated live streaming agency empowering partner agents to recruit creators, scale sub-agencies, and earn tiered commissions across Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. 100% free to join with dedicated India support.',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Explore Agent Ecosystem',
+    secondaryCtaHref: '/agent-ecosystem',
     creatorCount: '6,500+',
     earningsAmount: 'Weekly',
     heroImage: { url: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80', alternativeText: 'Livengage creator live streaming studio setup' },
@@ -28,26 +28,26 @@ export const HOME_PAGE_DATA = {
     ]
   },
   services: {
-    heading: 'Elevating Talent, Empowering Agents',
-    description: 'At Livengage, we provide end-to-end support to ensure you succeed in the digital broadcasting world.',
+    heading: 'Empowering Agents, Scaling Agencies',
+    description: 'At Livengage, we provide end-to-end agency infrastructure, recruitment playbooks, and dashboard tools to grow your partner team.',
     services: [
       {
-        title: 'Talent Incubation',
-        description: 'We provide the training, resources, and continuous support needed to maximize your audience engagement and earnings.',
-        iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/1903/1903112.png', alternativeText: 'Talent' },
-        linkText: 'Become a Host',
-        href: '/become-a-host'
+        title: 'Host Recruitment Pipeline',
+        description: 'We equip partner agents with proven onboarding workflows, training resources, and fast verification to activate new streamers.',
+        iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/1903/1903112.png', alternativeText: 'Recruitment' },
+        linkText: 'Join as an Agent',
+        href: '/become-an-agent'
       },
       {
         title: 'Agency Management',
         description: 'We supply agents with the tools, operational frameworks, and high-commission structures required to manage large teams of successful streamers.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/862/862828.png', alternativeText: 'Agency' },
-        linkText: 'Become an Agent',
-        href: '/become-an-agent'
+        linkText: 'Explore Agent Ecosystem',
+        href: '/agent-ecosystem'
       },
       {
         title: 'Strategic Matchmaking',
-        description: 'We pair the right talent with the right platforms, ensuring a perfect fit for your content style and audience demographics.',
+        description: 'We help agencies place recruited creators onto the highest-converting apps for their language, region, and audience demographics.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/3233/3233483.png', alternativeText: 'Analytics' },
         linkText: 'Growth Strategy',
         href: '/growth-strategy'
@@ -55,29 +55,29 @@ export const HOME_PAGE_DATA = {
     ]
   },
   whyChooseUs: {
-    heading: 'Why Partner With Livengage',
-    description: 'We bridge the gap between raw talent and top-tier live-streaming apps. You get the platform access to make it happen.',
+    heading: 'Why Build Your Agency With Livengage',
+    description: 'We bridge the gap between ambitious agency leaders and top-tier live-streaming apps with direct agency codes and 24/7 partner support.',
     badge1: 'Trusted Agency',
     badge2: 'Global Reach',
     cell2: {
       heading: 'Zero Startup Cost',
-      description: 'Start streaming and earning immediately without any upfront fees.',
+      description: 'Launch your sub-agency and start recruiting immediately without any upfront or license fees.',
       bigNumber: '0',
       label: 'Fees'
     },
     cell3: {
       icon: 'support_agent',
-      heading: 'Dedicated Mentor',
-      description: 'Get paired with an experienced manager to guide you through best practices.'
+      heading: 'Dedicated Account Manager',
+      description: 'Get paired with an experienced agency director to guide your recruitment, verification, and scaling.'
     },
     cell4: {
       icon: 'public',
-      heading: 'Global Audience',
-      description: 'Connect with millions of users worldwide and build an international fanbase.'
+      heading: 'Global Recruitment',
+      description: 'Recruit hosts across India and 50+ countries and earn commissions on international team volume.'
     },
     cell5: {
-      heading: 'Top Tier Revenue',
-      description: 'Enjoy the highest revenue share models in the industry for both hosts and agents.',
+      heading: 'Top Tier Agent Commissions',
+      description: 'Earn industry-leading platform-funded commission overrides with zero deductions from your hosts.',
       progressLabel: 'Elite Tier'
     }
   },
@@ -119,30 +119,30 @@ export const HOME_PAGE_DATA = {
     heading: 'Frequently Asked Questions',
     faqs: [
       {
-        question: 'How do I become a host?',
-        answer: 'Simply fill out the application form on our Become a Host page, and our team will match you with the best live-streaming app for your style.'
-      },
-      {
-        question: 'What do I need to start?',
-        answer: 'All you need is a smartphone, a good internet connection, and an engaging personality! We provide the training.'
+        question: 'How do I join Livengage as an agent?',
+        answer: 'Fill out the quick registration form on our Become an Agent page. Our partnership team will issue your official agency code and onboarding guide within 24 hours.'
       },
       {
         question: 'How do agents make money?',
-        answer: 'Agents earn high-tier commissions based on the total earnings of the hosts they recruit and manage.'
+        answer: 'Agents earn platform-funded tiered commission overrides (typically 8% to 25%) based on the total verified earnings of the hosts and sub-agents in their roster.'
+      },
+      {
+        question: 'Is there any startup fee to become a sub-agent?',
+        answer: 'No. Partnering with Livengage as an agent is 100% free with zero registration fees, deposits, or software charges.'
       },
       {
         question: 'Which apps do you partner with?',
-        answer: 'We partner with the leading global platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, Bigo Live, and Crush Live.'
+        answer: 'We partner with leading global platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live.'
       }
     ]
   },
   cta: {
     headingPart1: 'Ready to build',
-    headingHighlight: 'your digital empire?',
-    description: 'Choose your path today. Whether you want to perform on stage or manage a team of stars, Livengage is your launchpad.',
-    primaryCtaLabel: 'Apply as a Host',
-    primaryCtaHref: '/become-a-host',
-    secondaryCtaLabel: 'Register as an Agent',
-    secondaryCtaHref: '/become-an-agent'
+    headingHighlight: 'your agency empire?',
+    description: 'Join Livengage as an official agency partner today. Recruit hosts, track performance, and earn tiered weekly commissions with zero startup fees.',
+    primaryCtaLabel: 'Join as an Agent',
+    primaryCtaHref: '/become-an-agent',
+    secondaryCtaLabel: 'Contact Support',
+    secondaryCtaHref: '/contact-us'
   }
 };

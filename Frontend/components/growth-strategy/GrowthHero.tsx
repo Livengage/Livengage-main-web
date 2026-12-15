@@ -32,7 +32,7 @@ export function GrowthHero({
           <div className="flex flex-col sm:flex-row gap-stack-md">
             {primaryButtonText && (
               <Link
-                href="/become-a-host"
+                href="/become-an-agent"
                 className="bg-primary text-white px-8 py-4 rounded-xl font-headline-lg text-body-lg shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 hover:-translate-y-1 active:scale-95 group"
               >
                 {primaryButtonText}{' '}
@@ -41,7 +41,7 @@ export function GrowthHero({
             )}
             {secondaryButtonText && (
               <Link
-                href="/become-an-agent"
+                href="/agent-ecosystem"
                 className="bg-surface-container-lowest dark:bg-white/5 border border-outline-variant/50 dark:border-white/10 px-8 py-4 rounded-xl font-headline-lg text-body-lg hover:bg-surface-container-low dark:hover:bg-white/10 transition-colors hover:-translate-y-1 active:scale-95 text-on-surface dark:text-white backdrop-blur-sm"
               >
                 {secondaryButtonText}

@@ -24,7 +24,7 @@ function resolveTileLink(titleOrName: string): string {
   if (lower.includes('chamet') || lower.includes('chill')) return '/chill-chat-agency';
   if (lower.includes('poppo') || lower.includes('vone')) return '/vone-app-agency';
   if (lower.includes('niki')) return '/niki-live-agency';
-  return '/become-a-host';
+  return '/become-an-agent';
 }
 
 function renderAppIcon(titleOrName: string, iconColor: string) {

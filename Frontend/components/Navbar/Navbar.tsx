@@ -59,7 +59,7 @@ export function Navbar() {
     { name: isHindi ? 'होम' : 'Home', href: isHindi ? '/hi' : '/' },
     { name: isHindi ? 'हमारे बारे में' : 'About Us', href: '/about-us' },
     { name: isHindi ? 'सेवाएं' : 'Services', href: '/services' },
-    { name: isHindi ? 'होस्ट बनें' : 'Registration', href: '/become-a-host' },
+    { name: isHindi ? 'एजेंट बनें' : 'Registration', href: '/become-an-agent' },
     { name: isHindi ? 'ब्लॉग' : 'Blog', href: '/blog' },
   ];
 

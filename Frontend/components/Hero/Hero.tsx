@@ -9,12 +9,8 @@ interface Props {
 }
 
 export function Hero({ data }: Props) {
-  // Enforce approved SEO H1 and copy from Section 3.2
-  const heroH1 = 'Earn as a Live Streaming Host or Agency Partner';
   const heroDescription =
-    data?.description && data.description.toLowerCase().includes('live streaming agency')
-      ? data.description.replace(/\bofficial live streaming agency\b/gi, 'dedicated live streaming agency')
-      : 'Livengage is a dedicated live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. Free to join with dedicated India support.';
+    'Livengage is a dedicated live streaming agency empowering partner agents to recruit creators, scale sub-agencies, and earn tiered commissions across Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. 100% free to join with dedicated India support.';
 
   const creatorCount = SITE_STATS.creators; // '6,500+'
 
@@ -38,15 +34,9 @@ export function Hero({ data }: Props) {
           </div>
 
           <h1 className="font-display-lg text-display-md md:text-display-lg leading-tight mb-6 text-on-surface dark:text-white">
-            Earn as a{' '}
-            <span className="text-gradient italic">Live Streaming Host</span> or Agency Partner
+            Join as an{' '}
+            <span className="text-gradient italic">Agency Partner</span> on Top Live Apps
           </h1>
-
-          {data?.headingPart1 && data.headingPart1 !== 'Earn as a' && (
-            <p className="text-primary dark:text-secondary-container font-semibold text-lg mb-4">
-              {data.headingPart1} {data.headingHighlight} {data.headingPart3}
-            </p>
-          )}
 
           <p className="font-body-lg text-on-surface-variant max-w-xl mb-12 leading-relaxed">
             {heroDescription}
@@ -54,17 +44,17 @@ export function Hero({ data }: Props) {
 
           <div className="flex flex-col sm:flex-row gap-6">
             <Link
-              href={data?.primaryCtaHref || '/become-a-host'}
+              href="/become-an-agent"
               className="cursor-pointer btn-gradient px-10 py-5 rounded-full text-white font-bold text-lg flex items-center justify-center gap-3 group shadow-xl dark:shadow-[0_0_20px_rgba(218,38,118,0.3)]"
             >
-              {data?.primaryCtaLabel || 'Become a Host'}
+              Join as an Agent
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              href={data?.secondaryCtaHref || '/become-an-agent'}
+              href="/agent-ecosystem"
               className="cursor-pointer bg-surface-container border-2 border-outline-variant dark:glass-card dark:border-none px-10 py-5 rounded-full text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-surface-container-high dark:hover:border-primary-container transition-colors"
             >
-              {data?.secondaryCtaLabel || 'Become an Agent'}
+              Explore Agent Program
             </Link>
           </div>
 
@@ -86,7 +76,7 @@ export function Hero({ data }: Props) {
               </div>
             </div>
             <p className="text-sm font-medium text-on-surface-variant">
-              <span className="font-bold text-primary dark:text-white">{creatorCount}</span> creators trust us worldwide
+              <span className="font-bold text-primary dark:text-white">{creatorCount}</span> creators &amp; agents trust us worldwide
             </p>
           </div>
         </div>
@@ -99,7 +89,7 @@ export function Hero({ data }: Props) {
               priority
               fetchPriority="high"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-              alt={data.heroImage.alternativeText || 'Livengage verified live streaming creator broadcasting on top partner apps'}
+              alt={data.heroImage.alternativeText || 'Livengage verified live streaming agency setup'}
               className="object-cover"
               src={getMediaUrl(data.heroImage.url) || ''}
             />
@@ -107,9 +97,9 @@ export function Hero({ data }: Props) {
             <div className="absolute bottom-8 left-8 right-8 text-white">
               <div className="flex items-center gap-3 mb-2">
                 <span className="flex h-3 w-3 rounded-full bg-red-500 animate-pulse"></span>
-                <span className="font-bold tracking-wider text-sm">LIVE NOW</span>
+                <span className="font-bold tracking-wider text-sm">AGENT PROGRAM OPEN</span>
               </div>
-              <p className="font-display-lg text-2xl font-bold">Go live with dedicated agency coaching</p>
+              <p className="font-display-lg text-2xl font-bold">Build &amp; scale your verified streaming agency</p>
             </div>
           </div>
         )}

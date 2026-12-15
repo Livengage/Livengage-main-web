@@ -25,6 +25,7 @@ import { PartnerApps } from '@/components/PartnerApps';
 import { FALLBACK_PARTNER_APPS } from '@/data/partner-apps';
 import { APP_RICH_CONTENT } from '@/data/app-pages-content';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
+import { VONE_LINKS } from '@/constants/site-stats';
 
 export async function generateStaticParams() {
   const staticSlugs = [
@@ -189,18 +190,38 @@ export default async function PartnerAppPage({
   if (!alternateName && (slug.includes('chill') || slug.includes('chamet'))) alternateName = 'Chamet';
 
   const activeFaqs = rich?.faqs || appData?.faqs?.faqs || [];
+  const isVonePage =
+    slug === 'vone-app-agency' ||
+    slug === 'poppo-live-agency' ||
+    slug === 'vone' ||
+    slug === 'poppo' ||
+    slug === 'partner-app';
 
-  // Ensure hero uses verified non-exaggerated stats and "Join via Livengage" CTA
+  // Ensure hero uses verified non-exaggerated stats and Agent-focused CTAs
   const heroData = appData?.hero
     ? {
         ...appData.hero,
-        primaryCtaLabel: 'Join via Livengage',
-        primaryCtaUrl: '/become-a-host',
-        statsValue: appData.hero.statsValue === '$40M+' ? 'Weekly' : appData.hero.statsValue,
-        statsLabel:
-          appData.hero.statsValue === '$40M+'
-            ? 'Verified UPI & Bank Payouts'
-            : appData.hero.statsLabel,
+        primaryCtaLabel: isVonePage ? 'Become a VONE Agent' : 'Join as an Agent',
+        primaryCtaUrl: '/become-an-agent',
+        ...(isVonePage
+          ? {
+              badgeText: 'Official VONE App Agency Program',
+              titlePart1: 'Become a VONE App (Poppo Live) Agent',
+              titleHighlight: '',
+              description:
+                'Build and scale your own VONE App sub-agency with Livengage. Recruit creators, track team volume, and earn platform-funded weekly commissions in INR via UPI and bank transfer—100% free to join.',
+              secondaryCtaLabel: 'Download VONE App',
+              secondaryCtaUrl: VONE_LINKS.agentDownloadUrl,
+              statsValue: 'Weekly',
+              statsLabel: 'Agent Commission Payouts',
+            }
+          : {
+              statsValue: appData.hero.statsValue === '$40M+' ? 'Weekly' : appData.hero.statsValue,
+              statsLabel:
+                appData.hero.statsValue === '$40M+'
+                  ? 'Verified UPI & Bank Payouts'
+                  : appData.hero.statsLabel,
+            }),
       }
     : null;
 
@@ -255,7 +276,9 @@ export default async function PartnerAppPage({
           {appData?.technicalRequirements && <PartnerAppTechReqs data={appData.technicalRequirements} />}
         </>
       )}
-      <PartnerApps data={{ heading: 'Featured Partner Apps', apps: EXACT_FEATURED_PARTNER_APPS }} />
+      {!isVonePage && (
+        <PartnerApps data={{ heading: 'Featured Partner Apps', apps: EXACT_FEATURED_PARTNER_APPS }} />
+      )}
     </div>
   );
 }

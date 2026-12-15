@@ -1,8 +1,8 @@
 export const SERVICES_HERO = {
-  badge: 'Livengage Support',
-  heading: 'Live Streaming Agency Services for Hosts and Agents',
+  badge: 'Livengage Agency Support',
+  heading: 'Live Streaming Agency Services for Partner Agents',
   description:
-    'Host recruitment, agent training, platform placement and 24/7 support for live streaming creators on Vone, Chill Chat, Niki Live and Bigo Live.',
+    'Sub-agency onboarding, host recruitment training, platform placement, and 24/7 partner support across Vone, Chill Chat, Niki Live, and Bigo Live.',
 };
 
 export const SERVICES_LIST = [
@@ -85,11 +85,11 @@ export const SERVICES_STATS = [
 ];
 
 export const SERVICES_CTA = {
-  heading: 'Ready to Change Your Life?',
+  heading: 'Ready to Scale Your Agency?',
   description:
-    'Join thousands of creators and agency leaders who trust Livengage to power their growth on the world\'s top platforms.',
-  primaryCtaLabel: 'Apply as a Host',
-  primaryCtaHref: '/become-a-host',
-  secondaryCtaLabel: 'Register as an Agent',
-  secondaryCtaHref: '/become-an-agent',
+    'Partner with Livengage to build your creator roster and earn weekly tiered commissions across the world\'s top live-streaming platforms.',
+  primaryCtaLabel: 'Join as an Agent',
+  primaryCtaHref: '/become-an-agent',
+  secondaryCtaLabel: 'Explore Agent Ecosystem',
+  secondaryCtaHref: '/agent-ecosystem',
 };

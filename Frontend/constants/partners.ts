@@ -7,8 +7,8 @@ export const MOCK_PARTNERS_DB: Record<string, PartnerPageData> = {
       title: 'Top Live Streaming Apps',
       description:
         "Livengage provides direct access and representation across the world's most lucrative streaming ecosystems. We connect elite talent with the best platforms to maximize growth.",
-      primaryButtonText: 'Apply as a Host',
-      secondaryButtonText: 'Become an Agent',
+      primaryButtonText: 'Join as an Agent',
+      secondaryButtonText: 'Explore Ecosystem',
     },
     platforms: [
       {
@@ -91,8 +91,8 @@ export const MOCK_PARTNERS_DB: Record<string, PartnerPageData> = {
       title: 'Ready to Shine on Top Platforms?',
       description:
         'Join Livengage and get matched with the perfect app for your talent.',
-      primaryButtonText: 'Become a Host',
-      secondaryButtonText: 'Register Agency',
+      primaryButtonText: 'Join as an Agent',
+      secondaryButtonText: 'Explore Ecosystem',
     },
   },
 };

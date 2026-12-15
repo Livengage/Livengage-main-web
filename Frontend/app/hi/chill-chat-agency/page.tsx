@@ -94,10 +94,10 @@ export default function HindiChillChatAgencyPage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
             <Link
-              href="/become-a-host"
+              href="/become-an-agent"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
             >
-              <span>Join via Livengage (फ्री आवेदन)</span>
+              <span>एजेंट के रूप में जुड़ें (फ्री आवेदन)</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink

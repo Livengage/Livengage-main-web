@@ -113,11 +113,11 @@ export const LEADERSHIP_TEAM = {
 };
 
 export const ABOUT_CTA = {
-  heading: 'Ready to Ignite Your Journey?',
+  heading: 'Ready to Build Your Agency?',
   description:
-    'Join a community that supports your growth. Transform your talent into a thriving online career.',
-  primaryCtaLabel: 'Become a Host',
-  primaryCtaHref: '/become-a-host',
+    'Join an agency network that supports your growth. Turn creator management into a thriving online business.',
+  primaryCtaLabel: 'Join as an Agent',
+  primaryCtaHref: '/become-an-agent',
   secondaryCtaLabel: 'Contact Us',
   secondaryCtaHref: '/contact-us',
 };

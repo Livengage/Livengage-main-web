@@ -6,12 +6,12 @@ import {
 } from '@/types/growth-strategy';
 
 export const GROWTH_HERO_DATA: GrowthHeroContent = {
-  badge: 'Growth Strategy',
-  title: 'Live Streaming Growth Strategy for Hosts and Agents',
+  badge: 'Agency Growth Strategy',
+  title: 'Live Streaming Growth Strategy for Partner Agents',
   description:
-    'Grow your live streaming income with stream reviews, PK battle tips, app algorithm updates and 1-on-1 mentoring from the Livengage team.',
-  primaryButtonText: 'Become a Host',
-  secondaryButtonText: 'Become an Agent',
+    'Scale your agency commissions with host onboarding reviews, PK battle playbooks, app algorithm updates, and 1-on-1 agency mentoring from Livengage.',
+  primaryButtonText: 'Join as an Agent',
+  secondaryButtonText: 'Explore Agent Ecosystem',
 };
 
 export const STRATEGIC_ANALYTICS_DATA: StrategicAnalyticsContent = {
@@ -66,7 +66,7 @@ export const REVENUE_ARCHITECTURE_DATA: RevenueArchitectureContent = {
 export const GROWTH_CTA_DATA: GrowthCTAContent = {
   heading: 'Ready to Command the Market?',
   description:
-    'Join Livengage today to multiply your earnings and expand your influence globally.',
-  buttonText: 'Join Us',
+    'Join Livengage as an agent today to scale your creator roster and expand your agency globally.',
+  buttonText: 'Join as an Agent',
   footerText: 'Your data is 100% secure.',
 };

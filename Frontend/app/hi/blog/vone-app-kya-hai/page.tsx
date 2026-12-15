@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, ShieldAlert, User } from 'lucide-react';
 import { ArticleJsonLd, BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
+import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+import { VONE_LINKS } from '@/constants/site-stats';
 
 const FAQS = [
   {
@@ -138,8 +140,8 @@ export default function HindiVoneBlogPage() {
               Vone App Agency India पेज
             </Link>{' '}
             देखें या{' '}
-            <Link href="/become-a-host" className="text-primary font-bold underline">
-              होस्ट आवेदन फॉर्म
+            <Link href="/become-an-agent" className="text-primary font-bold underline">
+              एजेंट आवेदन फॉर्म
             </Link>{' '}
             सबमिट करें।
           </p>
@@ -167,14 +169,24 @@ export default function HindiVoneBlogPage() {
         <div className="glass-card p-8 rounded-3xl border border-primary/25 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="font-bold text-xl text-on-surface dark:text-white mb-1">
-              Vone App (Poppo Live) होस्ट बनें
+              Vone App (Poppo Live) एजेंट बनें
             </h2>
-            <p className="text-sm text-on-surface-variant">100% फ्री रजिस्ट्रेशन · हिंदी मेंटर सपोर्ट</p>
+            <p className="text-sm text-on-surface-variant">100% फ्री सब-एजेंसी रजिस्ट्रेशन · साप्ताहिक UPI/बैंक कमीशन</p>
           </div>
-          <Link href="/become-a-host" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2 shrink-0">
-            <span>Join via Livengage</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link href="/become-an-agent" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2">
+              <span>Become a VONE Agent</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <TrackedInviteLink
+              app="vone"
+              href={VONE_LINKS.agentDownloadUrl}
+              className="px-6 py-3.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center gap-2 hover:bg-secondary/20 transition-colors"
+            >
+              <span>Download VONE App</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </TrackedInviteLink>
+          </div>
         </div>
       </div>
     </div>

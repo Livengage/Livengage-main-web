@@ -165,10 +165,10 @@ export default function EarningAppsPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/become-a-host"
+                  href="/become-an-agent"
                   className="px-5 py-2.5 rounded-full btn-gradient text-white text-xs font-bold"
                 >
-                  Join via Livengage
+                  Join as an Agent
                 </Link>
               </div>
             </div>

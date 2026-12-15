@@ -315,25 +315,25 @@ export default async function BlogDetailPage({ params }: Props) {
         <div className="mt-16 p-8 md:p-12 rounded-3xl bg-gradient-to-r from-primary/10 via-secondary-container/10 to-primary/5 border border-primary/20 dark:border-white/10 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
             <h3 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-              Ready to Multiply Your Streaming Earnings?
+              Ready to Build Your Live Streaming Agency?
             </h3>
             <p className="text-on-surface-variant dark:text-[#94A3B8]">
-              Join Livengage as an official verified host or register as an agency partner to unlock VIP payouts, mentor training, and 24/7 account support.
+              Partner with Livengage as an official agency leader to recruit hosts, access tracking dashboards, and earn weekly commission payouts with 24/7 support.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <Link
-              href="/become-a-host"
+              href="/become-an-agent"
               className="btn-gradient px-8 py-4 text-white rounded-full font-bold shadow-lg flex items-center justify-center gap-2 hover:scale-105 transition-transform"
             >
-              Apply as Host
+              Join as an Agent
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/become-an-agent"
+              href="/agent-ecosystem"
               className="glass-card px-8 py-4 text-on-surface dark:text-white rounded-full font-bold border border-outline-variant/30 hover:bg-surface-container transition-colors flex items-center justify-center"
             >
-              Become an Agent
+              Agent Ecosystem
             </Link>
           </div>
         </div>
