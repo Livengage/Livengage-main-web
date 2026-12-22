@@ -131,7 +131,7 @@ export function AppCard({
                 app: title,
               });
             }}
-            className="min-h-[44px] py-3 px-3 rounded-full bg-white text-on-surface font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+            className="min-h-[44px] py-3 px-3 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
           >
             Host Bano
           </Link>
