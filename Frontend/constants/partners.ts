@@ -1,4 +1,5 @@
 import { PartnerPageData } from '@/types/partners';
+import { SITE_STATS } from '@/constants/site-stats';
 
 export const MOCK_PARTNERS_DB: Record<string, PartnerPageData> = {
   ecosystem: {
@@ -82,9 +83,9 @@ export const MOCK_PARTNERS_DB: Record<string, PartnerPageData> = {
     successMetrics: {
       title: 'Our Ecosystem Impact',
       metrics: [
-        { value: '10k+', label: 'Active Hosts' },
+        { value: SITE_STATS.creators, label: 'Active Creators' },
         { value: '24/7', label: 'Support' },
-        { value: '5+', label: 'Top Apps' },
+        { value: '6+', label: 'Partner Apps' },
       ],
     },
     cta: {

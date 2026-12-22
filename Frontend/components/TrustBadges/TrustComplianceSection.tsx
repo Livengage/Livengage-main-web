@@ -1,7 +1,11 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, CreditCard, Headphones, Lock, ArrowRight } from 'lucide-react';
 import { SITE_STATS } from '@/constants/site-stats';
+import { APP_CATALOG } from '@/lib/apps';
+import { trackAppClick, trackCtaClick } from '@/lib/analytics';
 
 export function TrustComplianceSection() {
   const complianceFeatures = [
@@ -9,44 +13,34 @@ export function TrustComplianceSection() {
       icon: ShieldCheck,
       title: 'Direct Sub-Agency Representation',
       description:
-        'Official agency ID onboarding on Vone App (Poppo Live), Chill Chat (Chamet India), Niki Live, Chamet Global, and Bigo Live with transparent commission overrides.',
+        'Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, aur Bigo Live par direct official agency ID onboarding.',
       tag: 'Direct Onboarding',
     },
     {
       icon: CreditCard,
-      title: 'Structured Weekly Settlements',
+      title: 'Har Hafte UPI / Bank Payouts',
       description:
-        'Transparent weekly commission payout guidance via Indian UPI, IMPS/NEFT bank transfer, or Payoneer across 50+ supported countries.',
+        'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein, bina kisi hidden fees ke.',
       tag: 'Weekly Payouts',
     },
     {
       icon: Headphones,
-      title: 'Dedicated 24/7 Agency Support',
+      title: '24/7 Hindi & Hinglish Support',
       description:
-        'Continuous agent mentorship, host recruitment playbooks, CRM tracking setup, and priority dispute mediation from experienced managers.',
+        'Hosts jodo, unhe guide karo, aur har mahine kamao. Hamari team recruitment guide aur WhatsApp support deti hai.',
       tag: '24/7 Support',
     },
     {
       icon: Lock,
-      title: 'Zero Upfront Fees & Safety',
+      title: '100% Free Shuru Karein',
       description:
-        '100% free registration for partner agents and sub-agencies. No license fees, no hidden startup costs, and full operational privacy.',
+        'Free mein agency shuru karo, hum training aur support denge. Koi joining fee ya advance payment nahi lagta.',
       tag: '0% Startup Fees',
     },
   ];
 
-  const partnerPills = [
-    { name: 'Vone App (Poppo Live)', href: '/vone-app-agency', active: true },
-    { name: 'Chill Chat (Chamet India)', href: '/chill-chat-agency', active: true },
-    { name: 'Niki Live', href: '/niki-live-agency', active: true },
-    { name: 'Chamet Agency (Global)', href: '/chamet-agency', active: true },
-    { name: 'Bigo Live', href: '/bigo-live-agency', active: true },
-    { name: 'Compare Earning Apps', href: '/earning-apps', active: true },
-  ];
-
   return (
     <section className="py-[90px] relative overflow-hidden bg-surface-container-lowest/60 dark:bg-[#070110]/80 border-t border-outline-variant/30 dark:border-white/5">
-      {/* Background glow orbs */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[140px] pointer-events-none" />
 
@@ -57,13 +51,13 @@ export function TrustComplianceSection() {
             Verified Agency Network &amp; Trust
           </span>
           <h2 className="font-display-md text-3xl md:text-5xl font-black text-on-surface dark:text-white tracking-tight mb-6">
-            Enterprise Management. <br />
+            Free mein agency shuru karo, <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-              Transparent Creator Monetization.
+              hum training aur support denge.
             </span>
           </h2>
-          <p className="text-on-surface-variant dark:text-[#94A3B8] text-lg leading-relaxed">
-            Livengage connects over {SITE_STATS.creators} creators and partner sub-agencies with leading global broadcasting apps, backed by direct agency agreements and 24/7 dedicated support.
+          <p className="text-on-surface-variant dark:text-[#E2E8F0] text-lg leading-relaxed">
+            Livengage connects {SITE_STATS.creators} creators &amp; partner sub-agencies with official live-streaming platforms and 24/7 dedicated onboarding support.
           </p>
         </div>
 
@@ -79,16 +73,16 @@ export function TrustComplianceSection() {
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-[#FF5E89] group-hover:scale-110 transition-transform">
-                      <IconComponent className="w-6 h-6" />
+                      <IconComponent className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-surface-container dark:bg-white/5 text-on-surface-variant dark:text-[#CBD5E1]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-surface-container dark:bg-white/5 text-on-surface-variant dark:text-[#E2E8F0]">
                       {item.tag}
                     </span>
                   </div>
                   <h3 className="font-bold text-xl text-on-surface dark:text-white mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-on-surface-variant dark:text-[#94A3B8] leading-relaxed">
+                  <p className="text-sm text-on-surface-variant dark:text-[#E2E8F0] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -97,28 +91,107 @@ export function TrustComplianceSection() {
           })}
         </div>
 
-        {/* Live Streaming App Quick Links Strip */}
-        <div className="glass-card p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
-            <h3 className="font-bold text-lg text-on-surface dark:text-white mb-1">
-              Explore Our Partner Streaming Apps
-            </h3>
-            <p className="text-xs text-on-surface-variant dark:text-[#94A3B8]">
-              Dedicated sub-agency onboarding, CRM support, and weekly commission settlements.
-            </p>
+        {/* Explore Our Partner Streaming Apps (Cards with Host Bano & Agent Bano) */}
+        <div className="glass-card p-6 md:p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-bold text-xl md:text-2xl text-on-surface dark:text-white mb-1">
+                Explore Our Partner Streaming Apps
+              </h3>
+              <p className="text-sm text-on-surface-variant dark:text-[#E2E8F0]">
+                Apna pasandida app chunein — seedhe Host Bano ya Agent Bano apply karein (selected app ke saath).
+              </p>
+            </div>
+            <Link
+              href="/earning-apps"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0"
+            >
+              <span>Compare All Apps</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {partnerPills.map((pill, idx) => (
-              <Link
-                key={idx}
-                href={pill.href}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all border border-outline-variant/40 dark:border-white/10 bg-surface dark:bg-white/5 text-on-surface dark:text-white hover:border-primary hover:text-primary dark:hover:text-[#FF5E89] shadow-sm hover:shadow"
-              >
-                <span>{pill.name}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {APP_CATALOG.map((appItem) => {
+              const hostHref = `/become-a-host?app=${appItem.querySlug}#apply`;
+              const agentHref = `/become-an-agent?app=${appItem.querySlug}#apply`;
+
+              return (
+                <div
+                  key={appItem.querySlug}
+                  className="rounded-2xl border border-outline-variant/30 dark:border-white/10 bg-surface dark:bg-white/5 p-5 flex flex-col justify-between gap-4 hover:border-primary/50 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="font-bold text-base text-on-surface dark:text-white">
+                        {appItem.label}
+                      </h4>
+                      <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] mt-1">
+                        Free onboarding &bull; Weekly UPI/Bank payout
+                      </p>
+                    </div>
+                    <Link
+                      href={appItem.agencyPath}
+                      onClick={() =>
+                        trackAppClick({
+                          app: appItem.option,
+                          action: 'card',
+                          source: 'explore_partner_apps',
+                          destination: appItem.agencyPath,
+                        })
+                      }
+                      className="text-xs font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0 inline-flex items-center gap-1"
+                    >
+                      <span>Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      href={hostHref}
+                      onClick={() => {
+                        trackAppClick({
+                          app: appItem.option,
+                          action: 'host_bano',
+                          source: 'explore_partner_apps',
+                          destination: hostHref,
+                        });
+                        trackCtaClick({
+                          label: 'Host Bano',
+                          destination: hostHref,
+                          source: 'explore_partner_apps',
+                          app: appItem.option,
+                        });
+                      }}
+                      className="min-h-[44px] px-3 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center hover:bg-primary/5 transition-colors"
+                    >
+                      Host Bano
+                    </Link>
+                    <Link
+                      href={agentHref}
+                      onClick={() => {
+                        trackAppClick({
+                          app: appItem.option,
+                          action: 'agent_bano',
+                          source: 'explore_partner_apps',
+                          destination: agentHref,
+                        });
+                        trackCtaClick({
+                          label: 'Agent Bano',
+                          destination: agentHref,
+                          source: 'explore_partner_apps',
+                          app: appItem.option,
+                        });
+                      }}
+                      className="min-h-[44px] px-3 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center shadow"
+                    >
+                      Agent Bano
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

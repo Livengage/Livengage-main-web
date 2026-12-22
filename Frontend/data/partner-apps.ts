@@ -279,6 +279,61 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       ],
     },
   },
+  'livestream-agency': {
+    slug: 'livestream-agency',
+    name: 'Livestream',
+    appName: 'Livestream',
+    metaTitle: 'Livestream App Agency & Host Program India – Livengage',
+    metaDescription:
+      'Livestream App par Agent ya Host banein Livengage ke saath. Free agency registration, 10%–20% commission, aur weekly UPI/Bank payouts.',
+    operatingSystem: 'Android, iOS',
+    ratingValue: '4.8',
+    reviewCount: '3100',
+    hero: {
+      badgeText: 'Official Livestream Agency Program',
+      titlePart1: 'Join Livestream App as an',
+      titleHighlight: 'Agent or Host',
+      description:
+        'Livestream app par apni agency shuru karein ya host bankar daily live streaming se kamai karein. Free onboarding, simple Hinglish training aur weekly UPI/Bank payouts.',
+      primaryCtaLabel: 'Apply Karein – Free',
+      primaryCtaUrl: '#apply',
+      secondaryCtaLabel: 'WhatsApp Support',
+      secondaryCtaUrl: 'https://wa.me/918796802120',
+      statsValue: 'Weekly',
+      statsLabel: 'UPI & Bank Payouts',
+      heroImage: {
+        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',
+        alternativeText: 'Livestream App official agency onboarding',
+      },
+    },
+    benefits: {
+      heading: 'Livestream Agency Advantages',
+      description:
+        'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein bina kisi joining fee ke.',
+      benefits: [
+        {
+          title: 'Free Agency Onboarding',
+          description: 'Bina kisi registration charge ke official agency code aur mentor support paayein.',
+          icon: 'verified',
+        },
+      ],
+    },
+    faqs: {
+      heading: 'Livestream App FAQs',
+      faqs: [
+        {
+          question: 'Livestream app agent kaise banein?',
+          answer:
+            'Is page par diya gaya form bharein (Livestream already selected rahega). Hamari team 24 ghante mein aapko WhatsApp call karke free agency code aur training degi.',
+        },
+        {
+          question: 'Payout kaise aur kab milta hai?',
+          answer:
+            'Active hosts aur agents ko weekly settlement seedha Indian Bank account ya UPI ke zariye milta hai.',
+        },
+      ],
+    },
+  },
 };
 
 // Aliases mapping old slugs to fallback items correctly
@@ -289,5 +344,6 @@ FALLBACK_PARTNER_APPS['partner-app-3'] = FALLBACK_PARTNER_APPS['niki-live-agency
 FALLBACK_PARTNER_APPS['poppo'] = FALLBACK_PARTNER_APPS['poppo-live-agency'];
 FALLBACK_PARTNER_APPS['vone'] = FALLBACK_PARTNER_APPS['vone-app-agency'];
 FALLBACK_PARTNER_APPS['chamet'] = FALLBACK_PARTNER_APPS['chill-chat-agency'];
+FALLBACK_PARTNER_APPS['livestream'] = FALLBACK_PARTNER_APPS['livestream-agency'];
 FALLBACK_PARTNER_APPS['chill-chat'] = FALLBACK_PARTNER_APPS['chill-chat-agency'];
 FALLBACK_PARTNER_APPS['niki'] = FALLBACK_PARTNER_APPS['niki-live-agency'];

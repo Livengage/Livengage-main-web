@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
+import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 import {
   ContactHero,
   ContactForm,
@@ -127,11 +128,22 @@ export default function ContactPage() {
                 <span>{faq.question}</span>
                 <ChevronDown className="w-5 h-5 text-primary group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="mt-4 text-on-surface-variant dark:text-[#94A3B8] leading-relaxed">
+              <p className="mt-4 text-on-surface-variant dark:text-[#E2E8F0] leading-relaxed">
                 {faq.answer}
               </p>
             </details>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <TrackedWhatsAppLink
+            app="general"
+            source="faq"
+            message="Hello Livengage! Mujhe agency ya host registration ke baare mein sawal poochna hai."
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <span>Aur sawal? WhatsApp karein</span>
+          </TrackedWhatsAppLink>
         </div>
       </section>
     </main>

@@ -4,7 +4,7 @@ import React from 'react';
 import { trackWhatsAppClick } from '@/lib/analytics';
 
 interface TrackedWhatsAppLinkProps {
-  app: string;
+  app?: string;
   source: string;
   message: string;
   className?: string;
@@ -12,15 +12,18 @@ interface TrackedWhatsAppLinkProps {
   ariaLabel?: string;
 }
 
+export const OFFICIAL_WHATSAPP_NUMBER_DISPLAY = '+91 87968 02120';
+export const OFFICIAL_WHATSAPP_NUMBER_DIGITS = '918796802120';
+
 export function TrackedWhatsAppLink({
-  app,
+  app = 'general',
   source,
   message,
   className,
   children,
   ariaLabel,
 }: TrackedWhatsAppLinkProps) {
-  const href = `https://wa.me/918796802120?text=${encodeURIComponent(message)}`;
+  const href = `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER_DIGITS}?text=${encodeURIComponent(message)}`;
   return (
     <a
       href={href}

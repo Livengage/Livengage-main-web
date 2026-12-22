@@ -4,9 +4,9 @@ export const HOME_PAGE_DATA = {
     headingPart1: 'Join as an',
     headingHighlight: 'Agency Partner',
     headingPart3: 'on Top Live Apps',
-    description: 'Livengage is a dedicated live streaming agency empowering partner agents to recruit creators, scale sub-agencies, and earn tiered commissions across Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. 100% free to join with dedicated India support.',
-    primaryCtaLabel: 'Join as an Agent',
-    primaryCtaHref: '/become-an-agent',
+    description: 'Free mein agency shuru karo, hum training aur support denge. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, aur Bigo Live.',
+    primaryCtaLabel: 'Apply Now – Join as an Agent',
+    primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Explore Agent Ecosystem',
     secondaryCtaHref: '/agent-ecosystem',
     creatorCount: '6,500+',
@@ -23,31 +23,31 @@ export const HOME_PAGE_DATA = {
     stats: [
       { value: '6,500+', label: 'Active Creators Worldwide' },
       { value: '50+', label: 'Countries Represented' },
-      { value: '5+', label: 'Core Partner Platforms' },
+      { value: '6+', label: 'Partner Streaming Apps' },
       { value: '100% Free', label: 'To Join' }
     ]
   },
   services: {
-    heading: 'Empowering Agents, Scaling Agencies',
-    description: 'At Livengage, we provide end-to-end agency infrastructure, recruitment playbooks, and dashboard tools to grow your partner team.',
+    heading: 'Free mein agency shuru karo, hum training aur support denge',
+    description: 'Hosts jodo, unhe guide karo, aur har mahine kamao — 100% free official agency code aur WhatsApp support ke saath.',
     services: [
       {
-        title: 'Host Recruitment Pipeline',
-        description: 'We equip partner agents with proven onboarding workflows, training resources, and fast verification to activate new streamers.',
+        title: 'Hosts Jodo & Onboarding',
+        description: 'Naye streamers ko guide karo aur fast verification ke saath active karo — hum aapko poora Hindi/Hinglish training guide dete hain.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/1903/1903112.png', alternativeText: 'Recruitment' },
-        linkText: 'Join as an Agent',
-        href: '/become-an-agent'
+        linkText: 'Agent Bano',
+        href: '/become-an-agent#apply'
       },
       {
-        title: 'Agency Management',
-        description: 'We supply agents with the tools, operational frameworks, and high-commission structures required to manage large teams of successful streamers.',
+        title: 'Weekly Commission Management',
+        description: 'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein bina kisi joining charge ya software fees ke.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/862/862828.png', alternativeText: 'Agency' },
         linkText: 'Explore Agent Ecosystem',
         href: '/agent-ecosystem'
       },
       {
-        title: 'Strategic Matchmaking',
-        description: 'We help agencies place recruited creators onto the highest-converting apps for their language, region, and audience demographics.',
+        title: 'Right App Selection',
+        description: 'Jitne zyada active hosts, utna zyada commission (10%–20%). Har host ko sahi live app par match karein.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/3233/3233483.png', alternativeText: 'Analytics' },
         linkText: 'Growth Strategy',
         href: '/growth-strategy'
@@ -56,29 +56,29 @@ export const HOME_PAGE_DATA = {
   },
   whyChooseUs: {
     heading: 'Why Build Your Agency With Livengage',
-    description: 'We bridge the gap between ambitious agency leaders and top-tier live-streaming apps with direct agency codes and 24/7 partner support.',
+    description: 'Free mein agency shuru karo, hum training aur support denge — direct agency codes aur 24/7 WhatsApp help.',
     badge1: 'Trusted Agency',
-    badge2: 'Global Reach',
+    badge2: 'Weekly UPI/Bank',
     cell2: {
       heading: 'Zero Startup Cost',
-      description: 'Launch your sub-agency and start recruiting immediately without any upfront or license fees.',
+      description: 'Bina kisi fees ya deposit ke apni sub-agency shuru karein.',
       bigNumber: '0',
       label: 'Fees'
     },
     cell3: {
       icon: 'support_agent',
-      heading: 'Dedicated Account Manager',
-      description: 'Get paired with an experienced agency director to guide your recruitment, verification, and scaling.'
+      heading: 'Dedicated WhatsApp Manager',
+      description: 'Har kadam par Hindi/Hinglish onboarding aur recruitment guidance paayein.'
     },
     cell4: {
       icon: 'public',
-      heading: 'Global Recruitment',
-      description: 'Recruit hosts across India and 50+ countries and earn commissions on international team volume.'
+      heading: 'All-India & Global Reach',
+      description: 'Poore India aur 50+ countries se hosts jodkar weekly commission kamayein.'
     },
     cell5: {
-      heading: 'Top Tier Agent Commissions',
-      description: 'Earn industry-leading platform-funded commission overrides with zero deductions from your hosts.',
-      progressLabel: 'Elite Tier'
+      heading: '10%–20% Commission Tiers',
+      description: 'Jitne zyada active hosts, utna zyada commission (10%–20%) — seedha UPI ya Bank mein.',
+      progressLabel: 'Weekly Settlement'
     }
   },
   testimonials: {
@@ -119,29 +119,29 @@ export const HOME_PAGE_DATA = {
     heading: 'Frequently Asked Questions',
     faqs: [
       {
-        question: 'How do I join Livengage as an agent?',
-        answer: 'Fill out the quick registration form on our Become an Agent page. Our partnership team will issue your official agency code and onboarding guide within 24 hours.'
+        question: 'Livengage agent kaise banein?',
+        answer: 'Become an Agent page par 30 seconds mein apna naam, WhatsApp number aur city bharein. Hamari team 24 ghante mein aapko agency code aur guide degi.'
       },
       {
-        question: 'How do agents make money?',
-        answer: 'Agents earn platform-funded tiered commission overrides (typically 8% to 25%) based on the total verified earnings of the hosts and sub-agents in their roster.'
+        question: 'Agents ki kamai kaise hoti hai?',
+        answer: 'Jitne zyada active hosts, utna zyada commission (10%–20%). Aap apni team ke hosts ki kamai par commission har hafte UPI/Bank mein paate hain. Shuruaati agents ki kamai team size aur host activity par depend karti hai.'
       },
       {
-        question: 'Is there any startup fee to become a sub-agent?',
-        answer: 'No. Partnering with Livengage as an agent is 100% free with zero registration fees, deposits, or software charges.'
+        question: 'Kya sub-agent banne ki koi joining fee hai?',
+        answer: 'Nahi. Livengage ke saath agency shuru karna 100% free hai — koi registration fee ya deposit nahi lagta.'
       },
       {
-        question: 'Which apps do you partner with?',
-        answer: 'We partner with leading global platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live.'
+        question: 'Kaunse live streaming apps par agency milti hai?',
+        answer: 'Aap Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, Chamet, aur Bigo Live par free agency ya host apply kar sakte hain.'
       }
     ]
   },
   cta: {
-    headingPart1: 'Ready to build',
-    headingHighlight: 'your agency empire?',
-    description: 'Join Livengage as an official agency partner today. Recruit hosts, track performance, and earn tiered weekly commissions with zero startup fees.',
-    primaryCtaLabel: 'Join as an Agent',
-    primaryCtaHref: '/become-an-agent',
+    headingPart1: 'Free mein agency',
+    headingHighlight: 'shuru karein aaj hi!',
+    description: 'Hosts jodo, unhe guide karo, aur har mahine kamao. Hum aapko official agency code, training aur har hafte UPI/Bank payout support denge.',
+    primaryCtaLabel: 'Apply Now – Join as an Agent',
+    primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Contact Support',
     secondaryCtaHref: '/contact-us'
   }

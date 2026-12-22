@@ -2,7 +2,7 @@ import { VONE_LINKS } from '@/constants/site-stats';
 
 export interface AppRichContent {
   slug: string;
-  appKey: 'vone' | 'chill_chat' | 'niki' | 'bigo';
+  appKey: 'vone' | 'chill_chat' | 'livestream' | 'niki' | 'bigo';
   displayName: string;
   alternateName?: string;
   indiaNameNote: string;
@@ -678,5 +678,86 @@ export const APP_RICH_CONTENT: Record<string, AppRichContent> = {
       posterUrl: 'https://www.livengage.com/og/bigo-live-agency.png',
     },
     whatsappMessage: 'Hello Livengage! I want to inquire about Bigo Live Agency host contracts or sub-agency partnership.',
+  },
+  'livestream-agency': {
+    slug: 'livestream-agency',
+    appKey: 'livestream',
+    displayName: 'Livestream',
+    alternateName: 'Livestream App India',
+    indiaNameNote: 'Official Livestream Agency Program India · UPI & Bank Payouts',
+    ogImage: '/og-image.png',
+    metaTitle: 'Livestream App Agency & Host Registration India – Livengage',
+    metaDescription:
+      'Livestream App par official Agent ya Host banein Livengage ke saath. Free agency code, Hinglish onboarding support, aur har hafte UPI/Bank commission payouts.',
+    introHeading: 'Become a Livestream Agent or Host in India',
+    introParagraphs: [
+      'Free mein agency shuru karo, hum training aur support denge. Livengage ke saath aap Livestream app par apni sub-agency khol sakte hain aur apni team ke hosts ki kamai par har hafte UPI ya bank transfer mein commission pa sakte hain.',
+      'Hosts jodo, unhe guide karo, aur har mahine kamao. Jitne zyada active hosts aapki agency mein honge, utna zyada commission (10%–20%) aap unlock karenge.',
+    ],
+    whoCanJoinHeading: 'Kaun Livestream Agency Join Kar Sakta Hai?',
+    whoCanJoinIntro:
+      'India mein 18+ aspiring agency managers, influencers, aur creators bina kisi joining fee ke shuru kar sakte hain.',
+    eligibilityBullets: [
+      'Valid smartphone (Android ya iOS) aur stable 4G/5G/Wi-Fi internet connection.',
+      '18+ age requirement with active Indian Bank account ya UPI ID.',
+      'Hosts jodne aur unhe guide karne ki leadership capability (koi prior experience zaroori nahi).',
+      'Zero joining fee — Livengage registration 100% free hai.',
+    ],
+    requirementsTable: [
+      { category: 'Operating System', android: 'Android 9.0+', ios: 'iOS 13.0+' },
+      { category: 'Internet Speed', android: '10+ Mbps 4G/5G/Wi-Fi', ios: '10+ Mbps 4G/5G/Wi-Fi' },
+      { category: 'Payout Method', android: 'UPI / Indian Bank', ios: 'UPI / Indian Bank' },
+      { category: 'Joining Fee', android: '₹0 (100% Free)', ios: '₹0 (100% Free)' },
+    ],
+    stepsHeading: 'Livestream Agency Kaise Shuru Karein (5 Steps)',
+    steps: [
+      { name: 'Apply Online (Free)', text: 'Upar diya gaya form bharein — Livestream App already selected milega.' },
+      { name: 'WhatsApp Call & Guidance', text: '24 ghante ke andar hamare agency coordinator aapko WhatsApp par call karenge.' },
+      { name: 'Agency Code & Dashboard', text: 'Aapko official agency code aur real-time team tracking dashboard access milega.' },
+      { name: 'Hosts Jodo', text: 'Apne shehar aur social media se hosts jodein — hum aapko Hinglish training guide denge.' },
+      { name: 'Weekly Payout', text: 'Har hafte apni team ke active hosts ki kamai par commission seedha UPI/Bank mein paayein.' },
+    ],
+    earningsHeading: 'Livestream Commission & Weekly Payout Structure',
+    earningsParagraphs: [
+      'Jitne zyada active hosts, utna zyada commission (10%–20%). Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein bina kisi hidden deduction ke.',
+      'Shuruaati agents ki kamai team size aur host activity par depend karti hai. Hamari WhatsApp team aapko har stage par sahi guidance aur training deti hai.',
+    ],
+    payoutFacts: [
+      { label: 'Joining Fee', value: '₹0 (100% Free)' },
+      { label: 'Commission Tier', value: '10%–20% (team activity par)' },
+      { label: 'Settlement Cycle', value: 'Har Hafte (Weekly UPI / Bank)' },
+      { label: 'Support', value: '24/7 Hindi & Hinglish WhatsApp' },
+    ],
+    firstWeekHeading: 'New Livestream Agents ke liye First-Week Tips',
+    firstWeekTips: [
+      { title: 'Regular Active Hosts Par Focus Karein', detail: 'Rozana stream karne wale consistent hosts aapki agency ko steady growth dete hain.' },
+      { title: 'Simple Hinglish Checklist Share Karein', detail: 'Naye hosts ko audio, lighting aur profile setup ka 5-minute guide dekar pehle din se ready rakhein.' },
+      { title: 'WhatsApp Broadcast Group Banayein', detail: 'Daily platform events aur PK challenges ki update apne hosts ko ek group mein bhejein.' },
+      { title: 'Weekly Tracking Check Karein', detail: 'Agency dashboard par har host ke valid hours check karke unhe guide karte rahein.' },
+    ],
+    faqs: [
+      {
+        question: 'Livestream agency join karne ki koi fees hai kya?',
+        answer: 'Nahi. Livengage ke through Livestream agency aur host onboarding 100% free hai. Kabhi kisi ko advance payment na karein.',
+      },
+      {
+        question: 'Agent bankar kitna commission milta hai?',
+        answer: 'Shuruaati agents ki kamai team size aur host activity par depend karti hai. Aap 10%–20% tak commission tier achieve kar sakte hain.',
+      },
+      {
+        question: 'Payout UPI ya bank account mein kaise aata hai?',
+        answer: 'Har week cycle ke baad qualified balance seedha aapke registered Indian Bank account ya UPI ID mein transfer hota hai.',
+      },
+      {
+        question: 'Kya bina experience ke Agent ban sakte hain?',
+        answer: 'Haan. Hum aapko free mein agency shuru karna sikhate hain — training, posters aur host recruitment tips sab WhatsApp par milte hain.',
+      },
+    ],
+    relatedBlogs: [
+      { title: 'How to Build a Successful Live Streaming Agency', slug: '/blog/how-to-build-a-live-streaming-agency', desc: 'Step-by-step guide for scouting and mentoring active hosts.' },
+      { title: 'Live Streaming Camera Setup: 9 Phone-Only Tips', slug: '/blog/live-streaming-camera-setup-tips', desc: 'Simple smartphone lighting and framing upgrades for hosts.' },
+      { title: 'How to Start Live Streaming and Earn Money in 2026', slug: '/blog/how-to-start-live-streaming-and-earn', desc: 'Beginner playbook for creators joining live streaming apps.' },
+    ],
+    whatsappMessage: 'Hello Livengage! Mujhe Livestream App par Agent/Host registration ke baare mein jaankari chahiye.',
   },
 };

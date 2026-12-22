@@ -10,7 +10,7 @@ interface Props {
 
 export function Hero({ data }: Props) {
   const heroDescription =
-    'Livengage is a dedicated live streaming agency empowering partner agents to recruit creators, scale sub-agencies, and earn tiered commissions across Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. 100% free to join with dedicated India support.';
+    'Free mein agency shuru karo, hum training aur support denge. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein across Vone App, Chill Chat, Livestream, Chamet, Niki Live, aur Bigo Live.';
 
   const creatorCount = SITE_STATS.creators; // '6,500+'
 
@@ -42,19 +42,19 @@ export function Hero({ data }: Props) {
             {heroDescription}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <Link
-              href="/become-an-agent"
-              className="cursor-pointer btn-gradient px-10 py-5 rounded-full text-white font-bold text-lg flex items-center justify-center gap-3 group shadow-xl dark:shadow-[0_0_20px_rgba(218,38,118,0.3)]"
+              href="/become-an-agent#apply"
+              className="cursor-pointer btn-gradient px-8 md:px-10 py-4 md:py-5 rounded-full text-white font-bold text-base md:text-lg flex items-center justify-center gap-3 group shadow-xl dark:shadow-[0_0_20px_rgba(218,38,118,0.3)] min-h-[48px]"
             >
               Join as an Agent
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              href="/agent-ecosystem"
-              className="cursor-pointer bg-surface-container border-2 border-outline-variant dark:glass-card dark:border-none px-10 py-5 rounded-full text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-surface-container-high dark:hover:border-primary-container transition-colors"
+              href="/become-a-host#apply"
+              className="cursor-pointer bg-surface-container border-2 border-outline-variant dark:glass-card dark:border-white/20 px-8 md:px-10 py-4 md:py-5 rounded-full text-on-surface dark:text-white font-bold text-base md:text-lg flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-white/10 transition-colors min-h-[48px]"
             >
-              Explore Agent Program
+              Apply as a Host
             </Link>
           </div>
 

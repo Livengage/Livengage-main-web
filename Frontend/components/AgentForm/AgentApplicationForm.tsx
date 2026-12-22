@@ -1,11 +1,26 @@
-import { ContactForm } from '@/components/contact/ContactForm';
+import { QuickApplicationForm } from '@/components/forms/QuickApplicationForm';
 
-export function AgentApplicationForm() {
+export function AgentApplicationForm({
+  defaultApp,
+  isHindi = false,
+  id = 'apply',
+  title,
+  subtitle,
+}: {
+  defaultApp?: string;
+  isHindi?: boolean;
+  id?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   return (
-    <ContactForm 
-      title="Apply to Become an Agent" 
-      buttonText="Submit Application"
-      apiRoute="/api/agent-application"
+    <QuickApplicationForm
+      id={id}
+      mode="agent"
+      defaultApp={defaultApp}
+      isHindi={isHindi}
+      title={title}
+      subtitle={subtitle}
     />
   );
 }

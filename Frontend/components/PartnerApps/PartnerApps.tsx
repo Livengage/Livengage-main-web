@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Star, ArrowRight } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { getMediaUrl } from '@/lib/strapi/client';
+import { resolveAppQuerySlug } from '@/lib/apps';
+import { trackAppClick, trackCtaClick } from '@/lib/analytics';
 
 interface Props {
   data?: any;
@@ -14,6 +16,7 @@ function resolveAppUrl(slug: string): string {
   if (slug === 'chill-chat-agency' || slug === 'partner-app-1' || slug === 'chamet') return '/chill-chat-agency';
   if (slug === 'niki-live-agency' || slug === 'partner-app-2' || slug === 'niki') return '/niki-live-agency';
   if (slug === 'vone-app-agency' || slug === 'partner-app' || slug === 'vone') return '/vone-app-agency';
+  if (slug === 'livestream-agency' || slug === 'livestream') return '/livestream-agency';
   if (slug === 'poppo-live-agency' || slug === 'poppo') return '/poppo-live-agency';
   if (slug.endsWith('-agency')) return `/${slug}`;
   return `/${slug}-agency`;
@@ -25,13 +28,6 @@ function resolveCaptionUrl(directUrl: string): string {
     return `/captions/${clean}.vtt`;
   }
   return '/captions/vone-app-agency.vtt';
-}
-
-function normalizeCtaLabel(label?: string): string {
-  if (!label || label.toLowerCase().includes('download')) {
-    return 'Join as an Agent';
-  }
-  return label;
 }
 
 export function PartnerApps({ data }: Props) {
@@ -61,13 +57,13 @@ export function PartnerApps({ data }: Props) {
             const videoUrl = videoPreview.video?.url;
             const directUrl = resolveAppUrl(app.slug);
             const captionUrl = resolveCaptionUrl(directUrl);
-            const ctaLabel = normalizeCtaLabel(hero.primaryCtaLabel);
+            const appQuery = resolveAppQuerySlug(app.slug || app.title);
+            const hostHref = appQuery ? `/become-a-host?app=${appQuery}#apply` : '/become-a-host#apply';
+            const agentHref = appQuery ? `/become-an-agent?app=${appQuery}#apply` : '/become-an-agent#apply';
 
             return (
-              <Link
+              <div
                 key={idx}
-                href={directUrl}
-                aria-label={`${app.title} — ${ctaLabel}`}
                 onMouseEnter={(e) => {
                   const vid = e.currentTarget.querySelector('video');
                   if (vid) vid.play().catch(() => {});
@@ -76,16 +72,31 @@ export function PartnerApps({ data }: Props) {
                   const vid = e.currentTarget.querySelector('video');
                   if (vid) vid.pause();
                 }}
-                className={`app-wheel-card relative flex-1 min-w-[200px] min-h-[280px] sm:min-h-[320px] lg:h-full rounded-2xl overflow-hidden p-6 lg:p-8 group cursor-pointer block shadow-lg transition-all duration-500 ease-in-out
+                className={`app-wheel-card relative flex-1 min-w-[200px] min-h-[300px] sm:min-h-[340px] lg:h-full rounded-2xl overflow-hidden p-6 lg:p-8 group shadow-lg transition-all duration-500 ease-in-out
                   ${appsData.apps.length > 4 ? 'lg:flex-none lg:w-[280px] lg:snap-center' : ''}
                 `}
               >
+                {/* Full card & video click area linking to dedicated partner app landing page */}
+                <Link
+                  href={directUrl}
+                  aria-label={`${app.title} details`}
+                  onClick={() =>
+                    trackAppClick({
+                      app: app.title,
+                      action: 'card',
+                      source: 'featured_partner_apps',
+                      destination: directUrl,
+                    })
+                  }
+                  className="absolute inset-0 z-10 rounded-2xl"
+                />
+
                 {/* Background Image (Default) */}
                 {resolvedBgUrl && (
                   <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105"
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105 pointer-events-none"
                     style={{ backgroundImage: `url('${resolvedBgUrl}')` }}
-                  ></div>
+                  />
                 )}
 
                 {/* Hover Video (desktop) / Preview Video with poster & caption track */}
@@ -111,9 +122,9 @@ export function PartnerApps({ data }: Props) {
                 )}
 
                 {/* Gradient Overlay for Text Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15 pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20 pointer-events-none" />
 
-                <div className="relative z-10 h-full min-h-[232px] sm:min-h-[272px] lg:min-h-0 flex flex-col justify-between gap-4">
+                <div className="relative z-20 h-full min-h-[252px] sm:min-h-[292px] lg:min-h-0 flex flex-col justify-between gap-4 pointer-events-none">
                   {/* Top / Header section */}
                   <div className="flex w-full lg:flex-col lg:items-start items-center gap-4 lg:gap-0 transition-transform duration-500">
                     <div className="w-12 h-12 lg:w-16 lg:h-16 shrink-0 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center lg:mb-8 border border-white/30 lg:group-hover:bg-white lg:group-hover:text-primary transition-colors">
@@ -124,23 +135,61 @@ export function PartnerApps({ data }: Props) {
                     </h3>
                   </div>
 
-                  {/* Description & Clickable CTA Indicator */}
-                  <div className="flex flex-col gap-4 transition-all duration-500 max-lg:translate-y-0 max-lg:opacity-100 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    <p className="text-white/85 max-w-xs drop-shadow text-sm lg:text-base line-clamp-3">
+                  {/* Description & Dual CTAs (Host Bano / Agent Bano) */}
+                  <div className="flex flex-col gap-3 transition-all duration-500 max-lg:translate-y-0 max-lg:opacity-100 lg:translate-y-2 lg:opacity-95 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 pointer-events-auto">
+                    <p className="text-white/90 max-w-xs drop-shadow text-sm leading-relaxed line-clamp-3">
                       {hero.description}
                     </p>
-                    <span className="w-full py-3 lg:py-4 px-5 rounded-full bg-white text-primary font-bold group-hover:bg-primary-container group-hover:text-on-primary-container shadow-lg text-center inline-flex items-center justify-center gap-2 transition-colors">
-                      <span>{ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
+                    <div className="grid grid-cols-2 gap-2.5 pt-1">
+                      <Link
+                        href={hostHref}
+                        onClick={() => {
+                          trackAppClick({
+                            app: app.title,
+                            action: 'host_bano',
+                            source: 'featured_partner_apps',
+                            destination: hostHref,
+                          });
+                          trackCtaClick({
+                            label: 'Host Bano',
+                            destination: hostHref,
+                            source: 'featured_partner_apps',
+                            app: app.title,
+                          });
+                        }}
+                        className="min-h-[44px] px-3 py-2.5 rounded-full bg-white text-on-surface font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+                      >
+                        Host Bano
+                      </Link>
+                      <Link
+                        href={agentHref}
+                        onClick={() => {
+                          trackAppClick({
+                            app: app.title,
+                            action: 'agent_bano',
+                            source: 'featured_partner_apps',
+                            destination: agentHref,
+                          });
+                          trackCtaClick({
+                            label: 'Agent Bano',
+                            destination: agentHref,
+                            source: 'featured_partner_apps',
+                            app: app.title,
+                          });
+                        }}
+                        className="min-h-[44px] px-3 py-2.5 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:opacity-95 transition-opacity"
+                      >
+                        Agent Bano
+                      </Link>
+                    </div>
                   </div>
                 </div>
 
                 {/* Index Number */}
-                <div className="absolute top-6 right-6 lg:top-8 lg:right-8 text-2xl lg:text-4xl font-display-md text-white/50 lg:group-hover:text-white/80 transition-colors drop-shadow-md pointer-events-none">
+                <div className="absolute top-6 right-6 lg:top-8 lg:right-8 text-2xl lg:text-4xl font-display-md text-white/50 lg:group-hover:text-white/80 transition-colors drop-shadow-md pointer-events-none z-20">
                   {String(idx + 1).padStart(2, '0')}
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

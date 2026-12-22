@@ -13,6 +13,7 @@ import { AppPageRichSections } from '@/components/PartnerAppDetail/AppPageRichSe
 import { PartnerApps } from '@/components/PartnerApps';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { AgentApplicationForm } from '@/components/AgentForm';
 
 const content = APP_RICH_CONTENT['chamet-agency'];
 
@@ -92,7 +93,7 @@ export default function ChametAgencyPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/become-an-agent"
+                href="#apply"
                 className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-all shadow-lg"
               >
                 <span>Join as an Agent</span>
@@ -130,6 +131,15 @@ export default function ChametAgencyPage() {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-6 md:px-12 pb-16">
+        <AgentApplicationForm
+          id="apply"
+          defaultApp="Chamet"
+          title="Chamet Agency & Host Apply Form"
+          subtitle="Chamet already selected hai — 30 seconds mein free apply karein."
+        />
       </section>
 
       <AppPageRichSections content={content} />

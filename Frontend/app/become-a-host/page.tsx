@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import { HeroSection } from '@/components/BecomeAHost/HeroSection';
 import { StatsSection } from '@/components/BecomeAHost/StatsSection';
@@ -16,9 +15,10 @@ import {
   HOST_BENEFITS,
   HOST_APPLICATION_DATA,
 } from '@/constants/become-a-host';
+import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 import { VONE_LINKS } from '@/constants/site-stats';
-import { CreditCard, Landmark, ShieldCheck, Zap, HelpCircle, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { Landmark, ShieldCheck, Zap, ChevronDown, CheckCircle2, MessageCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Become a Live Streaming Host – Free, Earn From Home',
@@ -121,11 +121,11 @@ export default async function BecomeAHostPage() {
       heading: 'Become a Live Streaming Host and Start Earning',
       description:
         'Join Livengage to broadcast on top global live streaming platforms including Vone App (Poppo Live), Chill Chat (Chamet), and Niki Live with full agency support, 1-on-1 coaching, and weekly India payouts via UPI and bank transfer.',
-      primaryCtaLabel: 'Apply as a Host Now',
-      primaryCtaHref: '#apply-now',
+      primaryCtaLabel: 'Apply as a Host',
+      primaryCtaHref: '#apply',
       secondaryCtaLabel: 'Join Vone with our invite link',
       secondaryCtaHref: VONE_LINKS.hostInviteUrl,
-      tertiaryCtaLabel: 'Download Vone App',
+      tertiaryCtaLabel: 'Download VONE App',
       tertiaryCtaHref: VONE_LINKS.agentDownloadUrl,
     },
     stats: { stats: HOST_STATS },
@@ -263,17 +263,29 @@ export default async function BecomeAHostPage() {
           {HOST_FAQS.map((faq, index) => (
             <details
               key={index}
-              className="glass-card rounded-2xl p-6 border border-outline-variant/30 dark:border-white/10 group cursor-pointer"
+              className="glass-card rounded-2xl p-6 border border-outline-variant/30 dark:border-white/15 group cursor-pointer"
             >
-              <summary className="font-bold text-lg text-on-surface dark:text-white list-none flex justify-between items-center select-none">
+              <summary className="font-bold text-lg text-on-surface dark:text-white list-none flex justify-between items-center select-none gap-4">
                 <span>{faq.question}</span>
-                <ChevronDown className="w-5 h-5 text-primary group-open:rotate-180 transition-transform" />
+                <ChevronDown className="w-5 h-5 text-primary shrink-0 group-open:rotate-180 transition-transform" />
               </summary>
-              <p className="mt-4 text-on-surface-variant dark:text-[#94A3B8] leading-relaxed">
+              <p className="mt-4 text-base text-on-surface-variant dark:text-[#E2E8F0] leading-relaxed">
                 {faq.answer}
               </p>
             </details>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <TrackedWhatsAppLink
+            app="general"
+            source="faq"
+            message="Hello Livengage! Mujhe Host ban-ne ke baare mein aur sawal poochhne hain."
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-base shadow-lg transition-colors min-h-[48px]"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <span>Aur sawal? WhatsApp karein</span>
+          </TrackedWhatsAppLink>
         </div>
       </section>
 

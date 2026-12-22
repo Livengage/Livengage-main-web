@@ -1,15 +1,22 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { validateIndianWhatsApp, isValidOptionalEmail } from '@/lib/validation';
 
 const ADMIN_RECIPIENTS = ['official.livengage@gmail.com', 'support@livengage.com'];
 
 const STRAPI_APP_NAME_MAP: Record<string, string> = {
-  'Chill Chat (Chamet)': 'Chamet',
+  Vone: 'Poppo Live',
   'Vone App (Poppo Live)': 'Poppo Live',
-  'Niki Live': 'Niki Live',
-  'Bigo Live': 'Bigo Live',
   'Poppo Live': 'Poppo Live',
+  'Chill Chat': 'Chamet',
+  'Chill Chat (Chamet)': 'Chamet',
   Chamet: 'Chamet',
+  Niki: 'Niki Live',
+  'Niki Live': 'Niki Live',
+  Bigo: 'Bigo Live',
+  'Bigo Live': 'Bigo Live',
+  Livestream: 'Other',
+  'Not Sure': 'Other',
   Mico: 'Mico',
   Tango: 'Tango',
   UpLive: 'UpLive',
@@ -26,25 +33,127 @@ export function normalizeStrapiAppName(appName?: string): string {
 }
 
 interface SubmissionRouteOptions {
-  strapiCollection: 'contact-submissions' | 'agent-submissions';
+  strapiCollection: 'contact-submissions' | 'agent-submissions' | 'host-submissions';
   subjectPrefix: string;
   introLabel: string;
+  requireMessage?: boolean;
+  requireEnquiryType?: boolean;
 }
 
 /**
- * Shared handler for contact and agent application API routes.
+ * Shared handler for contact, agent application, and host application API routes.
  */
 export async function handleSubmissionPost(request: Request, options: SubmissionRouteOptions) {
   try {
     const body = await request.json();
-    const { name, email, phoneNumber, country, appName, message, skipEmail } = body;
+    const {
+      name,
+      email,
+      phoneNumber,
+      city,
+      country,
+      appName,
+      app,
+      enquiryType,
+      gender,
+      message,
+      website,
+      skipEmail,
+    } = body;
 
-    if (!name || !email || !message) {
+    // Honeypot anti-spam trap: silently accept bot requests without storing or emailing
+    if (typeof website === 'string' && website.trim().length > 0) {
       return NextResponse.json(
-        { success: false, message: 'Name, email, and message are required.' },
+        { success: true, strapiSaved: false, emailSent: false, message: 'Submission received.' },
+        { status: 200 }
+      );
+    }
+
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const cleanCity = typeof city === 'string' ? city.trim() : '';
+    const cleanCountry = typeof country === 'string' && country.trim() ? country.trim() : 'India';
+    const cleanApp = (typeof appName === 'string' && appName.trim()) || (typeof app === 'string' && app.trim()) || 'Not Sure';
+    const cleanEnquiryType = typeof enquiryType === 'string' ? enquiryType.trim() : '';
+    const cleanEmail = typeof email === 'string' ? email.trim() : '';
+    const cleanMessage = typeof message === 'string' ? message.trim() : '';
+
+    if (!cleanName) {
+      return NextResponse.json(
+        { success: false, message: 'Full Name is required.' },
         { status: 400 }
       );
     }
+
+    const phoneValidation = validateIndianWhatsApp(String(phoneNumber || ''));
+    if (!phoneValidation.valid) {
+      return NextResponse.json(
+        { success: false, message: phoneValidation.error || '10 digit number daalein.' },
+        { status: 400 }
+      );
+    }
+
+    if (!cleanCity) {
+      return NextResponse.json(
+        { success: false, message: 'City is required.' },
+        { status: 400 }
+      );
+    }
+
+    if (options.requireEnquiryType && !cleanEnquiryType) {
+      return NextResponse.json(
+        { success: false, message: 'Enquiry Type is required.' },
+        { status: 400 }
+      );
+    }
+
+    if (options.requireMessage && !cleanMessage) {
+      return NextResponse.json(
+        { success: false, message: 'Message is required.' },
+        { status: 400 }
+      );
+    }
+
+    if (cleanEmail && !isValidOptionalEmail(cleanEmail)) {
+      return NextResponse.json(
+        { success: false, message: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    const formattedPhone = phoneValidation.formatted;
+    const strapiEmail = cleanEmail || `wa.${phoneValidation.digits}@leads.livengage.com`;
+
+    const summaryLines = [
+      `Type: ${options.introLabel}`,
+      cleanEnquiryType ? `Enquiry Type: ${cleanEnquiryType}` : null,
+      `City: ${cleanCity}`,
+      `Country: ${cleanCountry}`,
+      `App: ${cleanApp}`,
+      `WhatsApp: ${formattedPhone}`,
+      cleanEmail ? `Email: ${cleanEmail}` : 'Email: Not provided',
+      cleanMessage ? `Message: ${cleanMessage}` : null,
+    ].filter(Boolean);
+
+    const strapiMessage = summaryLines.join(' | ');
+
+    const strapiDataPayload =
+      options.strapiCollection === 'host-submissions'
+        ? {
+            fullName: cleanName,
+            email: strapiEmail,
+            phoneNumber: formattedPhone,
+            country: cleanCountry,
+            ...(gender ? { gender } : {}),
+            message: strapiMessage,
+          }
+        : {
+            name: cleanName,
+            email: strapiEmail,
+            phoneNumber: formattedPhone,
+            country: cleanCountry,
+            appName: normalizeStrapiAppName(cleanApp),
+            message: strapiMessage,
+          };
 
     const strapiUrl =
       process.env.NEXT_PUBLIC_STRAPI_URL || process.env.NEXT_PUBLIC_API_URL || 'https://api.livengage.com';
@@ -58,16 +167,7 @@ export async function handleSubmissionPost(request: Request, options: Submission
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          data: {
-            name,
-            email,
-            phoneNumber,
-            country,
-            appName: normalizeStrapiAppName(appName),
-            message,
-          },
-        }),
+        body: JSON.stringify({ data: strapiDataPayload }),
       });
 
       if (strapiRes.ok) {
@@ -82,27 +182,18 @@ export async function handleSubmissionPost(request: Request, options: Submission
       strapiErrorDetails = strapiError;
     }
 
-    if (skipEmail) {
+    if (skipEmail || !process.env.EMAIL_APP_PASSWORD) {
       return NextResponse.json(
         {
-          success: true,
+          success: strapiSuccess,
           strapiSaved: strapiSuccess,
-          message: strapiSuccess ? 'Saved to Strapi.' : 'Strapi save skipped/failed.',
+          emailSent: false,
+          message: strapiSuccess
+            ? 'Lead saved to CRM.'
+            : 'Unable to save to CRM right now.',
           details: strapiSuccess ? undefined : strapiErrorDetails,
         },
-        { status: 200 }
-      );
-    }
-
-    if (!process.env.EMAIL_APP_PASSWORD) {
-      console.warn('EMAIL_APP_PASSWORD not set. Skipping server-side email dispatch.');
-      return NextResponse.json(
-        {
-          success: false,
-          strapiSaved: strapiSuccess,
-          message: 'Server email is not configured (EMAIL_APP_PASSWORD missing).',
-        },
-        { status: 500 }
+        { status: strapiSuccess ? 200 : 502 }
       );
     }
 
@@ -115,24 +206,25 @@ export async function handleSubmissionPost(request: Request, options: Submission
       },
     });
 
-    const safeName = String(name).replace(/[\r\n"]/g, ' ').trim();
+    const safeName = cleanName.replace(/[\r\n"]/g, ' ').trim();
 
     await transporter.sendMail({
       from: `"${safeName}" <${senderEmail}>`,
-      replyTo: email,
+      ...(cleanEmail ? { replyTo: cleanEmail } : {}),
       to: ADMIN_RECIPIENTS.join(', '),
       subject: `${options.subjectPrefix}: ${safeName}`,
       text: `
 You have received a new ${options.introLabel} from the Livengage website:
 
-Name: ${name}
-Email: ${email}
-Phone Number: ${phoneNumber || 'Not provided'}
-Country: ${country || 'Not provided'}
-App Name: ${appName || 'Not provided'}
+Full Name: ${cleanName}
+WhatsApp Number: ${formattedPhone}
+City: ${cleanCity}
+Country: ${cleanCountry}
+${cleanEnquiryType ? `Enquiry Type: ${cleanEnquiryType}\n` : ''}App Name: ${cleanApp}
+Email: ${cleanEmail || 'Not provided'}
 
-Message:
-${message}
+Details / Message:
+${cleanMessage || 'Quick application submitted'}
       `.trim(),
     });
 
@@ -140,6 +232,7 @@ ${message}
       {
         success: true,
         strapiSaved: strapiSuccess,
+        emailSent: true,
         message: 'Message dispatched successfully',
       },
       { status: 200 }

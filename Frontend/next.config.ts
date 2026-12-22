@@ -262,6 +262,10 @@ const nextConfig: NextConfig = {
         destination: '/partner-apps/chill-chat-agency',
       },
       {
+        source: '/livestream-agency',
+        destination: '/partner-apps/livestream-agency',
+      },
+      {
         source: '/niki-live-agency',
         destination: '/partner-apps/niki-live-agency',
       },

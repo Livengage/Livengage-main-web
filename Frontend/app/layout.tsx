@@ -7,6 +7,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { MobileStickyBar } from '@/components/MobileStickyBar';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/JsonLd';
 import './globals.css';
 
@@ -209,6 +210,7 @@ fbq('track', 'PageView');`,
             <main className="w-full overflow-x-hidden">{children}</main>
             <Footer />
             <WhatsAppButton />
+            <MobileStickyBar />
           </ScrollRevealProvider>
         </ThemeProvider>
       </body>

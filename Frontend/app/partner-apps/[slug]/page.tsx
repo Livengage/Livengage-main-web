@@ -26,11 +26,14 @@ import { FALLBACK_PARTNER_APPS } from '@/data/partner-apps';
 import { APP_RICH_CONTENT } from '@/data/app-pages-content';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 import { VONE_LINKS } from '@/constants/site-stats';
+import { AgentApplicationForm } from '@/components/AgentForm';
+import { resolveAppOption } from '@/lib/apps';
 
 export async function generateStaticParams() {
   const staticSlugs = [
     'vone-app-agency',
     'chill-chat-agency',
+    'livestream-agency',
     'niki-live-agency',
     'poppo-live-agency',
   ];
@@ -197,12 +200,14 @@ export default async function PartnerAppPage({
     slug === 'poppo' ||
     slug === 'partner-app';
 
+  const preselectedApp = resolveAppOption(slug) || undefined;
+
   // Ensure hero uses verified non-exaggerated stats and Agent-focused CTAs
   const heroData = appData?.hero
     ? {
         ...appData.hero,
         primaryCtaLabel: isVonePage ? 'Become a VONE Agent' : 'Join as an Agent',
-        primaryCtaUrl: '/become-an-agent',
+        primaryCtaUrl: '#apply',
         ...(isVonePage
           ? {
               badgeText: 'Official VONE App Agency Program',
@@ -262,6 +267,12 @@ export default async function PartnerAppPage({
       {activeFaqs.length > 0 && <FaqJsonLd faqs={activeFaqs} />}
 
       {heroData && <PartnerAppHero data={heroData} />}
+      <section className="max-w-3xl mx-auto px-6 md:px-12 py-10">
+        <AgentApplicationForm
+          id="apply"
+          defaultApp={preselectedApp}
+        />
+      </section>
       {rich ? (
         <AppPageRichSections content={rich} />
       ) : (

@@ -1,274 +1,576 @@
 'use client';
 
-import { useState } from 'react';
-import { trackAgentFormSubmit } from '@/lib/analytics';
-import { CheckCircle2, ChevronDown, Send } from 'lucide-react';
+import { Suspense, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { CheckCircle2, ChevronDown, MessageCircle, Send } from 'lucide-react';
+import {
+  normalizeAppParameter,
+  trackAgentFormSubmit,
+  trackEvent,
+  trackFormStart,
+  trackHostFormSubmit,
+} from '@/lib/analytics';
+import { getPreselectedApp, SUPPORTED_APP_OPTIONS } from '@/lib/apps';
+import {
+  extractIndianMobileDigits,
+  isValidOptionalEmail,
+  validateIndianWhatsApp,
+} from '@/lib/validation';
+import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 
 interface ContactFormProps {
   title?: string;
   buttonText?: string;
   apiRoute?: string;
+  defaultApp?: string;
 }
 
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/official.livengage@gmail.com';
 const CC_ADMIN_EMAIL = 'support@livengage.com';
 
-const INITIAL_FORM_DATA = {
-  name: '',
-  email: '',
-  phoneNumber: '',
-  country: 'India',
-  appName: 'Chill Chat (Chamet)',
-  message: '',
-};
+const ENQUIRY_TYPES = [
+  'Become an Agent',
+  'Become a Host',
+  'Vone App',
+  'Chill Chat App',
+  'Livestream',
+  'Partnership',
+  'General Enquiry',
+  'Technical Support',
+  'Other',
+] as const;
 
-export function ContactForm({ title = "Send an Inquiry", buttonText = "Dispatch Message", apiRoute = "/api/contact" }: ContactFormProps) {
-  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
-  
+interface ContactFormState {
+  name: string;
+  phoneNumber: string;
+  email: string;
+  city: string;
+  enquiryType: string;
+  appName: string;
+  message: string;
+  website: string; // honeypot
+}
+
+function ContactFormInner({
+  title = 'Send an Inquiry',
+  buttonText = 'Apply Karein / Message Bhejein',
+  apiRoute = '/api/contact',
+  defaultApp = '',
+}: ContactFormProps) {
+  const searchParams = useSearchParams();
+  const urlAppParam = searchParams.get('app');
+
+  const resolvedDefaultApp = getPreselectedApp({
+    queryApp: urlAppParam,
+    explicitApp: defaultApp,
+  });
+
+  const [formData, setFormData] = useState<ContactFormState>({
+    name: '',
+    phoneNumber: '',
+    email: '',
+    city: '',
+    enquiryType: resolvedDefaultApp === 'Vone'
+      ? 'Vone App'
+      : resolvedDefaultApp === 'Chill Chat'
+      ? 'Chill Chat App'
+      : resolvedDefaultApp === 'Livestream'
+      ? 'Livestream'
+      : '',
+    appName: resolvedDefaultApp,
+    message: '',
+    website: '',
+  });
+
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('Something went wrong while sending your message. Please try again.');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [submittedApp, setSubmittedApp] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+  const isSubmittingRef = useRef(false);
+  const hasTrackedStartRef = useRef(false);
+
+  const handleFirstInteraction = () => {
+    if (hasTrackedStartRef.current) return;
+    hasTrackedStartRef.current = true;
+    trackFormStart({
+      formType: 'contact',
+      app: formData.appName || resolvedDefaultApp || 'general',
+    });
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    handleFirstInteraction();
+    const { name, value } = e.target;
+
+    if (name === 'phoneNumber') {
+      const digitsOnly = extractIndianMobileDigits(value).slice(0, 10);
+      setFormData((prev) => ({ ...prev, phoneNumber: digitsOnly }));
+      setFieldErrors((prev) => ({ ...prev, phoneNumber: '' }));
+      return;
+    }
+
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => ({ ...prev, [name]: '' }));
+  };
+
+  const validateAll = (): boolean => {
+    const errors: Record<string, string> = {};
+
+    if (!formData.name.trim()) {
+      errors.name = 'Apna poora naam likhein.';
+    }
+
+    const phoneCheck = validateIndianWhatsApp(formData.phoneNumber);
+    if (!phoneCheck.valid) {
+      errors.phoneNumber = phoneCheck.error || '10 digit number daalein.';
+    }
+
+    if (formData.email.trim() && !isValidOptionalEmail(formData.email.trim())) {
+      errors.email = 'Valid email address daalein (ya blank chhod dein).';
+    }
+
+    if (!formData.city.trim()) {
+      errors.city = 'Apna shehar (City) likhein.';
+    }
+
+    if (!formData.enquiryType.trim()) {
+      errors.enquiryType = 'Enquiry type select karein.';
+    }
+
+    if (!formData.message.trim()) {
+      errors.message = 'Apna sawal ya message likhein.';
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = {
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      phoneNumber: formData.phoneNumber.trim(),
-      country: formData.country.trim(),
-      appName: formData.appName,
-      message: formData.message.trim(),
-    };
+    if (isSubmittingRef.current || status === 'loading') return;
 
-    if (!trimmed.name || !trimmed.email || !trimmed.phoneNumber || !trimmed.message) {
-      setErrorMessage('Please fill in all required fields before submitting.');
+    if (!validateAll()) {
       setStatus('error');
+      setErrorMessage('Kripya sabhi required fields sahi se bharein.');
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus('loading');
-    setErrorMessage('Something went wrong while sending your message. Please try again.');
+    setErrorMessage('');
 
-    const isAgentApplication = apiRoute.includes('agent-application');
-    const subject = isAgentApplication
-      ? `New Agent Application: ${trimmed.name} - Livengage`
-      : `New Inquiry from ${trimmed.name} - Livengage Contact`;
+    const digits = extractIndianMobileDigits(formData.phoneNumber);
+    const trimmed = {
+      name: formData.name.trim(),
+      phoneNumber: `+91 ${digits}`,
+      email: formData.email.trim(),
+      city: formData.city.trim(),
+      enquiryType: formData.enquiryType.trim(),
+      appName: formData.appName || 'Not Sure',
+      message: formData.message.trim(),
+      country: 'India',
+      website: formData.website,
+    };
 
     try {
-      // Save to Strapi in background if available without blocking email delivery
-      void fetch(apiRoute, {
+      const apiRes = await fetch(apiRoute, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...trimmed,
-          skipEmail: true,
-        }),
-      }).catch(() => {});
-
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          name: trimmed.name,
-          email: trimmed.email,
-          phoneNumber: trimmed.phoneNumber,
-          country: trimmed.country || 'Not provided',
-          appName: trimmed.appName,
-          message: trimmed.message,
-          _cc: CC_ADMIN_EMAIL,
-          _replyto: trimmed.email,
-          _subject: subject,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(trimmed),
       });
+      const apiData = await apiRes.json().catch(() => null);
 
-      const data = await res.json().catch(() => null);
-      const isDelivered = res.ok && (data?.success === true || data?.success === 'true');
-
-      if (isDelivered) {
-        trackAgentFormSubmit({ app: trimmed.appName, country: trimmed.country });
-        setStatus('success');
-        setFormData(INITIAL_FORM_DATA);
-      } else {
-        const apiMessage = typeof data?.message === 'string' ? data.message : '';
-        console.error('Contact form submission failed:', data || res.statusText);
-        if (apiMessage.toLowerCase().includes('activat')) {
-          setErrorMessage('Admin email activation is pending. Please check official.livengage@gmail.com and click the FormSubmit "Activate Form" link.');
-        } else if (apiMessage) {
-          setErrorMessage(apiMessage);
-        }
+      if (!apiRes.ok && apiRes.status >= 400 && apiRes.status < 500) {
         setStatus('error');
+        setErrorMessage(
+          apiData?.message ||
+            apiData?.error ||
+            'Kripya apni details check karke dobara try karein.'
+        );
+        return;
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setErrorMessage('Network error while sending your message. Please check your connection and try again.');
+
+      const crmSaved = Boolean(apiRes.ok && (apiData?.strapiSaved || apiData?.crmSaved));
+      let emailDelivered = Boolean(apiRes.ok && apiData?.emailSent);
+
+      if (!emailDelivered) {
+        const fsRes = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmed.name,
+            phoneNumber: trimmed.phoneNumber,
+            email: trimmed.email || 'Not provided',
+            city: trimmed.city,
+            enquiryType: trimmed.enquiryType,
+            country: trimmed.country,
+            appName: trimmed.appName,
+            message: trimmed.message,
+            _cc: CC_ADMIN_EMAIL,
+            ...(trimmed.email ? { _replyto: trimmed.email } : {}),
+            _subject: `New Contact Inquiry (${trimmed.enquiryType}): ${trimmed.name} - Livengage`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        }).catch(() => null);
+
+        if (fsRes?.ok) {
+          const fsJson = await fsRes.json().catch(() => null);
+          emailDelivered = Boolean(
+            fsJson?.success === true || fsJson?.success === 'true'
+          );
+        }
+      }
+
+      if (!crmSaved && !emailDelivered) {
+        setStatus('error');
+        setErrorMessage(
+          'Abhi enquiry submit nahi ho paayi. Kripya kuch der baad try karein ya WhatsApp par baat karein.'
+        );
+        return;
+      }
+
+      if (trimmed.enquiryType === 'Become a Host') {
+        trackHostFormSubmit({
+          app: trimmed.appName,
+          city: trimmed.city,
+          country: 'India',
+        });
+      } else if (trimmed.enquiryType === 'Become an Agent') {
+        trackAgentFormSubmit({
+          app: trimmed.appName,
+          city: trimmed.city,
+          country: 'India',
+        });
+      } else {
+        trackEvent('registration_submit', {
+          app: normalizeAppParameter(trimmed.appName),
+          registration_type: 'contact',
+          enquiry_type: trimmed.enquiryType,
+          city: trimmed.city,
+          category: 'Lead Generation',
+        });
+      }
+
+      setSubmittedApp(trimmed.appName);
+      setStatus('success');
+      setFormData({
+        name: '',
+        phoneNumber: '',
+        email: '',
+        city: '',
+        enquiryType: '',
+        appName: resolvedDefaultApp,
+        message: '',
+        website: '',
+      });
+      hasTrackedStartRef.current = false;
+    } catch {
       setStatus('error');
+      setErrorMessage(
+        'Network error aa gaya. Kripya apna internet check karke dobara try karein.'
+      );
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
-  return (
-    <div className="bg-surface dark:bg-[#1F0233] border border-outline-variant/20 dark:border-white/10 p-6 md:p-14 rounded-[28px] shadow-xl">
-      {status === 'success' ? (
-        <div className="text-center flex flex-col items-center justify-center min-h-[380px] py-8">
-          <div className="w-20 h-20 bg-green-500/10 border border-green-500/20 rounded-full flex items-center justify-center mb-6">
-            <CheckCircle2 className="w-10 h-10 text-green-500" />
-          </div>
-          <h2 className="text-3xl font-bold mb-4 text-on-surface dark:text-white">Application Received!</h2>
-          <p className="text-on-surface-variant dark:text-[#94A3B8] mb-8 max-w-md mx-auto leading-relaxed">
-            Thank you for reaching out. Our agency partnerships director will review your details and contact you via WhatsApp within 24 hours.
-          </p>
-          <button
-            onClick={() => setStatus('idle')}
-            className="btn-gradient px-8 py-3 text-white rounded-full font-bold shadow-lg hover:scale-105 transition-transform"
+  if (status === 'success') {
+    return (
+      <div className="bg-surface dark:bg-[#1F0233] border border-outline-variant/20 dark:border-white/10 p-6 md:p-14 rounded-[28px] shadow-xl text-center flex flex-col items-center justify-center min-h-[380px]">
+        <div className="w-20 h-20 bg-green-500/10 border border-green-500/20 rounded-full flex items-center justify-center mb-6">
+          <CheckCircle2 className="w-10 h-10 text-green-500" aria-hidden="true" />
+        </div>
+        <h2 className="text-2xl md:text-3xl font-bold mb-3 text-on-surface dark:text-white">
+          Enquiry Received!
+        </h2>
+        <p className="text-on-surface-variant dark:text-[#E2E8F0] mb-6 max-w-md mx-auto text-base leading-relaxed">
+          Thank you! Hamari team 24 ghante mein aapko WhatsApp karegi.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto justify-center">
+          <TrackedWhatsAppLink
+            app={normalizeAppParameter(submittedApp || resolvedDefaultApp)}
+            source="form_success"
+            message={`Hello Livengage! Maine Contact Form submit kiya hai${
+              submittedApp && submittedApp !== 'Not Sure' ? ` (${submittedApp})` : ''
+            }. Mujhe jaldi connect karna hai.`}
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
           >
-            Send Another Inquiry
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <span>Abhi WhatsApp Par Baat Karein</span>
+          </TrackedWhatsAppLink>
+          <button
+            type="button"
+            onClick={() => setStatus('idle')}
+            className="px-6 py-3 rounded-full border border-outline-variant/40 text-sm font-semibold text-on-surface dark:text-white hover:bg-white/5 transition-colors min-h-[48px]"
+          >
+            Nayi Enquiry Bhejein
           </button>
         </div>
-      ) : (
-        <>
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-on-surface dark:text-white">{title}</h2>
-          <p className="text-on-surface-variant dark:text-[#94A3B8] text-sm md:text-base mb-8">
-            Complete the form below to connect directly with Livengage directors. 100% free partnership.
-          </p>
-      
-          {status === 'error' && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm">
-              {errorMessage}
-            </div>
-          )}
+      </div>
+    );
+  }
 
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                  Full Name *
-                </label>
-                <input
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
-                  placeholder="e.g. Rahul Sharma"
-                  type="text"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                  Email Address *
-                </label>
-                <input
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
-                  placeholder="rahul@example.com"
-                  type="email"
-                  required
-                />
-              </div>
-            </div>
+  const inputBase =
+    'w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/40 dark:border-white/15 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none';
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                  WhatsApp Number *
-                </label>
-                <input
-                  name="phoneNumber"
-                  value={formData.phoneNumber}
-                  onChange={handleChange}
-                  className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
-                  placeholder="e.g. +91 98765 43210 (WhatsApp)"
-                  type="tel"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                  Country
-                </label>
-                <input
-                  name="country"
-                  value={formData.country}
-                  onChange={handleChange}
-                  className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
-                  placeholder="e.g. India"
-                  type="text"
-                />
-              </div>
-            </div>
+  return (
+    <div
+      id="apply"
+      className="bg-surface dark:bg-[#1F0233] border border-outline-variant/20 dark:border-white/10 p-6 md:p-12 rounded-[28px] shadow-xl scroll-mt-24"
+    >
+      <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-on-surface dark:text-white">
+        {title}
+      </h2>
+      <p className="text-on-surface-variant dark:text-[#E2E8F0] text-sm md:text-base mb-7">
+        Apni details bharein — hamari team aapko WhatsApp par call ya message karegi. 100% free support.
+      </p>
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                Target Platform / Ecosystem
-              </label>
-              <div className="relative">
-                <select
-                  name="appName"
-                  value={formData.appName}
-                  onChange={handleChange}
-                  className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none appearance-none text-on-surface dark:text-white cursor-pointer pr-10"
-                >
-                  <option value="Chill Chat (Chamet)">Chill Chat (Chamet)</option>
-                  <option value="Vone App (Poppo Live)">Vone App (Poppo Live)</option>
-                  <option value="Niki Live">Niki Live</option>
-                  <option value="Bigo Live">Bigo Live</option>
-                  <option value="All Partner Apps">All Partner Apps</option>
-                  <option value="Other">Other</option>
-                </select>
-                <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant dark:text-gray-400">
-                  <ChevronDown className="w-4 h-4" />
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-on-surface-variant dark:text-[#94A3B8] px-1">
-                Message *
-              </label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full bg-white dark:bg-[#0B0114] border border-outline-variant/30 dark:border-white/10 rounded-2xl p-4 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none resize-y min-h-[140px] text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600"
-                placeholder="Tell us about your streaming goals, agency background, or questions..."
-                rows={5}
-                required
-              ></textarea>
-            </div>
-
-            <p className="text-xs text-on-surface-variant dark:text-[#94A3B8] italic leading-relaxed">
-              *Income Disclaimer: Creator earnings and revenue projections vary based on streaming hours, content engagement, and viewer gifting. Livengage provides professional coaching, tools, and direct platform contracts with zero upfront fees.
-            </p>
-            
-            <button
-              className={`btn-gradient w-full md:w-auto px-12 py-5 text-white rounded-full font-bold text-lg flex items-center justify-center gap-2 group transition-all shadow-lg hover:scale-105 active:scale-95 ${
-                status === 'loading' ? 'opacity-70 cursor-not-allowed' : ''
-              }`}
-              type="submit"
-              disabled={status === 'loading'}
-            >
-              {status === 'loading' ? 'Sending...' : buttonText}
-              {status !== 'loading' && (
-                <Send className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" />
-              )}
-            </button>
-          </form>
-        </>
+      {status === 'error' && errorMessage && (
+        <div
+          role="alert"
+          className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-600 dark:text-red-300 text-sm font-medium"
+        >
+          {errorMessage}
+        </div>
       )}
+
+      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+        {/* Honeypot anti-spam field */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-name"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              Full Name <span className="text-red-500">*</span>
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="e.g. Rahul Sharma"
+              className={inputBase}
+            />
+            {fieldErrors.name && (
+              <p className="text-xs text-red-500 font-medium">{fieldErrors.name}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-phone"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              WhatsApp Number <span className="text-red-500">*</span>
+            </label>
+            <div className="flex items-stretch">
+              <span className="inline-flex items-center px-3.5 rounded-l-xl bg-surface-container dark:bg-white/10 border border-r-0 border-outline-variant/40 dark:border-white/15 text-base font-bold text-on-surface dark:text-white select-none">
+                +91
+              </span>
+              <input
+                id="contact-phone"
+                name="phoneNumber"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                maxLength={10}
+                required
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                placeholder="10 digit WhatsApp number"
+                className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/40 dark:border-white/15 rounded-r-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+              />
+            </div>
+            {fieldErrors.phoneNumber && (
+              <p className="text-xs text-red-500 font-medium">{fieldErrors.phoneNumber}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-email"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              Email <span className="text-xs font-normal opacity-75">(Optional)</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="rahul@example.com"
+              className={inputBase}
+            />
+            {fieldErrors.email && (
+              <p className="text-xs text-red-500 font-medium">{fieldErrors.email}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-city"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              City <span className="text-red-500">*</span>
+            </label>
+            <input
+              id="contact-city"
+              name="city"
+              type="text"
+              required
+              autoComplete="address-level2"
+              value={formData.city}
+              onChange={handleChange}
+              placeholder="e.g. Jaipur, Lucknow, Indore"
+              className={inputBase}
+            />
+            {fieldErrors.city && (
+              <p className="text-xs text-red-500 font-medium">{fieldErrors.city}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-enquiry-type"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              Enquiry Type <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <select
+                id="contact-enquiry-type"
+                name="enquiryType"
+                required
+                value={formData.enquiryType}
+                onChange={handleChange}
+                className={`${inputBase} appearance-none cursor-pointer pr-10`}
+              >
+                <option value="">-- Enquiry Type Select Karein --</option>
+                {ENQUIRY_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+              <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant dark:text-gray-400">
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
+            {fieldErrors.enquiryType && (
+              <p className="text-xs text-red-500 font-medium">{fieldErrors.enquiryType}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-app-name"
+              className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+            >
+              App Name <span className="text-xs font-normal opacity-75">(Optional)</span>
+            </label>
+            <div className="relative">
+              <select
+                id="contact-app-name"
+                name="appName"
+                value={formData.appName}
+                onChange={handleChange}
+                className={`${inputBase} appearance-none cursor-pointer pr-10`}
+              >
+                <option value="">App Select Karein (Optional)</option>
+                {SUPPORTED_APP_OPTIONS.map((appOpt) => (
+                  <option key={appOpt} value={appOpt}>
+                    {appOpt}
+                  </option>
+                ))}
+              </select>
+              <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant dark:text-gray-400">
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="contact-message"
+            className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
+          >
+            Message <span className="text-red-500">*</span>
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            value={formData.message}
+            onChange={handleChange}
+            className={`${inputBase} resize-y min-h-[120px]`}
+            placeholder="Apna sawal, agency experience, ya app ke baare mein detail likhein..."
+            rows={4}
+          />
+          {fieldErrors.message && (
+            <p className="text-xs text-red-500 font-medium">{fieldErrors.message}</p>
+          )}
+        </div>
+
+        <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
+          *Income Disclaimer: Creator aur agent earnings aapki team size, active hosts, aur streaming activity par depend karti hain. Livengage kisi upfront fee ke bina 100% free support deta hai.
+        </p>
+
+        <button
+          className={`btn-gradient w-full md:w-auto min-h-[52px] px-10 py-3.5 text-white rounded-full font-bold text-base md:text-lg flex items-center justify-center gap-2 group transition-all shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
+            status === 'loading' ? 'opacity-70 cursor-not-allowed' : ''
+          }`}
+          type="submit"
+          disabled={status === 'loading'}
+        >
+          <span>{status === 'loading' ? 'Bhej rahe hain...' : buttonText}</span>
+          {status !== 'loading' && (
+            <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          )}
+        </button>
+      </form>
     </div>
+  );
+}
+
+export function ContactForm(props: ContactFormProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-surface dark:bg-[#1F0233] border border-outline-variant/20 dark:border-white/10 p-6 md:p-12 rounded-[28px] shadow-xl min-h-[420px] animate-pulse" />
+      }
+    >
+      <ContactFormInner {...props} />
+    </Suspense>
   );
 }

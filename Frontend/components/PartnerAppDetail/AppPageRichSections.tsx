@@ -292,11 +292,22 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
               <h3 className="font-bold text-lg text-on-surface dark:text-white mb-2">
                 {faq.question}
               </h3>
-              <p className="text-on-surface-variant text-sm md:text-base leading-relaxed">
+              <p className="text-on-surface-variant dark:text-[#E2E8F0] text-sm md:text-base leading-relaxed">
                 {faq.answer}
               </p>
             </div>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <TrackedWhatsAppLink
+            app={content.appKey}
+            source="faq"
+            message={content.whatsappMessage}
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <span>Aur sawal? WhatsApp karein</span>
+          </TrackedWhatsAppLink>
         </div>
       </section>
 
@@ -356,10 +367,10 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/become-an-agent"
+              href="#apply"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
             >
-              <span>Join as an Agent</span>
+              <span>Apply Karein – Free</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink

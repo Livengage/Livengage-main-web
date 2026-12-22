@@ -5,5 +5,7 @@ export async function POST(request: Request) {
     strapiCollection: 'contact-submissions',
     subjectPrefix: 'New Inquiry from',
     introLabel: 'inquiry',
+    requireMessage: true,
+    requireEnquiryType: true,
   });
 }

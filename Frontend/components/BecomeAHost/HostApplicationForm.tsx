@@ -1,10 +1,20 @@
-import { HostForm } from './HostForm';
+import { QuickApplicationForm } from '@/components/forms/QuickApplicationForm';
 
-export function HostApplicationForm() {
+export function HostApplicationForm({
+  defaultApp,
+  isHindi = false,
+  id = 'apply',
+}: {
+  defaultApp?: string;
+  isHindi?: boolean;
+  id?: string;
+}) {
   return (
-    <HostForm 
-      title="Apply to Become a Host" 
-      buttonText="Submit Application" 
+    <QuickApplicationForm
+      id={id}
+      mode="host"
+      defaultApp={defaultApp}
+      isHindi={isHindi}
     />
   );
 }

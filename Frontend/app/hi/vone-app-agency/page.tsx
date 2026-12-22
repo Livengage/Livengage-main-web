@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, MessageCircle, ShieldAlert } from 'lucide-rea
 import { BreadcrumbJsonLd, FaqJsonLd, HowToJsonLd } from '@/components/JsonLd';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+import { AgentApplicationForm } from '@/components/AgentForm';
 import { VONE_LINKS } from '@/constants/site-stats';
 
 const FAQS = [
@@ -91,7 +92,7 @@ export default function HindiVoneAppAgencyPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
-              href="/become-an-agent"
+              href="#apply"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
             >
               <span>Become a VONE Agent (फ्री आवेदन)</span>
@@ -121,6 +122,16 @@ export default function HindiVoneAppAgencyPage() {
               Vone App (Poppo Live) Agent Program India
             </Link>
           </p>
+        </div>
+
+        <div className="max-w-2xl mx-auto">
+          <AgentApplicationForm
+            id="apply"
+            defaultApp="Vone"
+            isHindi
+            title="Vone App एजेंट आवेदन फॉर्म"
+            subtitle="Vone पहले से सेलेक्ट है — 30 सेकंड में फ्री आवेदन करें।"
+          />
         </div>
 
         <article className="glass-card p-8 md:p-10 rounded-3xl border border-outline-variant/30 space-y-6">

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldAlert } from 'lucide-react';
 import { BreadcrumbJsonLd, FaqJsonLd, HowToJsonLd } from '@/components/JsonLd';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { AgentApplicationForm } from '@/components/AgentForm';
 
 const FAQS = [
   {
@@ -94,7 +95,7 @@ export default function HindiChillChatAgencyPage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
             <Link
-              href="/become-an-agent"
+              href="#apply"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
             >
               <span>एजेंट के रूप में जुड़ें (फ्री आवेदन)</span>
@@ -120,6 +121,16 @@ export default function HindiChillChatAgencyPage() {
               International Chamet Agency
             </Link>
           </p>
+        </div>
+
+        <div className="max-w-2xl mx-auto">
+          <AgentApplicationForm
+            id="apply"
+            defaultApp="Chill Chat"
+            isHindi
+            title="Chill Chat एजेंट / होस्ट आवेदन फॉर्म"
+            subtitle="Chill Chat App पहले से सेलेक्ट है — 30 सेकंड में फ्री आवेदन करें।"
+          />
         </div>
 
         <article className="glass-card p-8 md:p-10 rounded-3xl border border-outline-variant/30 space-y-6">

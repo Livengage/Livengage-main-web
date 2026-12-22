@@ -67,17 +67,17 @@ export default function HindiHomePage() {
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
           <Link
-            href="/become-an-agent"
-            className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-xl"
+            href="/hi/become-an-agent#apply"
+            className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-xl min-h-[48px]"
           >
             <span>एजेंट के रूप में जुड़ें</span>
             <ArrowRight className="w-5 h-5" />
           </Link>
           <Link
-            href="/agent-ecosystem"
-            className="px-8 py-4 rounded-full border-2 border-outline-variant text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container transition-colors"
+            href="/become-a-host#apply"
+            className="px-8 py-4 rounded-full border-2 border-outline-variant text-on-surface dark:text-white font-bold text-lg flex items-center justify-center hover:bg-surface-container transition-colors min-h-[48px]"
           >
-            एजेंसी इकोसिस्टम देखें
+            होस्ट के रूप में अप्लाई करें
           </Link>
         </div>
 

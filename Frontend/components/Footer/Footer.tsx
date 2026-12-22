@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Phone, Send } from 'lucide-react';
-import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { TrackedWhatsAppLink, OFFICIAL_WHATSAPP_NUMBER_DISPLAY } from '@/components/TrackedWhatsAppLink';
 
 export function Footer() {
   return (
-    <footer className="bg-surface-container-low pt-[80px] pb-12 border-t border-outline-variant/50">
+    <footer className="bg-surface-container-low pt-[80px] pb-24 md:pb-12 border-t border-outline-variant/50">
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
         <div className="lg:col-span-1">
           <div className="mb-6">
@@ -25,12 +25,23 @@ export function Footer() {
             </Link>
             <TrackedWhatsAppLink
               app="general"
-              source="footer_icon"
-              message="Hello Livengage! I have a question about joining as a host or agent."
+              source="footer"
+              message="Hello Livengage! I have a question about joining as an agent or host."
               className="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-10 h-10 rounded-full bg-surface-container"
-              ariaLabel="WhatsApp Support"
+              ariaLabel={`WhatsApp Support ${OFFICIAL_WHATSAPP_NUMBER_DISPLAY}`}
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
+            </TrackedWhatsAppLink>
+          </div>
+          <div className="mt-4">
+            <TrackedWhatsAppLink
+              app="general"
+              source="footer"
+              message="Hello Livengage! I have a question about joining as an agent or host."
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#128C7E] dark:text-[#4ade80] hover:underline"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp: {OFFICIAL_WHATSAPP_NUMBER_DISPLAY}</span>
             </TrackedWhatsAppLink>
           </div>
         </div>
@@ -50,7 +61,8 @@ export function Footer() {
         <div>
           <p className="font-bold text-on-surface mb-6 font-headline-lg text-base">Solutions</p>
           <ul className="space-y-3.5 text-on-surface-variant text-sm">
-            <li><Link href="/become-an-agent" className="hover:text-primary transition-colors">Join as an Agent</Link></li>
+            <li><Link href="/become-an-agent" className="hover:text-primary transition-colors">Become an Agent</Link></li>
+            <li><Link href="/become-a-host" className="hover:text-primary transition-colors">Become a Host</Link></li>
             <li><Link href="/agent-ecosystem" className="hover:text-primary transition-colors">Agent Ecosystem</Link></li>
             <li><Link href="/agent-help" className="hover:text-primary transition-colors">Agent Help Center</Link></li>
             <li><Link href="/services" className="hover:text-primary transition-colors">Agency Services</Link></li>
@@ -67,6 +79,7 @@ export function Footer() {
             <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
             <li><Link href="/terms-and-conditions" className="hover:text-primary transition-colors">Terms &amp; Conditions</Link></li>
             <li><Link href="/hi" className="hover:text-primary transition-colors">हिन्दी (Hindi Home)</Link></li>
+            <li><Link href="/hi/become-an-agent" className="hover:text-primary transition-colors">हिंदी एजेंट आवेदन (Hindi Agent)</Link></li>
             <li><Link href="/hi/vone-app-agency" className="hover:text-primary transition-colors">Vone App हिंदी गाइड</Link></li>
           </ul>
         </div>

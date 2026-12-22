@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const partnerAppPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/vone-app-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/chill-chat-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/livestream-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/niki-live-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/chamet-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/bigo-live-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.85 },
@@ -48,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 5. Phase 1 Hindi Multilingual Pages (/hi/)
   const hindiPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/hi`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/hi/become-an-agent`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/hi/vone-app-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/hi/chill-chat-agency`, lastModified: lastUpdated, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/hi/blog/chill-chat-kya-hai`, lastModified: new Date('2026-12-02T10:00:00Z'), changeFrequency: 'monthly', priority: 0.8 },
