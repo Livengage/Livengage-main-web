@@ -101,22 +101,22 @@ export function Navbar() {
   const applyLabel = isHindi ? 'Abhi Apply Karein' : 'Apply Now';
 
   return (
-    <nav id="navbar" className={cn('fixed top-0 w-full z-50 transition-all duration-500')}>
+    <nav id="navbar" className={cn('fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500')}>
       <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-10 py-0 md:py-5 relative">
         <div
           className={cn(
-            'glass-card md:rounded-full px-4 sm:px-6 lg:px-7 py-3.5 flex items-center justify-between gap-2 md:glowing-border relative z-50 border-b border-outline-variant/30 md:border-b-0',
+            'glass-card md:rounded-full px-3 sm:px-6 lg:px-7 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 min-w-0 w-full md:glowing-border relative z-50 border-b border-outline-variant/30 md:border-b-0',
             isScrolled &&
               'shadow-xl bg-surface/95 dark:bg-surface-container-lowest/95 backdrop-blur-xl'
           )}
         >
-          <Link href={isHindi ? '/hi' : '/'} className="flex items-center shrink-0">
+          <Link href={isHindi ? '/hi' : '/'} className="flex items-center shrink-0 min-w-0">
             <Image
               src="/Dark.svg"
               alt="Livengage"
               width={136}
               height={36}
-              className="hidden dark:block w-[118px] sm:w-[136px] h-auto"
+              className="hidden dark:block w-[96px] sm:w-[136px] h-auto"
               priority
             />
             <Image
@@ -124,7 +124,7 @@ export function Navbar() {
               alt="Livengage"
               width={136}
               height={36}
-              className="block dark:hidden w-[118px] sm:w-[136px] h-auto"
+              className="block dark:hidden w-[96px] sm:w-[136px] h-auto"
               priority
             />
           </Link>
@@ -149,7 +149,7 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Clickable WhatsApp Number in Header */}
             <TrackedWhatsAppLink
               app={currentAppSlug || 'general'}
@@ -162,10 +162,10 @@ export function Navbar() {
               <span>{OFFICIAL_WHATSAPP_NUMBER_DISPLAY}</span>
             </TrackedWhatsAppLink>
 
-            {/* Language Switcher */}
+            {/* Language Switcher (top bar on >=640px; inside mobile drawer on <640px) */}
             <Link
               href={pairedLangHref}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-outline-variant/50 text-xs font-bold text-on-surface hover:text-primary dark:text-white transition-colors whitespace-nowrap"
+              className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-full border border-outline-variant/50 text-xs font-bold text-on-surface hover:text-primary dark:text-white transition-colors whitespace-nowrap"
               title={isHindi ? 'Switch to English' : 'हिंदी में देखें'}
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -192,12 +192,12 @@ export function Navbar() {
                 }}
                 aria-expanded={isApplyOpen}
                 aria-haspopup="menu"
-                className="btn-gradient text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-md hover:scale-[1.02] transition-transform cursor-pointer whitespace-nowrap min-h-[40px]"
+                className="btn-gradient text-white text-xs sm:text-sm font-bold px-3 sm:px-5 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-1 sm:gap-1.5 shadow-md hover:scale-[1.02] transition-transform cursor-pointer whitespace-nowrap min-h-[38px] sm:min-h-[42px]"
               >
                 <span>{applyLabel}</span>
                 <ChevronDown
                   className={cn(
-                    'w-4 h-4 transition-transform duration-200',
+                    'w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200',
                     isApplyOpen && 'rotate-180'
                   )}
                   aria-hidden="true"
@@ -256,27 +256,37 @@ export function Navbar() {
             {/* Mobile Menu Toggle Button */}
             <button
               type="button"
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full text-on-surface dark:text-white hover:bg-surface-container transition-colors cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-surface-container/90 dark:bg-white/15 border border-outline-variant/60 dark:border-white/25 text-[#0F172A] dark:text-white hover:bg-surface-variant dark:hover:bg-white/25 transition-colors cursor-pointer shadow-xs"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-label={isMobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" aria-hidden="true" />
+                <X className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
               ) : (
-                <Menu className="w-6 h-6" aria-hidden="true" />
+                <Menu className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
 
+        {/* Mobile Drawer Backdrop */}
+        {isMobileMenuOpen && (
+          <div
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="lg:hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-30"
+            aria-hidden="true"
+          />
+        )}
+
         {/* Mobile Side Drawer Menu */}
         <div
           className={cn(
-            'lg:hidden fixed top-0 left-0 w-[82%] max-w-[320px] h-[100dvh] glass-card !bg-surface/95 dark:!bg-surface-container-lowest/95 z-40 transition-transform duration-300 transform shadow-[20px_0_40px_rgba(0,0,0,0.1)] border-r border-outline-variant/30 dark:border-white/10',
+            'lg:hidden fixed top-0 left-0 w-[84%] max-w-[320px] h-[100dvh] glass-card !bg-surface/98 dark:!bg-[#0B0114]/98 z-40 transition-transform duration-300 transform shadow-[20px_0_40px_rgba(0,0,0,0.25)] border-r border-outline-variant/30 dark:border-white/10',
             isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           )}
         >
-          <div className="pt-[96px] p-7 flex flex-col gap-5 h-full overflow-y-auto">
+          <div className="pt-[84px] px-6 pb-24 flex flex-col gap-4 h-full overflow-y-auto">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
