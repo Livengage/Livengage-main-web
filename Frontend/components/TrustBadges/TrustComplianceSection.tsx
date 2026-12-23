@@ -3,41 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, CreditCard, Headphones, Lock, ArrowRight } from 'lucide-react';
-import { SITE_STATS } from '@/constants/site-stats';
 import { APP_CATALOG } from '@/lib/apps';
 import { trackAppClick, trackCtaClick } from '@/lib/analytics';
+import { useI18n } from '@/lib/i18n';
+
+const ICONS = [ShieldCheck, CreditCard, Headphones, Lock];
 
 export function TrustComplianceSection() {
-  const complianceFeatures = [
-    {
-      icon: ShieldCheck,
-      title: 'Direct Sub-Agency Representation',
-      description:
-        'Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, aur Bigo Live par direct official agency ID onboarding.',
-      tag: 'Direct Onboarding',
-    },
-    {
-      icon: CreditCard,
-      title: 'Har Hafte UPI / Bank Payouts',
-      description:
-        'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein, bina kisi hidden fees ke.',
-      tag: 'Weekly Payouts',
-    },
-    {
-      icon: Headphones,
-      title: '24/7 Hindi & Hinglish Support',
-      description:
-        'Hosts jodo, unhe guide karo, aur har mahine kamao. Hamari team recruitment guide aur WhatsApp support deti hai.',
-      tag: '24/7 Support',
-    },
-    {
-      icon: Lock,
-      title: '100% Free Shuru Karein',
-      description:
-        'Free mein agency shuru karo, hum training aur support denge. Koi joining fee ya advance payment nahi lagta.',
-      tag: '0% Startup Fees',
-    },
-  ];
+  const { dict, t } = useI18n();
+  const features = dict.home.trustFeatures;
 
   return (
     <section className="py-[90px] relative overflow-hidden bg-surface-container-lowest/60 dark:bg-[#070110]/80 border-t border-outline-variant/30 dark:border-white/5">
@@ -48,23 +22,23 @@ export function TrustComplianceSection() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary dark:text-[#FF5E89] text-xs font-bold uppercase tracking-widest mb-4">
-            Verified Agency Network &amp; Trust
+            {dict.home.trustBadge}
           </span>
           <h2 className="font-display-md text-3xl md:text-5xl font-black text-on-surface dark:text-white tracking-tight mb-6">
-            Free mein agency shuru karo, <br />
+            {dict.home.trustHeadingTop} <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-              hum training aur support denge.
+              {dict.home.trustHeadingHighlight}
             </span>
           </h2>
           <p className="text-on-surface-variant dark:text-[#E2E8F0] text-lg leading-relaxed">
-            Livengage connects {SITE_STATS.creators} creators &amp; partner sub-agencies with official live-streaming platforms and 24/7 dedicated onboarding support.
+            {dict.home.trustSub}
           </p>
         </div>
 
         {/* 4 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {complianceFeatures.map((item, index) => {
-            const IconComponent = item.icon;
+          {features.map((item, index) => {
+            const IconComponent = ICONS[index % ICONS.length];
             return (
               <div
                 key={index}
@@ -91,22 +65,22 @@ export function TrustComplianceSection() {
           })}
         </div>
 
-        {/* Explore Our Partner Streaming Apps (Cards with Host Bano & Agent Bano) */}
+        {/* Explore Our Partner Streaming Apps (Cards with Become a Host & Become an Agent) */}
         <div className="glass-card p-6 md:p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h3 className="font-bold text-xl md:text-2xl text-on-surface dark:text-white mb-1">
-                Explore Our Partner Streaming Apps
+                {dict.home.exploreAppsHeading}
               </h3>
               <p className="text-sm text-on-surface-variant dark:text-[#E2E8F0]">
-                Apna pasandida app chunein — seedhe Host Bano ya Agent Bano apply karein (selected app ke saath).
+                {dict.home.exploreAppsSub}
               </p>
             </div>
             <Link
               href="/earning-apps"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0"
             >
-              <span>Compare All Apps</span>
+              <span>{t('commonButtons.compareAllApps')}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -115,6 +89,9 @@ export function TrustComplianceSection() {
             {APP_CATALOG.map((appItem) => {
               const hostHref = `/become-a-host?app=${appItem.querySlug}#apply`;
               const agentHref = `/become-an-agent?app=${appItem.querySlug}#apply`;
+              const displayLabel =
+                (dict.partnerApps.catalogLabels as Record<string, string>)[appItem.querySlug] ||
+                appItem.label;
 
               return (
                 <div
@@ -124,10 +101,10 @@ export function TrustComplianceSection() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h4 className="font-bold text-base text-on-surface dark:text-white">
-                        {appItem.label}
+                        {displayLabel}
                       </h4>
                       <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] mt-1">
-                        Free onboarding &bull; Weekly UPI/Bank payout
+                        {dict.home.freeWeeklyTag}
                       </p>
                     </div>
                     <Link
@@ -142,7 +119,7 @@ export function TrustComplianceSection() {
                       }
                       className="text-xs font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0 inline-flex items-center gap-1"
                     >
-                      <span>Details</span>
+                      <span>{t('commonButtons.viewDetails')}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   </div>
@@ -158,15 +135,15 @@ export function TrustComplianceSection() {
                           destination: hostHref,
                         });
                         trackCtaClick({
-                          label: 'Host Bano',
+                          label: t('commonButtons.becomeHost'),
                           destination: hostHref,
                           source: 'explore_partner_apps',
                           app: appItem.option,
                         });
                       }}
-                      className="min-h-[44px] px-3 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center hover:bg-primary/5 transition-colors"
+                      className="min-h-[44px] px-2.5 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center hover:bg-primary/5 transition-colors text-center leading-tight"
                     >
-                      Host Bano
+                      {t('commonButtons.becomeHost')}
                     </Link>
                     <Link
                       href={agentHref}
@@ -178,15 +155,15 @@ export function TrustComplianceSection() {
                           destination: agentHref,
                         });
                         trackCtaClick({
-                          label: 'Agent Bano',
+                          label: t('commonButtons.becomeAgent'),
                           destination: agentHref,
                           source: 'explore_partner_apps',
                           app: appItem.option,
                         });
                       }}
-                      className="min-h-[44px] px-3 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center shadow"
+                      className="min-h-[44px] px-2.5 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center shadow text-center leading-tight"
                     >
-                      Agent Bano
+                      {t('commonButtons.becomeAgent')}
                     </Link>
                   </div>
                 </div>

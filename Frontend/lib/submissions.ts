@@ -57,9 +57,12 @@ export async function handleSubmissionPost(request: Request, options: Submission
       enquiryType,
       gender,
       message,
+      language,
       website,
       skipEmail,
     } = body;
+
+    const reqLocale: 'en' | 'hi' = language === 'hi' ? 'hi' : 'en';
 
     // Honeypot anti-spam trap: silently accept bot requests without storing or emailing
     if (typeof website === 'string' && website.trim().length > 0) {
@@ -79,15 +82,28 @@ export async function handleSubmissionPost(request: Request, options: Submission
 
     if (!cleanName) {
       return NextResponse.json(
-        { success: false, message: 'Full Name is required.' },
+        {
+          success: false,
+          message:
+            reqLocale === 'hi'
+              ? 'कृपया अपना पूरा नाम दर्ज करें।'
+              : 'Full Name is required.',
+        },
         { status: 400 }
       );
     }
 
-    const phoneValidation = validateIndianWhatsApp(String(phoneNumber || ''));
+    const phoneValidation = validateIndianWhatsApp(String(phoneNumber || ''), reqLocale);
     if (!phoneValidation.valid) {
       return NextResponse.json(
-        { success: false, message: phoneValidation.error || '10 digit number daalein.' },
+        {
+          success: false,
+          message:
+            phoneValidation.error ||
+            (reqLocale === 'hi'
+              ? 'कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।'
+              : 'Please enter a valid 10-digit mobile number.'),
+        },
         { status: 400 }
       );
     }

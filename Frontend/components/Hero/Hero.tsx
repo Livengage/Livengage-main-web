@@ -1,18 +1,19 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getMediaUrl } from '@/lib/strapi/client';
 import { SITE_STATS } from '@/constants/site-stats';
+import { useI18n } from '@/lib/i18n';
 
 interface Props {
   data?: any;
 }
 
 export function Hero({ data }: Props) {
-  const heroDescription =
-    'Free mein agency shuru karo, hum training aur support denge. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein across Vone App, Chill Chat, Livestream, Chamet, Niki Live, aur Bigo Live.';
-
-  const creatorCount = SITE_STATS.creators; // '6,500+'
+  const { dict, t } = useI18n();
+  const creatorCount = SITE_STATS.creators;
 
   return (
     <section className="relative min-h-screen flex items-center pt-[140px] lg:pt-[120px] pb-[80px] overflow-hidden mesh-gradient transform-gpu">
@@ -29,17 +30,18 @@ export function Hero({ data }: Props) {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant dark:glass-card dark:border-none mb-8">
             <span className="flex h-2 w-2 rounded-full bg-primary dark:bg-secondary-container animate-pulse dark:shadow-[0_0_8px_rgba(218,38,118,0.8)]"></span>
             <span className="text-[12px] font-bold uppercase tracking-widest text-primary dark:text-on-surface-variant">
-              Verified Live Streaming Agency
+              {dict.home.heroBadge}
             </span>
           </div>
 
           <h1 className="font-display-lg text-display-md md:text-display-lg leading-tight mb-6 text-on-surface dark:text-white">
-            Join as an{' '}
-            <span className="text-gradient italic">Agency Partner</span> on Top Live Apps
+            {dict.home.heroHeadingPart1}{' '}
+            <span className="text-gradient italic">{dict.home.heroHeadingHighlight}</span>{' '}
+            {dict.home.heroHeadingPart3}
           </h1>
 
           <p className="font-body-lg text-on-surface-variant max-w-xl mb-12 leading-relaxed">
-            {heroDescription}
+            {dict.home.heroDescription}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
@@ -47,14 +49,14 @@ export function Hero({ data }: Props) {
               href="/become-an-agent#apply"
               className="cursor-pointer btn-gradient px-8 md:px-10 py-4 md:py-5 rounded-full text-white font-bold text-base md:text-lg flex items-center justify-center gap-3 group shadow-xl dark:shadow-[0_0_20px_rgba(218,38,118,0.3)] min-h-[48px]"
             >
-              Join as an Agent
+              {t('commonButtons.joinAsAgent')}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               href="/become-a-host#apply"
               className="cursor-pointer bg-surface-container border-2 border-outline-variant dark:glass-card dark:border-white/20 px-8 md:px-10 py-4 md:py-5 rounded-full text-on-surface dark:text-white font-bold text-base md:text-lg flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-white/10 transition-colors min-h-[48px]"
             >
-              Apply as a Host
+              {t('commonButtons.applyAsHost')}
             </Link>
           </div>
 
@@ -76,7 +78,8 @@ export function Hero({ data }: Props) {
               </div>
             </div>
             <p className="text-sm font-medium text-on-surface-variant">
-              <span className="font-bold text-primary dark:text-white">{creatorCount}</span> creators &amp; agents trust us worldwide
+              <span className="font-bold text-primary dark:text-white">{creatorCount}</span>{' '}
+              {dict.home.trustedNote}
             </p>
           </div>
         </div>
@@ -97,9 +100,8 @@ export function Hero({ data }: Props) {
             <div className="absolute bottom-8 left-8 right-8 text-white">
               <div className="flex items-center gap-3 mb-2">
                 <span className="flex h-3 w-3 rounded-full bg-red-500 animate-pulse"></span>
-                <span className="font-bold tracking-wider text-sm">AGENT PROGRAM OPEN</span>
+                <span className="font-bold tracking-wider text-sm">{dict.home.agentProgramOpen}</span>
               </div>
-              <p className="font-display-lg text-2xl font-bold">Build &amp; scale your verified streaming agency</p>
             </div>
           </div>
         )}

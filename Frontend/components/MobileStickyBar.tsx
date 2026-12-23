@@ -6,12 +6,13 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 import { trackCtaClick } from '@/lib/analytics';
 import { resolveAppQuerySlug } from '@/lib/apps';
+import { useI18n } from '@/lib/i18n';
 
 export function MobileStickyBar() {
   const [isFormVisible, setIsFormVisible] = useState(false);
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const isHindi = pathname === '/hi' || pathname.startsWith('/hi/');
+  const { isHindi, t } = useI18n();
   const currentAppSlug = resolveAppQuerySlug(pathname);
 
   useEffect(() => {
@@ -47,7 +48,6 @@ export function MobileStickyBar() {
     const targets = findTargets();
     targets.forEach((el) => observer.observe(el));
 
-    // Re-check once after initial client hydration for Suspense-wrapped forms
     const timer = window.setTimeout(() => {
       const delayed = findTargets();
       delayed.forEach((el) => observer.observe(el));
@@ -66,7 +66,7 @@ export function MobileStickyBar() {
       : `/become-an-agent${query}#apply`;
 
     trackCtaClick({
-      label: isHindi ? 'Abhi Apply Karein' : 'Apply Now',
+      label: t('commonButtons.applyNow'),
       destination: fallbackDest,
       source: 'mobile_sticky_bar',
       app: currentAppSlug || 'general',
@@ -87,26 +87,26 @@ export function MobileStickyBar() {
         isFormVisible ? 'translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
       }`}
       role="region"
-      aria-label="Quick application actions"
+      aria-label={t('commonButtons.applyNow')}
     >
       <div className="h-full max-w-lg mx-auto grid grid-cols-2 gap-2.5 items-center">
         <button
           type="button"
           onClick={handleApplyClick}
-          className="h-10 btn-gradient text-white rounded-full font-bold text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform cursor-pointer"
+          className="h-10 btn-gradient text-white rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform cursor-pointer"
         >
-          <span>{isHindi ? 'Abhi Apply Karein' : 'Apply Now'}</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <span>{t('commonButtons.applyNow')}</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </button>
 
         <TrackedWhatsAppLink
           app={currentAppSlug || 'general'}
           source="sticky_bar"
-          message="Hello Livengage! Mujhe agency / app ke baare mein jaankari chahiye."
-          className="h-10 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full font-bold text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
+          message="Hello Livengage! I want to inquire about joining Livengage."
+          className="h-10 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
         >
-          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          <span>WhatsApp</span>
+          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{t('commonButtons.stickyWhatsapp')}</span>
         </TrackedWhatsAppLink>
       </div>
     </div>

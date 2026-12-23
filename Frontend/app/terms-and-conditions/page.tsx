@@ -1,47 +1,27 @@
 import type { Metadata } from 'next';
-
-import {
-  TermsHero,
-  TermsContent,
-} from '@/components/terms-and-conditions';
-
-import {
-  TERMS_HERO,
-  TERMS_NAV_ITEMS,
-  TERMS_SECTIONS,
-} from '@/constants/terms-and-conditions';
+import { TermsHero, TermsContent } from '@/components/terms-and-conditions';
+import { TERMS_HERO, TERMS_NAV_ITEMS, TERMS_SECTIONS } from '@/constants/terms-and-conditions';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { buildMultilingualMetadata } from '@/lib/seo';
+import { getServerLocale } from '@/lib/i18n-server';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions – Livengage',
-  description:
-    'The terms that apply when you use the Livengage website and join as a live streaming host or agent.',
-  alternates: {
-    canonical: 'https://www.livengage.com/terms-and-conditions',
-  },
-  openGraph: {
-    title: 'Terms & Conditions – Livengage',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMultilingualMetadata({
+    path: '/terms-and-conditions',
+    enTitle: 'Terms & Conditions – Livengage',
+    enDescription:
       'The terms that apply when you use the Livengage website and join as a live streaming host or agent.',
-    url: 'https://www.livengage.com/terms-and-conditions',
-    siteName: 'Livengage',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Terms & Conditions – Livengage',
-    description:
-      'The terms that apply when you use the Livengage website and join as a live streaming host or agent.',
-    images: ['/og-image.png'],
-  },
-};
+    hiTitle: 'नियम एवं शर्तें (Terms & Conditions) – Livengage',
+    hiDescription:
+      'Livengage वेबसाइट का उपयोग करने और होस्ट या एजेंट के रूप में जुड़ने के नियम व शर्तें पढ़ें।',
+  });
+}
 
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const locale = await getServerLocale();
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Terms & Conditions', url: '/terms-and-conditions' },
+    { name: locale === 'hi' ? 'होम' : 'Home', url: locale === 'hi' ? '/hi' : '/' },
+    { name: locale === 'hi' ? 'नियम एवं शर्तें' : 'Terms & Conditions', url: '/terms-and-conditions' },
   ];
 
   return (

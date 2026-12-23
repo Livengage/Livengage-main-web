@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
-
 import { TalentHero } from '@/components/talent-recruitment/TheTalentHero';
 import { ScoutingProcess } from '@/components/talent-recruitment/TheScoutingProcess';
 import { ValueProposition } from '@/components/talent-recruitment/TheValueProposition';
 import { TalentCTA } from '@/components/talent-recruitment/TheTalentCTA';
 import { PartnerApps } from '@/components/PartnerApps';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
-
 import {
   TALENT_HERO,
   SCOUTING_PROCESS_STEPS,
@@ -14,37 +12,26 @@ import {
   TALENT_CTA,
 } from '@/constants/talent-recruitment';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { buildMultilingualMetadata } from '@/lib/seo';
+import { getServerLocale } from '@/lib/i18n-server';
 
-export const metadata: Metadata = {
-  title: 'Live Streaming Talent Recruitment – Livengage',
-  description:
-    'We scout and train new live streaming talent. Apply, get matched to the right app and start streaming with a dedicated Livengage manager.',
-  alternates: {
-    canonical: 'https://www.livengage.com/talent-recruitment',
-  },
-  openGraph: {
-    title: 'Live Streaming Talent Recruitment – Livengage',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMultilingualMetadata({
+    path: '/talent-recruitment',
+    enTitle: 'Live Streaming Talent Recruitment – Livengage',
+    enDescription:
       'We scout and train new live streaming talent. Apply, get matched to the right app and start streaming with a dedicated Livengage manager.',
-    url: 'https://www.livengage.com/talent-recruitment',
-    siteName: 'Livengage',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Live Streaming Talent Recruitment – Livengage',
-    description:
-      'We scout and train new live streaming talent. Apply, get matched to the right app and start streaming with a dedicated Livengage manager.',
-    images: ['/og-image.png'],
-  },
-};
+    hiTitle: 'लाइव स्ट्रीमिंग टैलेंट भर्ती (Talent Recruitment) – Livengage',
+    hiDescription:
+      'Livengage के साथ नए लाइव स्ट्रीमिंग क्रिएटर्स को जोड़ें और प्रशिक्षित करें। मुफ्त एजेंसी कोड और 24/7 सहायता प्राप्त करें।',
+  });
+}
 
-export default function TalentRecruitmentPage() {
+export default async function TalentRecruitmentPage() {
+  const locale = await getServerLocale();
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Talent Recruitment', url: '/talent-recruitment' },
+    { name: locale === 'hi' ? 'होम' : 'Home', url: locale === 'hi' ? '/hi' : '/' },
+    { name: locale === 'hi' ? 'टैलेंट भर्ती' : 'Talent Recruitment', url: '/talent-recruitment' },
   ];
 
   return (
@@ -53,7 +40,7 @@ export default function TalentRecruitmentPage() {
       <TalentHero {...TALENT_HERO} />
       <ScoutingProcess steps={SCOUTING_PROCESS_STEPS} />
       <ValueProposition {...VALUE_PROPOSITION} />
-      <PartnerApps data={{ heading: "Featured Partner Apps", apps: EXACT_FEATURED_PARTNER_APPS }} />
+      <PartnerApps data={{ apps: EXACT_FEATURED_PARTNER_APPS }} />
       <TalentCTA {...TALENT_CTA} />
     </main>
   );

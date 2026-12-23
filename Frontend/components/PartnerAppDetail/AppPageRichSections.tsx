@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -12,9 +14,11 @@ import {
   ShieldAlert,
   PlayCircle,
 } from 'lucide-react';
-import { AppRichContent, INCOME_DISCLAIMER_TEXT } from '@/data/app-pages-content';
+import { AppRichContent } from '@/data/app-pages-content';
+import { APP_RICH_CONTENT_HI } from '@/data/app-pages-hi';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+import { useI18n } from '@/lib/i18n';
 
 function InviteLinksButtons({
   appKey,
@@ -25,6 +29,7 @@ function InviteLinksButtons({
   inviteLinks?: AppRichContent['inviteLinks'];
   paddingClass: string;
 }) {
+  const { t } = useI18n();
   if (!inviteLinks) return null;
   return (
     <>
@@ -43,7 +48,7 @@ function InviteLinksButtons({
         href={inviteLinks.agentUrl}
         className={`${paddingClass} rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center gap-2 hover:bg-secondary/20 transition-colors`}
       >
-        <span>{inviteLinks.agentLabel}</span>
+        <span>{appKey === 'vone' ? t('commonButtons.downloadVoneApp') : inviteLinks.agentLabel}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </TrackedInviteLink>
     </>
@@ -51,68 +56,75 @@ function InviteLinksButtons({
 }
 
 export function AppPageRichSections({ content }: { content: AppRichContent }) {
+  const { isHindi, dict, t } = useI18n();
+  const ap = dict.appPages;
+  const active = isHindi && APP_RICH_CONTENT_HI[content.slug] ? APP_RICH_CONTENT_HI[content.slug] : content;
+
   return (
     <div className="space-y-20 py-14">
-      {/* Cross-link notice (Chamet <-> Chill Chat separation per Phase 7) */}
-      {content.crossLinkBanner && (
+      {active.crossLinkBanner && (
         <section className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-4 text-sm">
             <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-on-surface dark:text-white leading-relaxed">
-              <strong className="text-amber-600 dark:text-amber-400">{content.crossLinkBanner.label}: </strong>
-              {content.crossLinkBanner.textBefore}
-              <Link href={content.crossLinkBanner.href} className="text-primary font-bold underline hover:opacity-80">
-                {content.crossLinkBanner.linkText}
+              <strong className="text-amber-600 dark:text-amber-400">{active.crossLinkBanner.label}: </strong>
+              {active.crossLinkBanner.textBefore}
+              <Link href={active.crossLinkBanner.href} className="text-primary font-bold underline hover:opacity-80">
+                {active.crossLinkBanner.linkText}
               </Link>
-              {content.crossLinkBanner.textAfter}
+              {active.crossLinkBanner.textAfter}
             </p>
           </div>
         </section>
       )}
 
-      {/* 1. What the App Is & India Name Explainer */}
+      {/* 1. Intro */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="glass-card p-8 md:p-12 rounded-3xl border border-outline-variant/30 dark:border-white/10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{content.indiaNameNote}</span>
+            <span>{active.indiaNameNote}</span>
           </div>
           <h2 className="font-display-md text-2xl md:text-4xl font-black text-on-surface dark:text-white mb-6">
-            {content.introHeading}
+            {active.introHeading}
           </h2>
           <div className="space-y-4 text-on-surface-variant text-base md:text-lg leading-relaxed max-w-4xl">
-            {content.introParagraphs.map((para, i) => (
+            {active.introParagraphs.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/become-an-agent"
+              href="#apply"
               className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold text-sm md:text-base inline-flex items-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
             >
-              <span>{content.isExclusiveLanding ? 'Become a VONE Agent' : 'Join as an Agent'}</span>
+              <span>
+                {active.isExclusiveLanding
+                  ? t('commonButtons.becomeVoneAgent')
+                  : t('commonButtons.joinAsAgent')}
+              </span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink
-              app={content.appKey}
-              source={`${content.slug}_intro`}
-              message={content.whatsappMessage}
+              app={active.appKey}
+              source={`${active.slug}_intro`}
+              message={active.whatsappMessage}
               className="px-7 py-3.5 rounded-full border-2 border-[#25D366]/60 bg-[#25D366]/10 text-[#128C7E] dark:text-[#4ade80] font-bold text-sm md:text-base inline-flex items-center gap-2 hover:bg-[#25D366]/20 transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
+              <span>{t('commonButtons.whatsappChat')}</span>
             </TrackedWhatsAppLink>
             <InviteLinksButtons
-              appKey={content.appKey}
-              inviteLinks={content.inviteLinks}
+              appKey={active.appKey}
+              inviteLinks={active.inviteLinks}
               paddingClass="px-6 py-3.5 text-sm md:text-base"
             />
-            {!content.isExclusiveLanding && (
+            {!active.isExclusiveLanding && (
               <Link
                 href="/earning-apps"
                 className="px-6 py-3.5 rounded-full border border-outline-variant text-on-surface dark:text-white font-semibold text-sm md:text-base inline-flex items-center gap-2 hover:bg-surface-container transition-colors"
               >
-                <span>Compare All Earning Apps</span>
+                <span>{t('commonButtons.compareAllApps')}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             )}
@@ -120,16 +132,16 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
         </div>
       </section>
 
-      {/* 2. Who Can Join & Eligibility Requirements Table */}
+      {/* 2. Who Can Join & Requirements */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-5">
             <h2 className="font-display-md text-2xl md:text-3xl font-black text-on-surface dark:text-white">
-              {content.whoCanJoinHeading}
+              {active.whoCanJoinHeading}
             </h2>
-            <p className="text-on-surface-variant leading-relaxed">{content.whoCanJoinIntro}</p>
+            <p className="text-on-surface-variant leading-relaxed">{active.whoCanJoinIntro}</p>
             <ul className="space-y-3.5">
-              {content.eligibilityBullets.map((b, i) => (
+              {active.eligibilityBullets.map((b, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm md:text-base text-on-surface-variant">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{b}</span>
@@ -142,20 +154,20 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
             <div className="px-6 py-4 bg-surface-container/70 dark:bg-white/5 border-b border-outline-variant/30 flex items-center gap-2">
               <Smartphone className="w-5 h-5 text-primary" aria-hidden="true" />
               <h3 className="font-bold text-lg text-on-surface dark:text-white">
-                Device &amp; Eligibility Requirements (Android &amp; iOS)
+                {ap.requirementsHeading}
               </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[520px]">
                 <thead>
                   <tr className="border-b border-outline-variant/30 text-xs uppercase tracking-wider text-on-surface-variant">
-                    <th className="py-3.5 px-5 font-bold">Requirement</th>
-                    <th className="py-3.5 px-5 font-bold">Android</th>
-                    <th className="py-3.5 px-5 font-bold">iOS</th>
+                    <th className="py-3.5 px-5 font-bold">{ap.categoryCol}</th>
+                    <th className="py-3.5 px-5 font-bold">{ap.androidCol}</th>
+                    <th className="py-3.5 px-5 font-bold">{ap.iosCol}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/20 text-sm">
-                  {content.requirementsTable.map((row, idx) => (
+                  {active.requirementsTable.map((row, idx) => (
                     <tr key={idx}>
                       <td className="py-3.5 px-5 font-semibold text-on-surface dark:text-white">{row.category}</td>
                       <td className="py-3.5 px-5 text-on-surface-variant">{row.android}</td>
@@ -169,13 +181,13 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
         </div>
       </section>
 
-      {/* 3. Step-by-Step Registration Guide */}
+      {/* 3. Registration Steps */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <h2 className="font-display-md text-2xl md:text-4xl font-black text-on-surface dark:text-white mb-8 text-center">
-          {content.stepsHeading}
+          {active.stepsHeading}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-          {content.steps.map((step, i) => (
+          {active.steps.map((step, i) => (
             <div
               key={i}
               className="glass-card p-6 rounded-2xl border border-outline-variant/30 dark:border-white/10 flex flex-col gap-3"
@@ -190,18 +202,18 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
         </div>
       </section>
 
-      {/* 4. Earnings, Coin/Bean Conversion & Payouts */}
+      {/* 4. Earnings & Payouts */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
               <Wallet className="w-4 h-4" aria-hidden="true" />
-              <span>Monetization &amp; Payout Mechanics</span>
+              <span>{ap.payoutBannerHeading}</span>
             </div>
             <h2 className="font-display-md text-2xl md:text-3xl font-black text-on-surface dark:text-white">
-              {content.earningsHeading}
+              {active.earningsHeading}
             </h2>
-            {content.earningsParagraphs.map((p, i) => (
+            {active.earningsParagraphs.map((p, i) => (
               <p key={i} className="text-on-surface-variant text-base leading-relaxed">
                 {p}
               </p>
@@ -209,11 +221,9 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
           </div>
 
           <div className="lg:col-span-5 glass-card p-7 rounded-3xl border border-outline-variant/30 dark:border-white/10 space-y-4">
-            <h3 className="font-bold text-xl text-on-surface dark:text-white">
-              Verified Payout Summary
-            </h3>
+            <h3 className="font-bold text-xl text-on-surface dark:text-white">{ap.summaryTitle}</h3>
             <dl className="divide-y divide-outline-variant/20 text-sm">
-              {content.payoutFacts.map((fact, idx) => (
+              {active.payoutFacts.map((fact, idx) => (
                 <div key={idx} className="py-3 flex flex-col gap-1">
                   <dt className="text-xs font-bold uppercase tracking-wider text-primary">{fact.label}</dt>
                   <dd className="text-on-surface dark:text-white font-medium">{fact.value}</dd>
@@ -227,10 +237,10 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
       {/* 5. First-Week Tips */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <h2 className="font-display-md text-2xl md:text-3xl font-black text-on-surface dark:text-white mb-8">
-          {content.firstWeekHeading}
+          {active.firstWeekHeading}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {content.firstWeekTips.map((tip, idx) => (
+          {active.firstWeekTips.map((tip, idx) => (
             <div
               key={idx}
               className="glass-card p-6 rounded-2xl border border-outline-variant/30 dark:border-white/10 space-y-2"
@@ -242,56 +252,53 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
         </div>
       </section>
 
-      {/* 6. Embedded Video Preview (when available) */}
-      {content.video && (
+      {/* 6. Video Preview */}
+      {active.video && (
         <section className="max-w-5xl mx-auto px-6 md:px-12">
           <div className="glass-card p-6 md:p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10">
             <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
               <PlayCircle className="w-4 h-4" aria-hidden="true" />
-              <span>App Preview Video</span>
+              <span>{ap.videoBadge}</span>
             </div>
             <h2 className="font-display-md text-2xl font-bold text-on-surface dark:text-white mb-3">
-              {content.video.title}
+              {active.video.title}
             </h2>
-            <p className="text-sm text-on-surface-variant mb-6">{content.video.description}</p>
+            <p className="text-sm text-on-surface-variant mb-6">{active.video.description}</p>
             <div className="rounded-2xl overflow-hidden bg-black aspect-video">
               <video
                 controls
                 preload="none"
                 playsInline
-                poster={content.video.posterUrl}
+                poster={active.video.posterUrl}
                 className="w-full h-full object-cover"
-                aria-label={content.video.title}
+                aria-label={active.video.title}
               >
-                <source src={content.video.contentUrl} type="video/mp4" />
+                <source src={active.video.contentUrl} type="video/mp4" />
                 <track
                   kind="captions"
-                  src={`/captions/${content.slug}.vtt`}
+                  src={`/captions/${active.slug}.vtt`}
                   srcLang="en"
                   label="English captions"
                   default
                 />
-                Your browser does not support HTML5 video playback.
               </video>
             </div>
           </div>
         </section>
       )}
 
-      {/* 7. 6–8 FAQs with Direct 40–60 Word Answers */}
+      {/* 7. FAQs */}
       <section className="max-w-4xl mx-auto px-6 md:px-12">
         <h2 className="font-display-md text-2xl md:text-4xl font-black text-center text-on-surface dark:text-white mb-10">
-          {content.displayName} Frequently Asked Questions
+          {active.displayName} {ap.faqHeadingSuffix}
         </h2>
         <div className="space-y-4">
-          {content.faqs.map((faq, idx) => (
+          {active.faqs.map((faq, idx) => (
             <div
               key={idx}
               className="glass-card p-6 rounded-2xl border border-outline-variant/30 dark:border-white/10"
             >
-              <h3 className="font-bold text-lg text-on-surface dark:text-white mb-2">
-                {faq.question}
-              </h3>
+              <h3 className="font-bold text-lg text-on-surface dark:text-white mb-2">{faq.question}</h3>
               <p className="text-on-surface-variant dark:text-[#E2E8F0] text-sm md:text-base leading-relaxed">
                 {faq.answer}
               </p>
@@ -300,38 +307,38 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
         </div>
         <div className="mt-8 text-center">
           <TrackedWhatsAppLink
-            app={content.appKey}
+            app={active.appKey}
             source="faq"
-            message={content.whatsappMessage}
+            message={active.whatsappMessage}
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
-            <span>Aur sawal? WhatsApp karein</span>
+            <span>{t('commonButtons.moreQuestionsWhatsapp')}</span>
           </TrackedWhatsAppLink>
         </div>
       </section>
 
-      {/* 8. Related Blog Guides & Internal Links */}
+      {/* 8. Related Blog Guides */}
       <section className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
               <BookOpen className="w-4 h-4" aria-hidden="true" />
-              <span>Related Host &amp; Agency Guides</span>
+              <span>{ap.relatedBlogsBadge}</span>
             </div>
             <h2 className="font-display-md text-2xl md:text-3xl font-black text-on-surface dark:text-white">
-              Keep Learning Before You Go Live
+              {ap.relatedBlogsHeading}
             </h2>
           </div>
-          {!content.isExclusiveLanding && (
+          {!active.isExclusiveLanding && (
             <Link href="/earning-apps" className="text-primary font-bold text-sm inline-flex items-center gap-1 hover:underline">
-              <span>View Full Earning Apps Comparison</span>
+              <span>{ap.viewComparison}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           )}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {content.relatedBlogs.map((b, i) => (
+          {active.relatedBlogs.map((b, i) => (
             <Link
               key={i}
               href={b.slug}
@@ -344,7 +351,7 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
                 <p className="text-sm text-on-surface-variant leading-relaxed">{b.desc}</p>
               </div>
               <span className="text-xs font-bold text-primary inline-flex items-center gap-1">
-                Read Guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                {t('commonButtons.readMore')} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </Link>
           ))}
@@ -355,36 +362,34 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
       <section className="max-w-5xl mx-auto px-6 md:px-12 space-y-6">
         <div className="p-5 rounded-2xl bg-surface-container/60 dark:bg-white/5 border border-outline-variant/40 flex items-start gap-3 text-xs md:text-sm text-on-surface-variant leading-relaxed">
           <ShieldAlert className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-          <p>{INCOME_DISCLAIMER_TEXT}</p>
+          <p>{ap.incomeDisclaimer}</p>
         </div>
 
         <div className="glass-card p-8 md:p-10 rounded-3xl border border-primary/25 text-center space-y-5">
           <h2 className="font-display-md text-2xl md:text-3xl font-black text-on-surface dark:text-white">
-            Ready to Start on {content.displayName}?
+            {ap.readyTitlePrefix} {active.displayName}?
           </h2>
-          <p className="text-on-surface-variant max-w-2xl mx-auto">
-            Register free with Livengage for fast agency binding, 1-on-1 streaming mentorship, and weekly payout assistance.
-          </p>
+          <p className="text-on-surface-variant max-w-2xl mx-auto">{ap.readyDesc}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="#apply"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
             >
-              <span>Apply Karein – Free</span>
+              <span>{t('commonButtons.applyFree')}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedWhatsAppLink
-              app={content.appKey}
-              source={`${content.slug}_bottom_cta`}
-              message={content.whatsappMessage}
+              app={active.appKey}
+              source={`${active.slug}_bottom_cta`}
+              message={active.whatsappMessage}
               className="px-8 py-4 rounded-full border-2 border-[#25D366]/60 bg-[#25D366]/10 text-[#128C7E] dark:text-[#4ade80] font-bold inline-flex items-center gap-2 hover:bg-[#25D366]/20 transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>WhatsApp Our Coordinator</span>
+              <span>{ap.whatsappCoordinator}</span>
             </TrackedWhatsAppLink>
             <InviteLinksButtons
-              appKey={content.appKey}
-              inviteLinks={content.inviteLinks}
+              appKey={active.appKey}
+              inviteLinks={active.inviteLinks}
               paddingClass="px-7 py-4"
             />
           </div>

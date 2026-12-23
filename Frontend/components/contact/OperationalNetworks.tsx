@@ -1,3 +1,8 @@
+'use client';
+
+import { MapWrapper } from './MapWrapper';
+import { useI18n } from '@/lib/i18n';
+
 interface CityNode {
   id?: number;
   name?: string;
@@ -12,23 +17,24 @@ interface RegionNodeItem {
 interface OperationalNetworksProps {
   data?: {
     networks?: RegionNodeItem[];
-  }
+  };
 }
 
-import { MapWrapper } from './MapWrapper';
-
 export function OperationalNetworks({ data }: OperationalNetworksProps) {
+  const { dict } = useI18n();
   if (!data || !data.networks || data.networks.length === 0) return null;
 
   return (
     <div id="map" className="mb-stack-lg reveal-on-scroll">
       <div className="mb-stack-lg">
         <span className="text-sm text-primary tracking-widest uppercase font-semibold">
-          Global Presence
+          {dict.contact.networksBadge}
         </span>
-        <h2 className="text-5xl font-extrabold mt-4 text-on-surface dark:text-white">Operational Networks</h2>
+        <h2 className="text-4xl md:text-5xl font-extrabold mt-4 text-on-surface dark:text-white">
+          {dict.contact.networksHeading}
+        </h2>
       </div>
-      
+
       <div className="w-full">
         <MapWrapper networks={data.networks} />
       </div>

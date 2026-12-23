@@ -7,10 +7,10 @@ import {
 
 export const ECOSYSTEM_HERO_DATA: EcosystemHeroContent = {
   badge: 'Verified Agency Network',
-  title: 'Free mein agency shuru karo, hum training aur support denge',
+  title: 'Start your agency for free — we provide training and support',
   description:
-    'Hosts jodo, unhe guide karo, aur har mahine kamao. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein, bina kisi joining fees ke.',
-  primaryButtonText: 'Apply Karein – Free',
+    'Recruit hosts, guide them, and earn every month. Earn tiered commission on your team hosts’ earnings — settled weekly via UPI or Bank with zero joining fees.',
+  primaryButtonText: 'Apply Now',
   secondaryButtonText: 'View Agent Benefits',
   imageUrl:
     'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop',
@@ -25,9 +25,9 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
     title: 'Weekly UPI & Bank Commission',
     subtitle: 'Weekly Settlements',
     features: [
-      'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein.',
-      'Jitne zyada active hosts, utna zyada commission (10%–20%).',
-      'Zero hidden fees — host ki earning se koi cut nahi hota.',
+      'Earn commission overrides on your team hosts’ earnings — paid weekly via UPI or Bank.',
+      'The more active hosts you manage, the higher your commission tier (10%–20%).',
+      'Zero hidden fees — nothing is deducted from host earnings.',
     ],
   },
   {
@@ -37,9 +37,9 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
     subtitle: 'Free Onboarding & Code',
     isHighlight: true,
     features: [
-      'Hosts jodo, unhe guide karo, aur har mahine kamao.',
-      'Official agency dashboard se team performance real-time dekhein.',
-      'Shuruaati agents ki kamai team size aur host activity par depend karti hai.',
+      'Recruit hosts, mentor their growth, and scale your monthly agency income.',
+      'Track real-time team performance from your official agency dashboard.',
+      'New agent earnings depend on team size and active host streaming hours.',
     ],
   },
   {
@@ -48,9 +48,9 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
     title: 'Dedicated Training & Support',
     subtitle: '24/7 WhatsApp Help',
     features: [
-      'Free mein agency shuru karo, hum training aur support denge.',
-      'Host recruitment posters, Hinglish guide aur retention tips.',
-      '24/7 priority operational support via official WhatsApp team.',
+      'Start your agency for free with complete training and dedicated partner support.',
+      'Host recruitment posters, bilingual onboarding guides, and retention tips.',
+      '24/7 priority operational support via our official WhatsApp team.',
     ],
   },
 ];

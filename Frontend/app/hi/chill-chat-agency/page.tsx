@@ -7,7 +7,7 @@ import { AgentApplicationForm } from '@/components/AgentForm';
 
 const FAQS = [
   {
-    question: 'Chill Chat app kya hai aur kya yeh Chamet hi hai?',
+    question: 'Chill Chat ऐप क्या है और क्या यह Chamet ही है?',
     answer:
       'हाँ, भारत में लोकप्रिय वीडियो चैट ऐप Chamet आधिकारिक रूप से Chill Chat नाम से संचालित होता है। इसमें वही ग्लोबल कॉलर नेटवर्क, बीन्स (Beans) कमाई सिस्टम और होस्ट लेवल रिवॉर्ड्स मिलते हैं, साथ में भारतीय UPI और बैंक पेआउट सपोर्ट भी उपलब्ध है।',
   },
@@ -135,7 +135,7 @@ export default function HindiChillChatAgencyPage() {
 
         <article className="glass-card p-8 md:p-10 rounded-3xl border border-outline-variant/30 space-y-6">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            Chill Chat App Kya Hai और भारतीय होस्ट्स कैसे जुड़ें?
+            Chill Chat App क्या है और भारतीय होस्ट्स कैसे जुड़ें?
           </h2>
           <p className="text-on-surface-variant leading-relaxed">
             <strong>Chill Chat</strong> दुनिया के प्रमुख वीडियो कॉल और लाइव स्ट्रीमिंग नेटवर्क Chamet का भारतीय संस्करण है। यदि आप अच्छी बातचीत करना पसंद करती हैं और घर से स्मार्टफोन के जरिए लचीले समय में काम करना चाहती हैं, तो Chill Chat आपको अंतरराष्ट्रीय व भारतीय दर्शकों से जोड़ता है।
@@ -160,7 +160,7 @@ export default function HindiChillChatAgencyPage() {
 
         <section className="space-y-6">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            Chill Chat Host Registration Kaise Kare (4 चरण)
+            Chill Chat होस्ट रजिस्ट्रेशन कैसे करें (4 चरण)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {STEPS.map((s, i) => (

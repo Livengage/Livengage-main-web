@@ -10,13 +10,18 @@ import {
   trackFormStart,
   trackHostFormSubmit,
 } from '@/lib/analytics';
-import { getPreselectedApp, SUPPORTED_APP_OPTIONS } from '@/lib/apps';
+import {
+  getPreselectedApp,
+  SUPPORTED_APP_OPTIONS,
+  SupportedAppOption,
+} from '@/lib/apps';
 import {
   extractIndianMobileDigits,
   isValidOptionalEmail,
   validateIndianWhatsApp,
 } from '@/lib/validation';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { useI18n } from '@/lib/i18n';
 
 interface ContactFormProps {
   title?: string;
@@ -52,11 +57,12 @@ interface ContactFormState {
 }
 
 function ContactFormInner({
-  title = 'Send an Inquiry',
-  buttonText = 'Apply Karein / Message Bhejein',
+  title,
+  buttonText,
   apiRoute = '/api/contact',
   defaultApp = '',
 }: ContactFormProps) {
+  const { locale, t } = useI18n();
   const searchParams = useSearchParams();
   const urlAppParam = searchParams.get('app');
 
@@ -70,13 +76,14 @@ function ContactFormInner({
     phoneNumber: '',
     email: '',
     city: '',
-    enquiryType: resolvedDefaultApp === 'Vone'
-      ? 'Vone App'
-      : resolvedDefaultApp === 'Chill Chat'
-      ? 'Chill Chat App'
-      : resolvedDefaultApp === 'Livestream'
-      ? 'Livestream'
-      : '',
+    enquiryType:
+      resolvedDefaultApp === 'Vone'
+        ? 'Vone App'
+        : resolvedDefaultApp === 'Chill Chat'
+        ? 'Chill Chat App'
+        : resolvedDefaultApp === 'Livestream'
+        ? 'Livestream'
+        : '',
     appName: resolvedDefaultApp,
     message: '',
     website: '',
@@ -120,28 +127,28 @@ function ContactFormInner({
     const errors: Record<string, string> = {};
 
     if (!formData.name.trim()) {
-      errors.name = 'Apna poora naam likhein.';
+      errors.name = t('validation.nameRequired');
     }
 
     const phoneCheck = validateIndianWhatsApp(formData.phoneNumber);
     if (!phoneCheck.valid) {
-      errors.phoneNumber = phoneCheck.error || '10 digit number daalein.';
+      errors.phoneNumber = t('validation.whatsappInvalid');
     }
 
     if (formData.email.trim() && !isValidOptionalEmail(formData.email.trim())) {
-      errors.email = 'Valid email address daalein (ya blank chhod dein).';
+      errors.email = t('validation.emailInvalid');
     }
 
     if (!formData.city.trim()) {
-      errors.city = 'Apna shehar (City) likhein.';
+      errors.city = t('validation.cityRequired');
     }
 
     if (!formData.enquiryType.trim()) {
-      errors.enquiryType = 'Enquiry type select karein.';
+      errors.enquiryType = t('validation.enquiryTypeRequired');
     }
 
     if (!formData.message.trim()) {
-      errors.message = 'Apna sawal ya message likhein.';
+      errors.message = t('validation.messageRequired');
     }
 
     setFieldErrors(errors);
@@ -154,7 +161,7 @@ function ContactFormInner({
 
     if (!validateAll()) {
       setStatus('error');
-      setErrorMessage('Kripya sabhi required fields sahi se bharein.');
+      setErrorMessage(t('validation.fixRequiredFields'));
       return;
     }
 
@@ -172,6 +179,7 @@ function ContactFormInner({
       appName: formData.appName || 'Not Sure',
       message: formData.message.trim(),
       country: 'India',
+      language: locale,
       website: formData.website,
     };
 
@@ -186,9 +194,7 @@ function ContactFormInner({
       if (!apiRes.ok && apiRes.status >= 400 && apiRes.status < 500) {
         setStatus('error');
         setErrorMessage(
-          apiData?.message ||
-            apiData?.error ||
-            'Kripya apni details check karke dobara try karein.'
+          apiData?.message || apiData?.error || t('validation.fixRequiredFields')
         );
         return;
       }
@@ -230,9 +236,7 @@ function ContactFormInner({
 
       if (!crmSaved && !emailDelivered) {
         setStatus('error');
-        setErrorMessage(
-          'Abhi enquiry submit nahi ho paayi. Kripya kuch der baad try karein ya WhatsApp par baat karein.'
-        );
+        setErrorMessage(t('validation.submitError'));
         return;
       }
 
@@ -273,9 +277,7 @@ function ContactFormInner({
       hasTrackedStartRef.current = false;
     } catch {
       setStatus('error');
-      setErrorMessage(
-        'Network error aa gaya. Kripya apna internet check karke dobara try karein.'
-      );
+      setErrorMessage(t('validation.networkError'));
     } finally {
       isSubmittingRef.current = false;
     }
@@ -288,29 +290,29 @@ function ContactFormInner({
           <CheckCircle2 className="w-10 h-10 text-green-500" aria-hidden="true" />
         </div>
         <h2 className="text-2xl md:text-3xl font-bold mb-3 text-on-surface dark:text-white">
-          Enquiry Received!
+          {t('forms.successHeadingContact')}
         </h2>
         <p className="text-on-surface-variant dark:text-[#E2E8F0] mb-6 max-w-md mx-auto text-base leading-relaxed">
-          Thank you! Hamari team 24 ghante mein aapko WhatsApp karegi.
+          {t('forms.successMessage')}
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto justify-center">
           <TrackedWhatsAppLink
             app={normalizeAppParameter(submittedApp || resolvedDefaultApp)}
             source="form_success"
-            message={`Hello Livengage! Maine Contact Form submit kiya hai${
+            message={`Hello Livengage! I submitted a Contact enquiry${
               submittedApp && submittedApp !== 'Not Sure' ? ` (${submittedApp})` : ''
-            }. Mujhe jaldi connect karna hai.`}
+            } and would like to connect now.`}
             className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
-            <span>Abhi WhatsApp Par Baat Karein</span>
+            <span>{t('commonButtons.whatsappChatNow')}</span>
           </TrackedWhatsAppLink>
           <button
             type="button"
             onClick={() => setStatus('idle')}
-            className="px-6 py-3 rounded-full border border-outline-variant/40 text-sm font-semibold text-on-surface dark:text-white hover:bg-white/5 transition-colors min-h-[48px]"
+            className="px-6 py-3 rounded-full border border-outline-variant/40 text-sm font-semibold text-on-surface dark:text-white hover:bg-white/5 transition-colors min-h-[48px] cursor-pointer"
           >
-            Nayi Enquiry Bhejein
+            {t('forms.sendAnotherInquiry')}
           </button>
         </div>
       </div>
@@ -320,16 +322,28 @@ function ContactFormInner({
   const inputBase =
     'w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/40 dark:border-white/15 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none';
 
+  const getAppLabel = (opt: SupportedAppOption) => {
+    const key = `forms.appOptions.${opt}`;
+    const translated = t(key);
+    return translated === key ? opt : translated;
+  };
+
+  const getEnquiryLabel = (type: string) => {
+    const key = `forms.enquiryTypes.${type}`;
+    const translated = t(key);
+    return translated === key ? type : translated;
+  };
+
   return (
     <div
       id="apply"
       className="bg-surface dark:bg-[#1F0233] border border-outline-variant/20 dark:border-white/10 p-6 md:p-12 rounded-[28px] shadow-xl scroll-mt-24"
     >
       <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-on-surface dark:text-white">
-        {title}
+        {title || t('forms.contactTitle')}
       </h2>
       <p className="text-on-surface-variant dark:text-[#E2E8F0] text-sm md:text-base mb-7">
-        Apni details bharein — hamari team aapko WhatsApp par call ya message karegi. 100% free support.
+        {t('forms.contactSubtitle')}
       </p>
 
       {status === 'error' && errorMessage && (
@@ -342,7 +356,6 @@ function ContactFormInner({
       )}
 
       <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-        {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="contact-website">Website</label>
           <input
@@ -362,7 +375,7 @@ function ContactFormInner({
               htmlFor="contact-name"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              Full Name <span className="text-red-500">*</span>
+              {t('forms.fullNameLabel')} <span className="text-red-500">*</span>
             </label>
             <input
               id="contact-name"
@@ -372,7 +385,7 @@ function ContactFormInner({
               autoComplete="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="e.g. Rahul Sharma"
+              placeholder={t('forms.contactNamePlaceholder')}
               className={inputBase}
             />
             {fieldErrors.name && (
@@ -385,7 +398,7 @@ function ContactFormInner({
               htmlFor="contact-phone"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              WhatsApp Number <span className="text-red-500">*</span>
+              {t('forms.whatsappLabel')} <span className="text-red-500">*</span>
             </label>
             <div className="flex items-stretch">
               <span className="inline-flex items-center px-3.5 rounded-l-xl bg-surface-container dark:bg-white/10 border border-r-0 border-outline-variant/40 dark:border-white/15 text-base font-bold text-on-surface dark:text-white select-none">
@@ -401,7 +414,7 @@ function ContactFormInner({
                 required
                 value={formData.phoneNumber}
                 onChange={handleChange}
-                placeholder="10 digit WhatsApp number"
+                placeholder={t('forms.whatsappPlaceholder')}
                 className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/40 dark:border-white/15 rounded-r-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
               />
             </div>
@@ -417,7 +430,8 @@ function ContactFormInner({
               htmlFor="contact-email"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              Email <span className="text-xs font-normal opacity-75">(Optional)</span>
+              {t('forms.emailLabel')}{' '}
+              <span className="text-xs font-normal opacity-75">{t('forms.optionalTag')}</span>
             </label>
             <input
               id="contact-email"
@@ -426,7 +440,7 @@ function ContactFormInner({
               autoComplete="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="rahul@example.com"
+              placeholder={t('forms.emailPlaceholder')}
               className={inputBase}
             />
             {fieldErrors.email && (
@@ -439,7 +453,7 @@ function ContactFormInner({
               htmlFor="contact-city"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              City <span className="text-red-500">*</span>
+              {t('forms.cityLabel')} <span className="text-red-500">*</span>
             </label>
             <input
               id="contact-city"
@@ -449,7 +463,7 @@ function ContactFormInner({
               autoComplete="address-level2"
               value={formData.city}
               onChange={handleChange}
-              placeholder="e.g. Jaipur, Lucknow, Indore"
+              placeholder={t('forms.cityPlaceholder')}
               className={inputBase}
             />
             {fieldErrors.city && (
@@ -464,7 +478,7 @@ function ContactFormInner({
               htmlFor="contact-enquiry-type"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              Enquiry Type <span className="text-red-500">*</span>
+              {t('forms.enquiryTypeLabel')} <span className="text-red-500">*</span>
             </label>
             <div className="relative">
               <select
@@ -475,10 +489,10 @@ function ContactFormInner({
                 onChange={handleChange}
                 className={`${inputBase} appearance-none cursor-pointer pr-10`}
               >
-                <option value="">-- Enquiry Type Select Karein --</option>
+                <option value="">{t('forms.enquiryTypePlaceholder')}</option>
                 {ENQUIRY_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {type}
+                    {getEnquiryLabel(type)}
                   </option>
                 ))}
               </select>
@@ -496,7 +510,8 @@ function ContactFormInner({
               htmlFor="contact-app-name"
               className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
             >
-              App Name <span className="text-xs font-normal opacity-75">(Optional)</span>
+              {t('forms.appNameLabel')}{' '}
+              <span className="text-xs font-normal opacity-75">{t('forms.optionalTag')}</span>
             </label>
             <div className="relative">
               <select
@@ -506,10 +521,10 @@ function ContactFormInner({
                 onChange={handleChange}
                 className={`${inputBase} appearance-none cursor-pointer pr-10`}
               >
-                <option value="">App Select Karein (Optional)</option>
+                <option value="">{t('forms.appNamePlaceholder')}</option>
                 {SUPPORTED_APP_OPTIONS.map((appOpt) => (
                   <option key={appOpt} value={appOpt}>
-                    {appOpt}
+                    {getAppLabel(appOpt)}
                   </option>
                 ))}
               </select>
@@ -525,7 +540,7 @@ function ContactFormInner({
             htmlFor="contact-message"
             className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0]"
           >
-            Message <span className="text-red-500">*</span>
+            {t('forms.messageLabel')} <span className="text-red-500">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -534,7 +549,7 @@ function ContactFormInner({
             value={formData.message}
             onChange={handleChange}
             className={`${inputBase} resize-y min-h-[120px]`}
-            placeholder="Apna sawal, agency experience, ya app ke baare mein detail likhein..."
+            placeholder={t('forms.contactMessagePlaceholder')}
             rows={4}
           />
           {fieldErrors.message && (
@@ -543,7 +558,7 @@ function ContactFormInner({
         </div>
 
         <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
-          *Income Disclaimer: Creator aur agent earnings aapki team size, active hosts, aur streaming activity par depend karti hain. Livengage kisi upfront fee ke bina 100% free support deta hai.
+          {t('forms.contactDisclaimer')}
         </p>
 
         <button
@@ -553,7 +568,11 @@ function ContactFormInner({
           type="submit"
           disabled={status === 'loading'}
         >
-          <span>{status === 'loading' ? 'Bhej rahe hain...' : buttonText}</span>
+          <span>
+            {status === 'loading'
+              ? t('commonButtons.submitting')
+              : buttonText || t('commonButtons.submit')}
+          </span>
           {status !== 'loading' && (
             <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           )}

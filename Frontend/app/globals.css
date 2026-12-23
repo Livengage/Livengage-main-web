@@ -84,17 +84,27 @@
   --radius-full: 9999px;
 
   /* ── Typography ── */
-  --font-body-md: var(--font-inter-var), system-ui, sans-serif;
-  --font-body-lg: var(--font-inter-var), system-ui, sans-serif;
-  --font-label-sm: var(--font-inter-var), system-ui, sans-serif;
-  --font-label-md: var(--font-inter-var), system-ui, sans-serif;
+  --font-body-md: var(--font-inter-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-body-lg: var(--font-inter-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-label-sm: var(--font-inter-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-label-md: var(--font-inter-var), var(--font-devanagari-var), system-ui, sans-serif;
   
-  --font-headline-lg: var(--font-jakarta-var), system-ui, sans-serif;
-  --font-headline-lg-mobile: var(--font-jakarta-var), system-ui, sans-serif;
-  --font-headline-xl: var(--font-jakarta-var), system-ui, sans-serif;
-  --font-display-md: var(--font-jakarta-var), system-ui, sans-serif;
-  --font-display-lg: var(--font-jakarta-var), system-ui, sans-serif;
-  --font-display-lg-mobile: var(--font-jakarta-var), system-ui, sans-serif;
+  --font-headline-lg: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-headline-lg-mobile: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-headline-xl: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-display-md: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-display-lg: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+  --font-display-lg-mobile: var(--font-jakarta-var), var(--font-devanagari-var), system-ui, sans-serif;
+}
+
+/* Devanagari legibility tuning when Hindi is active */
+html[lang="hi"] body {
+  line-height: 1.6;
+}
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3 {
+  line-height: 1.25;
 }
 
 @layer base {

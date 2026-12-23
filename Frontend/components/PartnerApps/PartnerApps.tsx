@@ -5,6 +5,7 @@ import { Star } from 'lucide-react';
 import { getMediaUrl } from '@/lib/strapi/client';
 import { resolveAppQuerySlug } from '@/lib/apps';
 import { trackAppClick, trackCtaClick } from '@/lib/analytics';
+import { useI18n } from '@/lib/i18n';
 
 interface Props {
   data?: any;
@@ -31,8 +32,14 @@ function resolveCaptionUrl(directUrl: string): string {
 }
 
 export function PartnerApps({ data }: Props) {
+  const { locale, t, dict } = useI18n();
   const appsData = data as any;
   if (!appsData || !appsData.apps || appsData.apps.length === 0) return null;
+
+  const heading =
+    locale === 'hi'
+      ? dict.partnerApps.featuredHeading
+      : appsData.heading || dict.partnerApps.featuredHeading;
 
   return (
     <section className="py-[100px] overflow-hidden bg-[#F4F6FF] dark:bg-[#060913] relative border-y border-outline-variant/20 dark:border-white/5 transform-gpu">
@@ -45,8 +52,8 @@ export function PartnerApps({ data }: Props) {
       <div className="absolute top-[20%] left-[40%] w-[300px] h-[300px] bg-secondary/40 dark:bg-secondary-container/20 rounded-full blur-[100px] opacity-50"></div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {appsData.heading && (
-          <h2 className="font-display-md text-display-md mb-16 text-center text-on-surface dark:text-white">{appsData.heading}</h2>
+        {heading && (
+          <h2 className="font-display-md text-display-md mb-16 text-center text-on-surface dark:text-white">{heading}</h2>
         )}
         <div className={`flex flex-col lg:flex-row lg:h-[600px] gap-4 ${appsData.apps.length > 4 ? 'lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:pb-4 [&::-webkit-scrollbar]:hidden' : ''}`}>
           {appsData.apps.map((app: any, idx: number) => {
@@ -135,10 +142,11 @@ export function PartnerApps({ data }: Props) {
                     </h3>
                   </div>
 
-                  {/* Description & Dual CTAs (Host Bano / Agent Bano) */}
+                  {/* Description & Dual CTAs (Become a Host / Become an Agent) */}
                   <div className="flex flex-col gap-3 transition-all duration-500 max-lg:translate-y-0 max-lg:opacity-100 lg:translate-y-2 lg:opacity-95 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 pointer-events-auto">
                     <p className="text-white/90 max-w-xs drop-shadow text-sm leading-relaxed line-clamp-3">
-                      {hero.description}
+                      {(dict.partnerApps.featuredDescriptions as Record<string, string>)[app.slug] ||
+                        hero.description}
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 pt-1">
                       <Link
@@ -151,15 +159,15 @@ export function PartnerApps({ data }: Props) {
                             destination: hostHref,
                           });
                           trackCtaClick({
-                            label: 'Host Bano',
+                            label: t('commonButtons.becomeHost'),
                             destination: hostHref,
                             source: 'featured_partner_apps',
                             app: app.title,
                           });
                         }}
-                        className="min-h-[44px] px-3 py-2.5 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+                        className="min-h-[44px] px-2.5 py-2.5 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors leading-tight"
                       >
-                        Host Bano
+                        {t('commonButtons.becomeHost')}
                       </Link>
                       <Link
                         href={agentHref}
@@ -171,15 +179,15 @@ export function PartnerApps({ data }: Props) {
                             destination: agentHref,
                           });
                           trackCtaClick({
-                            label: 'Agent Bano',
+                            label: t('commonButtons.becomeAgent'),
                             destination: agentHref,
                             source: 'featured_partner_apps',
                             app: app.title,
                           });
                         }}
-                        className="min-h-[44px] px-3 py-2.5 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:opacity-95 transition-opacity"
+                        className="min-h-[44px] px-2.5 py-2.5 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:opacity-95 transition-opacity leading-tight"
                       >
-                        Agent Bano
+                        {t('commonButtons.becomeAgent')}
                       </Link>
                     </div>
                   </div>

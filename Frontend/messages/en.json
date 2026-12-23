@@ -1,0 +1,547 @@
+{
+  "header": {
+    "applyNow": "Apply Now",
+    "becomeAgentOption": "Become an Agent",
+    "becomeAgentSub": "Build and manage your host team",
+    "becomeHostOption": "Become a Host",
+    "becomeHostSub": "Go live and earn weekly payouts",
+    "languageLabel": "Language",
+    "englishOption": "English (EN)",
+    "hindiOption": "हिन्दी (HI)"
+  },
+  "navigation": {
+    "home": "Home",
+    "aboutUs": "About Us",
+    "services": "Services",
+    "blog": "Blog",
+    "contactUs": "Contact Us"
+  },
+  "commonButtons": {
+    "becomeHost": "Become a Host",
+    "becomeAgent": "Become an Agent",
+    "applyNow": "Apply Now",
+    "applyFree": "Apply Now – Free",
+    "joinNow": "Join Now",
+    "joinAsAgent": "Join as an Agent",
+    "applyAsHost": "Apply as a Host",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "readMore": "Read More",
+    "viewDetails": "View Details",
+    "downloadApp": "Download App",
+    "downloadVoneApp": "Download VONE App",
+    "becomeVoneAgent": "Become a VONE Agent",
+    "whatsappChat": "Chat on WhatsApp",
+    "whatsappChatNow": "Chat on WhatsApp Now",
+    "moreQuestionsWhatsapp": "Have More Questions? Chat on WhatsApp",
+    "stickyWhatsapp": "WhatsApp",
+    "compareAllApps": "Compare All Apps",
+    "exploreEcosystem": "Explore Agent Ecosystem"
+  },
+  "validation": {
+    "nameRequired": "Please enter your full name.",
+    "whatsappInvalid": "Please enter a valid 10-digit mobile number.",
+    "emailInvalid": "Please enter a valid email address (or leave it blank).",
+    "cityRequired": "Please enter your city.",
+    "enquiryTypeRequired": "Please select an enquiry type.",
+    "messageRequired": "Please write your message or question.",
+    "fixRequiredFields": "Please check all highlighted fields and try again.",
+    "submitError": "Your form could not be submitted right now. Please try again or chat with us on WhatsApp.",
+    "networkError": "Network error occurred. Please check your internet connection and try again."
+  },
+  "forms": {
+    "agentTitle": "Become an Agent – Quick Form",
+    "hostTitle": "Become a Host – Quick Form",
+    "quickSubtitle": "100% free registration – our team will call you on WhatsApp within 24 hours.",
+    "preselectedNotice": "{{app}} is preselected for you below.",
+    "contactTitle": "Send an Inquiry",
+    "contactSubtitle": "Fill in your details below and our team will call or message you on WhatsApp. 100% free support.",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "contactNamePlaceholder": "e.g. Rahul Sharma",
+    "whatsappLabel": "WhatsApp Number",
+    "whatsappPlaceholder": "10-digit WhatsApp number",
+    "cityLabel": "City",
+    "cityPlaceholder": "e.g. Jaipur, Lucknow, Delhi",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "optionalTag": "(Optional)",
+    "appNameLabel": "App Name",
+    "appNamePlaceholder": "Select App (Optional)",
+    "enquiryTypeLabel": "Enquiry Type",
+    "enquiryTypePlaceholder": "-- Select Enquiry Type --",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Any question or preferred call time (optional)...",
+    "contactMessagePlaceholder": "Write your question, agency background, or app details...",
+    "moreDetailsToggle": "More Details (Optional)",
+    "zeroFeeShortNote": "100% free — no upfront joining fees or charges.",
+    "contactDisclaimer": "*Income Disclaimer: Creator and agent earnings depend on your team size, active hosts, and streaming activity. Livengage provides 100% free support with zero upfront fees.",
+    "successHeadingAgent": "Application Submitted!",
+    "successHeadingContact": "Enquiry Received!",
+    "successMessage": "Thank you! Our team will contact you on WhatsApp within 24 hours.",
+    "sendAnother": "Submit Another Application",
+    "sendAnotherInquiry": "Send Another Inquiry",
+    "appOptions": {
+      "Vone": "Vone",
+      "Chill Chat": "Chill Chat",
+      "Livestream": "Livestream",
+      "Chamet": "Chamet",
+      "Niki": "Niki",
+      "Bigo": "Bigo",
+      "Not Sure": "Not Sure"
+    },
+    "enquiryTypes": {
+      "Become an Agent": "Become an Agent",
+      "Become a Host": "Become a Host",
+      "Vone App": "Vone App",
+      "Chill Chat App": "Chill Chat App",
+      "Livestream": "Livestream",
+      "Partnership": "Partnership",
+      "General Enquiry": "General Enquiry",
+      "Technical Support": "Technical Support",
+      "Other": "Other"
+    }
+  },
+  "home": {
+    "heroBadge": "Verified Live Streaming Agency",
+    "heroHeadingPart1": "Join as an",
+    "heroHeadingHighlight": "Agency Partner",
+    "heroHeadingPart3": "on Top Live Apps",
+    "heroDescription": "Start your agency for free with full training and onboarding support. Earn weekly commissions via UPI or bank transfer on your hosts' earnings across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, and Bigo Live.",
+    "agentProgramOpen": "AGENT PROGRAM OPEN",
+    "trustedNote": "creators & agents trust us worldwide",
+    "stats": [
+      { "value": "6,500+", "label": "Active Creators Worldwide" },
+      { "value": "50+", "label": "Countries Represented" },
+      { "value": "6+", "label": "Partner Streaming Apps" },
+      { "value": "100% Free", "label": "To Join" }
+    ],
+    "servicesHeading": "Start Your Agency Free with Training & Support",
+    "servicesDescription": "Recruit hosts, mentor them with simple onboarding checklists, and earn recurring weekly commissions with 100% free official agency codes and 24/7 WhatsApp support.",
+    "servicesCards": [
+      {
+        "title": "Host Onboarding Pipeline",
+        "description": "Recruit new live streamers and activate their profiles quickly with complete onboarding guides and dedicated WhatsApp support.",
+        "linkText": "Become an Agent",
+        "href": "/become-an-agent#apply"
+      },
+      {
+        "title": "Weekly Commission Management",
+        "description": "Earn weekly commissions via UPI or bank transfer based on your host team's verified earnings with zero joining fees or hidden charges.",
+        "linkText": "Explore Agent Ecosystem",
+        "href": "/agent-ecosystem"
+      },
+      {
+        "title": "Strategic Platform Placement",
+        "description": "Unlock higher tiered commissions (10%–20%) as your active host roster grows by placing creators on the best-fit partner apps.",
+        "linkText": "Growth Strategy",
+        "href": "/growth-strategy"
+      }
+    ],
+    "whyChooseHeading": "Why Build Your Agency With Livengage",
+    "whyChooseDescription": "Launch your sub-agency for free with direct official agency codes, training resources, and 24/7 dedicated partner support.",
+    "badge1": "Verified Agency Network",
+    "badge2": "Weekly UPI / Bank",
+    "cell2Heading": "Zero Startup Cost",
+    "cell2Desc": "Start your sub-agency immediately with zero license fees, deposits, or upfront capital.",
+    "cell2Label": "Fees",
+    "cell3Heading": "Dedicated WhatsApp Manager",
+    "cell3Desc": "Get step-by-step guidance on onboarding, verification, and creator retention from an experienced coordinator.",
+    "cell4Heading": "All-India & Global Reach",
+    "cell4Desc": "Recruit hosts across India and 50+ countries and earn commissions on global team volume.",
+    "cell5Heading": "10%–20% Commission Tiers",
+    "cell5Desc": "The more active hosts on your team, the higher commission tier (10%–20%) you unlock — settled weekly via UPI or bank transfer.",
+    "cell5Progress": "Weekly Settlement",
+    "trustBadge": "Verified Agency Network & Trust",
+    "trustHeadingTop": "Start your agency free,",
+    "trustHeadingHighlight": "we provide training & support.",
+    "trustSub": "Livengage connects 6,500+ creators and partner sub-agencies with official live-streaming platforms and 24/7 dedicated onboarding support.",
+    "trustFeatures": [
+      {
+        "tag": "Direct Onboarding",
+        "title": "Direct Sub-Agency Representation",
+        "description": "Official agency ID onboarding on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, and Bigo Live."
+      },
+      {
+        "tag": "Weekly Payouts",
+        "title": "Weekly UPI & Bank Payouts",
+        "description": "Earn weekly commissions via UPI or Indian bank transfer based on your hosts' earnings with zero hidden deductions."
+      },
+      {
+        "tag": "24/7 Support",
+        "title": "24/7 Hindi & English Support",
+        "description": "Recruit hosts, guide them effectively, and grow every month with dedicated recruitment checklists and WhatsApp support."
+      },
+      {
+        "tag": "0% Startup Fees",
+        "title": "100% Free to Start",
+        "description": "Launch your agency at zero cost — no joining fee, software charge, or security deposit required."
+      }
+    ],
+    "exploreAppsHeading": "Explore Our Partner Streaming Apps",
+    "exploreAppsSub": "Choose your preferred platform and apply directly as a Host or Agent with your app preselected.",
+    "freeWeeklyTag": "Free onboarding • Weekly UPI / Bank payout",
+    "howItWorksBadge": "5 Simple Steps",
+    "howItWorksHeading": "How It Works",
+    "howItWorksSub": "Start your agency for free — follow 5 straightforward steps to build and manage your live streaming team.",
+    "howItWorksSteps": [
+      { "step": "01", "title": "Apply", "description": "Complete our quick 30-second form with your name, WhatsApp number, and city." },
+      { "step": "02", "title": "WhatsApp Call", "description": "Our agency coordinator calls you on WhatsApp within 24 hours with full guidance." },
+      { "step": "03", "title": "Agency Code", "description": "Receive your official platform agency code and real-time tracking dashboard." },
+      { "step": "04", "title": "Recruit Hosts", "description": "Onboard and mentor hosts using our free training guides and checklists." },
+      { "step": "05", "title": "Weekly Payout", "description": "Earn weekly commissions directly into your UPI or bank account." }
+    ],
+    "testimonialsBadge": "SUCCESS STORIES",
+    "testimonialsHeading": "What Our Creators Say",
+    "testimonials": [
+      {
+        "quote": "Livengage helped me find the perfect platform for my singing talent. My weekly consistency and audience engagement grew rapidly!",
+        "author": "Sarah Jenkins",
+        "role": "Music Streamer",
+        "rating": 5
+      },
+      {
+        "quote": "As an agency partner, Livengage provided the onboarding workflows and dashboard support I needed to scale my host network cleanly.",
+        "author": "David Chen",
+        "role": "Agency Leader",
+        "rating": 5
+      },
+      {
+        "quote": "The 24/7 priority WhatsApp support and practical streaming advice made onboarding seamless from day one.",
+        "author": "Elena Rossi",
+        "role": "Lifestyle Streamer",
+        "rating": 5
+      },
+      {
+        "quote": "Their platform matching helped me choose the right live ecosystem where my entertainment content resonated with viewers.",
+        "author": "Marcus Thorne",
+        "role": "Entertainment Creator",
+        "rating": 5
+      }
+    ],
+    "ctaHeading1": "Start Your Live Agency",
+    "ctaHighlight": "Free Today!",
+    "ctaDesc": "Recruit hosts, guide them effectively, and earn weekly commissions via UPI or bank transfer with free training and 24/7 WhatsApp support.",
+    "homeFaqs": [
+      {
+        "question": "How do I join Livengage as an agent?",
+        "answer": "Fill out our 30-second quick application form with your full name, WhatsApp number, and city. Our partnership team will contact you within 24 hours with your official agency code and onboarding guide."
+      },
+      {
+        "question": "How do agents earn commissions?",
+        "answer": "Agents earn tiered commission overrides (10%–20%) funded directly by the platform based on the verified activity of hosts on their team—with zero deductions from host payouts. Starter earnings depend on team size and host activity."
+      },
+      {
+        "question": "Is there any fee to become a sub-agent or host?",
+        "answer": "No. Partnering with Livengage as an agent or host is 100% free with zero registration fees, deposits, or software charges."
+      },
+      {
+        "question": "Which live streaming apps can I partner with?",
+        "answer": "You can apply for free agency onboarding or host registration on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Chamet (Global), Niki Live, and Bigo Live."
+      }
+    ]
+  },
+  "partnerApps": {
+    "featuredHeading": "Featured Partner Apps",
+    "eliteHeading": "Elite Partner Apps",
+    "eliteSub": "Direct agency onboarding and creator support across leading live streaming ecosystems.",
+    "featuredDescriptions": {
+      "chill-chat-agency": "Partner with Chill Chat (Chamet in India) as a verified agency. Recruit active hosts, earn tiered platform commissions, and receive weekly UPI and bank settlements.",
+      "niki-live-agency": "Build your Niki Live sub-agency with Livengage. Beginner-friendly host milestones, party rooms, 24/7 support, and structured weekly commission payouts.",
+      "vone-app-agency": "Vone App is the official Indian platform for Poppo Live. Launch your Vone sub-agency, recruit live & PK creators, and earn weekly INR commission settlements."
+    },
+    "catalogLabels": {
+      "vone": "Vone App (Poppo Live)",
+      "chill-chat": "Chill Chat (Chamet India)",
+      "livestream": "Livestream App",
+      "chamet": "Chamet (Global)",
+      "niki": "Niki Live",
+      "bigo": "Bigo Live"
+    }
+  },
+  "vone": {
+    "exclusiveBadge": "Official VONE App Agency Program",
+    "heroTitle": "Become a VONE App (Poppo Live) Agent",
+    "heroDesc": "Build and scale your own VONE App sub-agency with Livengage. Recruit creators, track team volume, and earn platform-funded weekly commissions in INR via UPI and bank transfer—100% free to join.",
+    "indiaNotice": "Notice for Indian Creators: The official compliant platform for Poppo Live in India is Vone App (Poppo Live India). Please register via Vone App for direct UPI & INR settlements.",
+    "formTitle": "VONE App Agent Application Form",
+    "formSubtitle": "Vone is preselected below — submit your free application in 30 seconds."
+  },
+  "appPages": {
+    "incomeDisclaimer": "Income Disclaimer: Creator and agency earnings depend entirely on active streaming hours, viewer engagement, gift volume, platform policies, and regional demand. Livengage does not guarantee fixed salaries or specific monthly income figures. Registration through Livengage is 100% free with zero upfront fees.",
+    "summaryTitle": "Quick Facts",
+    "requirementsHeading": "Device & Verification Requirements",
+    "categoryCol": "Category",
+    "androidCol": "Android",
+    "iosCol": "iOS",
+    "payoutBannerHeading": "Payout & Conversion Overview",
+    "videoBadge": "App Preview Video",
+    "faqHeadingSuffix": "Frequently Asked Questions",
+    "relatedBlogsBadge": "Related Host & Agency Guides",
+    "relatedBlogsHeading": "Keep Learning Before You Go Live",
+    "viewComparison": "View Full Earning Apps Comparison",
+    "readyTitlePrefix": "Ready to Start on",
+    "readyDesc": "Register free with Livengage for fast agency binding, 1-on-1 streaming mentorship, and weekly payout assistance.",
+    "whatsappCoordinator": "WhatsApp Our Coordinator",
+    "backToGuides": "Back to Creator Guides"
+  },
+  "about": {
+    "heroBadge": "OUR STORY",
+    "heroHeading": "About Livengage: Powering Global Live Streaming Agencies",
+    "heroDescription": "Empowering ambitious agency partners with enterprise-grade infrastructure, direct platform onboarding, and scalable commission structures.",
+    "missionHeading": "Our Mission",
+    "missionDesc": "To empower digital creators with enterprise-grade infrastructure, world-class talent management, and lucrative brand partnerships, ensuring they maximize their reach and revenue.",
+    "visionHeading": "Our Vision",
+    "visionDesc": "To become the undisputed global leader in live entertainment talent management, creating a world where every talented streamer has the resources to build an enduring legacy.",
+    "valuesHeading": "Our Core Values",
+    "timelineHeading": "Our Journey",
+    "leadershipHeading": "Meet the Leadership",
+    "leadershipDesc": "The industry veterans and strategic minds driving the future of live entertainment.",
+    "officeBadge": "Company & Office Details",
+    "officeHeading": "Livengage Global Operations",
+    "officeSub": "Supporting 6,500+ active creators across 50+ countries and 5+ core partner platforms with transparent, 100% free onboarding.",
+    "sgOfficeTitle": "Global Headquarters (Singapore)",
+    "inOfficeTitle": "India Operations Hub",
+    "directContactTitle": "Direct Agency Contact",
+    "supportTag": "24/7 WhatsApp Support",
+    "ctaHeading": "Be Part of the Story",
+    "ctaDesc": "Ready to launch and scale your live streaming agency? Partner with Livengage for free setup and 24/7 support."
+  },
+  "agent": {
+    "heroBadge": "Official Agency Program",
+    "heroTitlePre": "Start Your Live Streaming",
+    "heroTitleHighlight": "Agency Free",
+    "heroDesc": "Recruit and mentor hosts to earn weekly commissions (10%–20%) directly into your UPI or bank account — 100% free joining with dedicated training and 24/7 support.",
+    "stat1Val": "10%–20%",
+    "stat1Label": "Commission Tier",
+    "stat2Val": "Weekly",
+    "stat2Label": "UPI / Bank Payout",
+    "stat3Val": "100% Free",
+    "stat3Label": "Zero Joining Fees",
+    "respBadge": "Start Your Agency Free",
+    "respHeading": "Start free — we provide training and support.",
+    "respSub": "Onboard hosts, guide them effectively, and earn weekly payouts. We equip you with official agency codes, dashboards, and 24/7 support.",
+    "respCards": [
+      {
+        "title": "Recruit & Onboard Hosts",
+        "desc": "Invite creators from Instagram, YouTube, or your network and complete their free agency verification cleanly.",
+        "bullets": ["Free creator onboarding", "Instant agency code assignment", "Multi-app agency access"]
+      },
+      {
+        "title": "Mentor & Guide Creators",
+        "desc": "Coach your hosts with simple guidelines on smartphone lighting, clear audio, and consistent live streaming schedules.",
+        "bullets": ["Simple onboarding checklists", "Daily milestone tracking", "Friendly PK event support"]
+      },
+      {
+        "title": "Earn Weekly Commissions",
+        "desc": "Receive 10%–20% platform-funded commissions settled weekly via UPI or Indian bank transfer with full transparency.",
+        "bullets": ["Real-time earnings dashboard", "Weekly UPI / Bank payout", "24/7 WhatsApp partner help"]
+      }
+    ],
+    "revBadge": "Transparent Overrides",
+    "revHeading": "Simple Commission Model",
+    "revSub": "The more active hosts on your team, the higher commission tier (10%–20%) you earn. Starter earnings depend on team size and host activity.",
+    "revTiers": [
+      {
+        "number": "01",
+        "title": "Starter Agency (5+ Active Hosts)",
+        "desc": "Entry commission tier (~10%) per platform rules with free host onboarding training."
+      },
+      {
+        "number": "02",
+        "title": "Growth Agency (15+ Active Hosts)",
+        "desc": "Higher tiered commission (~15%) with weekly agency dashboard review and recruitment support."
+      },
+      {
+        "number": "03",
+        "title": "Partner Agency (30+ Active Hosts)",
+        "desc": "Up to 20% commission override, priority WhatsApp manager access, and dedicated weekly payouts."
+      }
+    ],
+    "revDisclaimer": "Earnings Disclaimer: Starter agent income depends entirely on team size, active hosts, and platform rules. Livengage guarantees neither fixed salaries nor specific monthly amounts; agent joining is 100% free.",
+    "faqHeading": "Agent Frequently Asked Questions",
+    "faqSub": "Clear answers in simple terms — zero hidden charges.",
+    "ecosystem": {
+      "badge": "Verified Agency Network",
+      "title": "Start Your Live Streaming Agency Free with Full Training",
+      "description": "Recruit hosts, guide your team, and earn weekly UPI or bank commission payouts with zero startup fees and 24/7 partner support.",
+      "primaryBtn": "Apply Now – Free",
+      "secondaryBtn": "View Agent Benefits",
+      "featuresHeading": "Core Infrastructure for Partner Agencies",
+      "featuresSub": "Tools, verified onboarding, and direct support to grow your streaming agency cleanly.",
+      "features": [
+        { "title": "Official Sub-Agency Codes", "desc": "Receive verified agency credentials directly connected to Vone App, Chill Chat, Livestream, Niki Live, and Bigo Live." },
+        { "title": "Weekly UPI & Bank Settlements", "desc": "Automated weekly payouts processed reliably via UPI, IMPS/NEFT bank transfer, or Payoneer." },
+        { "title": "24/7 Dedicated WhatsApp Support", "desc": "Priority coordinator assistance for creator verification, ban appeals, and host growth training." }
+      ],
+      "tiersHeading": "Transparent Commission & Scaling Tiers",
+      "tiersSub": "Zero deductions from hosts — all agency commission overrides are funded directly by the platform.",
+      "ctaTitle": "Ready to Build Your Agency?",
+      "ctaDesc": "Partner with Livengage today for direct access to leading live streaming platforms with zero upfront fees.",
+      "ctaBtn": "Join as an Agent",
+      "ctaFooter": "100% Free to join. Fast onboarding within 24 hours."
+    },
+    "help": {
+      "badge": "Partner Operations",
+      "title": "Agency Partner Help & Support Center",
+      "description": "Resources, operational playbooks, and direct WhatsApp support to help Livengage agency leaders scale, manage, and monetize their host roster.",
+      "ctaHeading": "Need Immediate Agent Assistance?",
+      "ctaDesc": "Our agency operations managers are available 24/7 on WhatsApp to resolve technical questions and assist with host onboarding.",
+      "ctaBtn": "Chat with Agency Support"
+    }
+  },
+  "becomeHost": {
+    "badge": "Live Streaming Careers",
+    "heading": "Become a Live Streaming Host and Start Earning",
+    "description": "Join Livengage to broadcast on top global live streaming platforms including Vone App (Poppo Live), Chill Chat (Chamet), and Niki Live with full agency support, 1-on-1 coaching, and weekly India payouts via UPI and bank transfer.",
+    "primaryCta": "Apply as a Host",
+    "requirementsCta": "View Requirements",
+    "joinVoneInvite": "Join Vone with our invite link",
+    "stats": [
+      { "title": "Global", "subtitle": "Audience Reach" },
+      { "title": "$0", "subtitle": "Startup Costs" },
+      { "title": "Flexible", "subtitle": "Streaming Schedule" },
+      { "title": "1-on-1", "subtitle": "Dedicated Mentor" }
+    ],
+    "reqBadge": "Host Eligibility",
+    "reqHeading": "Who Can Become a Live Host?",
+    "reqSub": "No prior streaming experience needed — just a smartphone, positive energy, and consistency.",
+    "benefitsBadge": "Creator Advantages",
+    "benefitsHeading": "Why Stream With Livengage?",
+    "stepsHeading": "Start Your Streaming Career",
+    "stepsDesc": "Submit your details in under a minute. Our talent coordinators review your profile and match you with the best platform for your style.",
+    "payoutBadge": "Fast, Reliable Creator Settlements",
+    "payoutHeading": "Transparent Weekly Payouts in India",
+    "payoutDesc": "Livengage operates an automated settlement framework ensuring every bean and point converts smoothly into Indian Rupees (INR) with zero platform deductions.",
+    "payoutCards": [
+      { "title": "UPI Instant Transfer", "desc": "Direct INR withdrawals to Google Pay, PhonePe, Paytm, and BHIM UPI IDs with fast processing." },
+      { "title": "Indian Bank (IMPS / NEFT)", "desc": "Automated weekly payouts directly into any Indian savings or current bank account upon crossing threshold." },
+      { "title": "International (Epay / Payoneer)", "desc": "Global creators across 50+ countries receive weekly payouts via Payoneer, Epay, or local bank settlement." }
+    ],
+    "faqHeading": "Host Frequently Asked Questions",
+    "disclaimer": "Income Disclaimer: Host earnings depend on streaming hours, viewer engagement, and virtual gifting. Livengage does not guarantee fixed monthly salaries; onboarding is 100% free."
+  },
+  "services": {
+    "badge": "Livengage Agency Support",
+    "heading": "Live Streaming Agency Services for Partner Agents",
+    "description": "Sub-agency onboarding, host recruitment training, platform placement, and 24/7 partner support across Vone, Chill Chat, Livestream, Niki Live, and Bigo Live.",
+    "gridHeading": "Comprehensive Agency Services",
+    "gridSub": "Everything partner agents and creators need to launch, verify, and scale cleanly.",
+    "ctaHeading": "Ready to Scale Your Agency?",
+    "ctaDesc": "Partner with Livengage to build your creator roster and earn weekly tiered commissions across leading live-streaming platforms."
+  },
+  "growthStrategy": {
+    "badge": "Agency Growth Strategy",
+    "title": "Live Streaming Growth Strategy for Partner Agents",
+    "description": "Scale your agency commissions with host onboarding reviews, PK battle playbooks, app algorithm updates, and 1-on-1 agency mentoring from Livengage.",
+    "ctaTitle": "Ready to",
+    "ctaHighlight": "Command the Market?"
+  },
+  "talentRecruitment": {
+    "badge": "Livengage Agency Scouting Program",
+    "titleLight": "Live Streaming Talent Recruitment:",
+    "titleHighlight": "Join as an Agent",
+    "description": "Launch your live streaming agency with Livengage. Recruit and train creators, place them on top partner apps, and earn tiered commissions with a dedicated Livengage manager.",
+    "retentionLabel": "100% Free",
+    "ctaHeading": "Your Agency Journey Starts Here",
+    "ctaDesc": "Livengage agent onboarding is open. Submit your partner agency application today."
+  },
+  "earningApps": {
+    "badge": "2026 Comprehensive Comparison",
+    "title": "Top Live Streaming Earning Apps in India",
+    "subtitle": "Discover verified platforms where content creators, conversationalists, and performers earn real income through virtual gifting, live calls, and agency bonuses.",
+    "verifiedTag": "Verified Partner",
+    "monetizationLabel": "Monetization:",
+    "payoutLabel": "Payout Method:",
+    "idealLabel": "Ideal For:",
+    "requirementsLabel": "Requirements:",
+    "viewGuide": "View Details",
+    "faqHeading": "Frequently Asked Questions"
+  },
+  "contact": {
+    "titleStart": "Contact",
+    "highlightWord": "Livengage",
+    "description": "Questions about becoming a host or agent? Chat with Livengage on WhatsApp or email our support team. We reply quickly, 24/7.",
+    "networksBadge": "Worldwide Reach",
+    "networksHeading": "Global Creator Support Hubs",
+    "faqHeading": "Frequently Asked Questions",
+    "faqSub": "Quick answers about applying, payments, and agency partnerships.",
+    "mapStatusLabel": "Live Network",
+    "mapStatusSub": "Active Creator & Agent Support Across 50+ Countries"
+  },
+  "privacyPolicy": {
+    "badge": "LEGAL DOCUMENTATION",
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: November 17, 2026.",
+    "description": "Your privacy is paramount at Livengage. This policy outlines how we handle your data with precision, transparency, and integrity across our live streaming agency network.",
+    "ctaHeading": "Have questions about your data?",
+    "ctaDesc": "Our compliance team is available 24/7 to address any data protection or privacy concerns."
+  },
+  "termsAndConditions": {
+    "badge": "TERMS OF SERVICE",
+    "title": "Terms & Conditions",
+    "description": "Effective Date: November 17, 2026. Please read these terms carefully before joining the Livengage agency network.",
+    "tableOfContents": "Table of Contents",
+    "needHelp": "Need help?",
+    "helpDesc": "Our legal team is here to answer your questions.",
+    "contactSupport": "Contact Support"
+  },
+  "blog": {
+    "badge": "Creator Hub & Agency Knowledge Base",
+    "heading": "Live Streaming Host and Agency Guides",
+    "featuredBadge": "Featured Guide",
+    "publishedLabel": "Published:",
+    "minRead": "min read",
+    "allCategories": "All Insights",
+    "relatedHeading": "Related Guides",
+    "backToAll": "Back to Creator Guides"
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions"
+  },
+  "footer": {
+    "tagline": "Global live streaming agency supporting verified hosts and sub-agents across India and international streaming platforms.",
+    "partnerAppsHeading": "Partner Apps",
+    "solutionsHeading": "Solutions",
+    "companyLanguagesHeading": "Company & Languages",
+    "connectHeading": "Connect With Us",
+    "emailPlaceholder": "Email Address",
+    "supportNote": "100% free registration for hosts and sub-agents. Support: support@livengage.com",
+    "copyright": "Livengage Global. All rights reserved.",
+    "newsletterThanks": "✓ Thanks! You're subscribed.",
+    "links": {
+      "vone": "Vone App (Poppo Live)",
+      "chillChat": "Chill Chat (Chamet India)",
+      "livestream": "Livestream App Agency",
+      "niki": "Niki Live Agency",
+      "chamet": "Chamet Agency (Global)",
+      "bigo": "Bigo Live Agency",
+      "compareApps": "Compare Earning Apps",
+      "becomeAgent": "Become an Agent",
+      "becomeHost": "Become a Host",
+      "agentEcosystem": "Agent Ecosystem",
+      "agentHelp": "Agent Help Center",
+      "services": "Agency Services",
+      "growthStrategy": "Growth Strategy",
+      "blog": "Agent & App Guides",
+      "aboutUs": "About Us",
+      "contactSupport": "Contact Us",
+      "privacyPolicy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "hiHome": "हिन्दी (Hindi Home)",
+      "hiAgent": "हिंदी एजेंट आवेदन (Hindi Agent)",
+      "hiVone": "Vone App Hindi Guide"
+    }
+  },
+  "accessibility": {
+    "openMenu": "Open mobile menu",
+    "closeMenu": "Close mobile menu",
+    "toggleTheme": "Toggle theme",
+    "emailSupport": "Email Support",
+    "whatsappSupport": "WhatsApp Support",
+    "subscribe": "Subscribe"
+  }
+}

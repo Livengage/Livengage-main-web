@@ -294,8 +294,8 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       titlePart1: 'Join Livestream App as an',
       titleHighlight: 'Agent or Host',
       description:
-        'Livestream app par apni agency shuru karein ya host bankar daily live streaming se kamai karein. Free onboarding, simple Hinglish training aur weekly UPI/Bank payouts.',
-      primaryCtaLabel: 'Apply Karein – Free',
+        'Start your sub-agency on the Livestream app or go live daily as a creator. Free onboarding, dedicated training, and weekly UPI/Bank payouts.',
+      primaryCtaLabel: 'Apply Now',
       primaryCtaUrl: '#apply',
       secondaryCtaLabel: 'WhatsApp Support',
       secondaryCtaUrl: 'https://wa.me/918796802120',
@@ -309,11 +309,11 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
     benefits: {
       heading: 'Livestream Agency Advantages',
       description:
-        'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein bina kisi joining fee ke.',
+        'Earn tiered commission overrides on your team hosts’ earnings with weekly UPI and bank payouts and zero joining fees.',
       benefits: [
         {
           title: 'Free Agency Onboarding',
-          description: 'Bina kisi registration charge ke official agency code aur mentor support paayein.',
+          description: 'Receive your official agency code and dedicated mentor support with zero registration fees.',
           icon: 'verified',
         },
       ],
@@ -322,14 +322,14 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       heading: 'Livestream App FAQs',
       faqs: [
         {
-          question: 'Livestream app agent kaise banein?',
+          question: 'How do I become a Livestream app agent?',
           answer:
-            'Is page par diya gaya form bharein (Livestream already selected rahega). Hamari team 24 ghante mein aapko WhatsApp call karke free agency code aur training degi.',
+            'Submit the application form on this page with Livestream preselected. Our team will contact you within 24 hours with your official agency code and onboarding training.',
         },
         {
-          question: 'Payout kaise aur kab milta hai?',
+          question: 'When and how are payouts processed?',
           answer:
-            'Active hosts aur agents ko weekly settlement seedha Indian Bank account ya UPI ke zariye milta hai.',
+            'Active hosts and sub-agents receive weekly settlements directly to their Indian bank account or verified UPI ID.',
         },
       ],
     },

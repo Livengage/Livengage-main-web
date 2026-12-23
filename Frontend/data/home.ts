@@ -4,8 +4,8 @@ export const HOME_PAGE_DATA = {
     headingPart1: 'Join as an',
     headingHighlight: 'Agency Partner',
     headingPart3: 'on Top Live Apps',
-    description: 'Free mein agency shuru karo, hum training aur support denge. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, aur Bigo Live.',
-    primaryCtaLabel: 'Apply Now – Join as an Agent',
+    description: 'Start your agency for free — we provide full training and onboarding support. Earn commission on your team hosts’ earnings settled weekly via UPI or Bank across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, and Bigo Live.',
+    primaryCtaLabel: 'Apply Now – Become an Agent',
     primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Explore Agent Ecosystem',
     secondaryCtaHref: '/agent-ecosystem',
@@ -28,26 +28,26 @@ export const HOME_PAGE_DATA = {
     ]
   },
   services: {
-    heading: 'Free mein agency shuru karo, hum training aur support denge',
-    description: 'Hosts jodo, unhe guide karo, aur har mahine kamao — 100% free official agency code aur WhatsApp support ke saath.',
+    heading: 'Start Your Agency Free With Full Training & Support',
+    description: 'Recruit hosts, guide their growth, and earn monthly with official agency codes and dedicated WhatsApp support.',
     services: [
       {
-        title: 'Hosts Jodo & Onboarding',
-        description: 'Naye streamers ko guide karo aur fast verification ke saath active karo — hum aapko poora Hindi/Hinglish training guide dete hain.',
+        title: 'Recruit & Onboard Hosts',
+        description: 'Guide new streamers through fast verified onboarding with our dedicated English and Hindi training playbooks.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/1903/1903112.png', alternativeText: 'Recruitment' },
-        linkText: 'Agent Bano',
+        linkText: 'Become an Agent',
         href: '/become-an-agent#apply'
       },
       {
         title: 'Weekly Commission Management',
-        description: 'Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein bina kisi joining charge ya software fees ke.',
+        description: 'Earn commission overrides on your team hosts’ earnings settled weekly to UPI or Bank with zero joining or software fees.',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/862/862828.png', alternativeText: 'Agency' },
         linkText: 'Explore Agent Ecosystem',
         href: '/agent-ecosystem'
       },
       {
         title: 'Right App Selection',
-        description: 'Jitne zyada active hosts, utna zyada commission (10%–20%). Har host ko sahi live app par match karein.',
+        description: 'Match every creator with the best streaming app to maximize active hosts and unlock higher commission tiers (10%–20%).',
         iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/3233/3233483.png', alternativeText: 'Analytics' },
         linkText: 'Growth Strategy',
         href: '/growth-strategy'
@@ -56,28 +56,28 @@ export const HOME_PAGE_DATA = {
   },
   whyChooseUs: {
     heading: 'Why Build Your Agency With Livengage',
-    description: 'Free mein agency shuru karo, hum training aur support denge — direct agency codes aur 24/7 WhatsApp help.',
+    description: 'Start your agency free with direct official agency codes, hands-on training, and 24/7 WhatsApp support.',
     badge1: 'Trusted Agency',
     badge2: 'Weekly UPI/Bank',
     cell2: {
       heading: 'Zero Startup Cost',
-      description: 'Bina kisi fees ya deposit ke apni sub-agency shuru karein.',
+      description: 'Start your sub-agency with zero registration fees or security deposits.',
       bigNumber: '0',
       label: 'Fees'
     },
     cell3: {
       icon: 'support_agent',
       heading: 'Dedicated WhatsApp Manager',
-      description: 'Har kadam par Hindi/Hinglish onboarding aur recruitment guidance paayein.'
+      description: 'Receive bilingual English and Hindi onboarding and recruitment guidance at every step.'
     },
     cell4: {
       icon: 'public',
       heading: 'All-India & Global Reach',
-      description: 'Poore India aur 50+ countries se hosts jodkar weekly commission kamayein.'
+      description: 'Recruit hosts across India and 50+ countries and receive reliable weekly commissions.'
     },
     cell5: {
       heading: '10%–20% Commission Tiers',
-      description: 'Jitne zyada active hosts, utna zyada commission (10%–20%) — seedha UPI ya Bank mein.',
+      description: 'Unlock higher commission overrides (10%–20%) as active hosts grow — settled directly via UPI or Bank.',
       progressLabel: 'Weekly Settlement'
     }
   },
@@ -119,28 +119,28 @@ export const HOME_PAGE_DATA = {
     heading: 'Frequently Asked Questions',
     faqs: [
       {
-        question: 'Livengage agent kaise banein?',
-        answer: 'Become an Agent page par 30 seconds mein apna naam, WhatsApp number aur city bharein. Hamari team 24 ghante mein aapko agency code aur guide degi.'
+        question: 'How do I become a Livengage agent?',
+        answer: 'Fill in your name, WhatsApp number, and city on the Become an Agent page in 30 seconds. Our team will send your official agency code and onboarding guide within 24 hours.'
       },
       {
-        question: 'Agents ki kamai kaise hoti hai?',
-        answer: 'Jitne zyada active hosts, utna zyada commission (10%–20%). Aap apni team ke hosts ki kamai par commission har hafte UPI/Bank mein paate hain. Shuruaati agents ki kamai team size aur host activity par depend karti hai.'
+        question: 'How do agents earn commissions?',
+        answer: 'Higher active host counts unlock higher commission tiers (10%–20%). You receive weekly commission payouts via UPI or Bank transfer based on your team’s earnings. Starter earnings depend on team size and host activity.'
       },
       {
-        question: 'Kya sub-agent banne ki koi joining fee hai?',
-        answer: 'Nahi. Livengage ke saath agency shuru karna 100% free hai — koi registration fee ya deposit nahi lagta.'
+        question: 'Is there any joining fee to become a sub-agent?',
+        answer: 'No. Starting your agency with Livengage is 100% free — there are no registration fees or security deposits.'
       },
       {
-        question: 'Kaunse live streaming apps par agency milti hai?',
-        answer: 'Aap Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, Chamet, aur Bigo Live par free agency ya host apply kar sakte hain.'
+        question: 'Which live streaming apps offer agency programs?',
+        answer: 'You can apply for free as an agent or host on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, Chamet, and Bigo Live.'
       }
     ]
   },
   cta: {
-    headingPart1: 'Free mein agency',
-    headingHighlight: 'shuru karein aaj hi!',
-    description: 'Hosts jodo, unhe guide karo, aur har mahine kamao. Hum aapko official agency code, training aur har hafte UPI/Bank payout support denge.',
-    primaryCtaLabel: 'Apply Now – Join as an Agent',
+    headingPart1: 'Start Your Agency',
+    headingHighlight: 'Free Today!',
+    description: 'Recruit hosts, guide their growth, and earn monthly commissions. We provide official agency codes, hands-on training, and weekly UPI/Bank payout support.',
+    primaryCtaLabel: 'Apply Now – Become an Agent',
     primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Contact Support',
     secondaryCtaHref: '/contact-us'

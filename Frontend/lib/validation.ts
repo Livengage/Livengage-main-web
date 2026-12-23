@@ -26,24 +26,21 @@ export function extractIndianMobileDigits(input: string): string {
 /**
  * Validates that the WhatsApp number has exactly 10 valid Indian mobile digits (6-9 start).
  */
-export function validateIndianWhatsApp(input: string): PhoneValidationResult {
+export function validateIndianWhatsApp(
+  input: string,
+  locale: 'en' | 'hi' = 'en'
+): PhoneValidationResult {
   const digits = extractIndianMobileDigits(input || '');
 
-  if (digits.length !== 10) {
+  if (digits.length !== 10 || !/^[6-9]\d{9}$/.test(digits)) {
     return {
       valid: false,
       digits,
       formatted: digits ? `+91 ${digits}` : '',
-      error: '10 digit number daalein.',
-    };
-  }
-
-  if (!/^[6-9]\d{9}$/.test(digits)) {
-    return {
-      valid: false,
-      digits,
-      formatted: `+91 ${digits}`,
-      error: 'Valid 10 digit Indian mobile number daalein (6–9 se shuru).',
+      error:
+        locale === 'hi'
+          ? 'कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।'
+          : 'Please enter a valid 10-digit mobile number.',
     };
   }
 

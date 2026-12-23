@@ -14,45 +14,19 @@ import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 
 import { pageService } from '@/lib/strapi/services/pages';
 import { partnerAppService } from '@/lib/strapi/services/partnerApps';
+import { buildMultilingualMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Livengage – Live Streaming Agency for Hosts & Agents',
-  description:
-    'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-  alternates: {
-    canonical: 'https://www.livengage.com',
-    languages: {
-      'en-IN': 'https://www.livengage.com',
-      'hi-IN': 'https://www.livengage.com/hi',
-      en: 'https://www.livengage.com',
-      'x-default': 'https://www.livengage.com',
-    },
-  },
-  openGraph: {
-    title: 'Livengage – Live Streaming Agency for Hosts & Agents',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMultilingualMetadata({
+    path: '/',
+    enTitle: 'Livengage – Live Streaming Agency for Hosts & Agents',
+    enDescription:
       'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-    url: 'https://www.livengage.com',
-    siteName: 'Livengage',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Livengage – Live Streaming Agency for Hosts & Agents',
-      },
-    ],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Livengage – Live Streaming Agency for Hosts & Agents',
-    description:
-      'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-    images: ['/og-image.png'],
-  },
-};
+    hiTitle: 'Livengage – लाइव स्ट्रीमिंग होस्ट और एजेंसी पार्टनर बनें',
+    hiDescription:
+      'Livengage भारत की प्रमुख लाइव स्ट्रीमिंग एजेंसी है। Vone (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live पर होस्ट या एजेंट बनकर हर हफ्ते UPI व बैंक में कमाई करें।',
+  });
+}
 
 /**
  * Homepage — composes all section components.
@@ -60,9 +34,23 @@ export const metadata: Metadata = {
  * Navbar / Footer / ScrollRevealProvider live in the root layout so every
  * route shares them.
  */
+interface FeaturedAppEntry {
+  id: number | string;
+  title: string;
+  slug: string;
+  hero?: {
+    description?: string;
+    primaryCtaLabel?: string;
+    heroImage?: { url?: string };
+  };
+  videoPreview?: {
+    video?: { url?: string };
+  };
+}
+
 export default async function HomePage() {
-  let strapiRes: any = null;
-  let partnerAppsRes: any = null;
+  let strapiRes: Awaited<ReturnType<typeof pageService.getHomePage>> | null = null;
+  let partnerAppsRes: Awaited<ReturnType<typeof partnerAppService.getFeaturedPartnerApps>> | null = null;
 
   try {
     const results = await Promise.allSettled([
@@ -75,7 +63,7 @@ export default async function HomePage() {
     console.warn('[HomePage] Data fetch warning:', err);
   }
   
-  const rawData: any = strapiRes?.data || {};
+  const rawData = (strapiRes?.data || {}) as Partial<typeof HOME_PAGE_DATA>;
   const data = {
     hero: rawData.hero || HOME_PAGE_DATA.hero,
     stats: rawData.stats || HOME_PAGE_DATA.stats,
@@ -86,9 +74,9 @@ export default async function HomePage() {
     cta: rawData.cta || HOME_PAGE_DATA.cta,
   };
 
-  const rawApps = partnerAppsRes?.data || [];
+  const rawApps = (partnerAppsRes?.data || []) as FeaturedAppEntry[];
   const featuredPartnerApps = (rawApps.length > 0 ? rawApps : EXACT_FEATURED_PARTNER_APPS).map(
-    (app: any) => ({
+    (app: FeaturedAppEntry) => ({
       id: app.id,
       title: app.title,
       slug: app.slug,
@@ -117,8 +105,8 @@ export default async function HomePage() {
       {data.whyChooseUs && <WhyChooseUs data={data.whyChooseUs} />}
       <TrustComplianceSection />
       {data.testimonials && <Testimonials data={data.testimonials} />}
-      {data.faq && <FAQ data={data.faq} />}
-      {data.cta && <CTA data={data.cta} />}
+      {data.faq && <FAQ data={data.faq} useHomeFaqs />}
+      {data.cta && <CTA data={data.cta} useHomeCta />}
     </>
   );
 }

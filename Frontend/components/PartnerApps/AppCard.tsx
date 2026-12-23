@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Star } from 'lucide-react';
 import { resolveAppQuerySlug } from '@/lib/apps';
 import { trackAppClick, trackCtaClick } from '@/lib/analytics';
+import { useI18n } from '@/lib/i18n';
 import type { PartnerAppProps } from './PartnerApps.types';
 
 function resolveAppUrl(slug?: string): string {
@@ -27,6 +28,7 @@ export function AppCard({
   videoUrl,
   slug,
 }: PartnerAppProps) {
+  const { t } = useI18n();
   const targetUrl = resolveAppUrl(slug);
   const appQuery = resolveAppQuerySlug(slug || title);
   const hostHref = appQuery ? `/become-a-host?app=${appQuery}#apply` : '/become-a-host#apply';
@@ -125,15 +127,15 @@ export function AppCard({
                 destination: hostHref,
               });
               trackCtaClick({
-                label: 'Host Bano',
+                label: t('commonButtons.becomeHost'),
                 destination: hostHref,
                 source: 'app_card',
                 app: title,
               });
             }}
-            className="min-h-[44px] py-3 px-3 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+            className="min-h-[44px] py-3 px-2.5 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors leading-tight"
           >
-            Host Bano
+            {t('commonButtons.becomeHost')}
           </Link>
           <Link
             href={agentHref}
@@ -145,15 +147,15 @@ export function AppCard({
                 destination: agentHref,
               });
               trackCtaClick({
-                label: 'Agent Bano',
+                label: t('commonButtons.becomeAgent'),
                 destination: agentHref,
                 source: 'app_card',
                 app: title,
               });
             }}
-            className="min-h-[44px] py-3 px-3 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg"
+            className="min-h-[44px] py-3 px-2.5 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg leading-tight"
           >
-            Agent Bano
+            {t('commonButtons.becomeAgent')}
           </Link>
         </div>
       </div>

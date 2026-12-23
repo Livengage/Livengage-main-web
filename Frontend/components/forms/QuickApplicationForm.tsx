@@ -15,6 +15,7 @@ import {
 } from '@/lib/apps';
 import { validateIndianWhatsApp, isValidOptionalEmail } from '@/lib/validation';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { useI18n } from '@/lib/i18n';
 
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/official.livengage@gmail.com';
 const CC_ADMIN_EMAIL = 'support@livengage.com';
@@ -35,9 +36,9 @@ function QuickApplicationFormInner({
   title,
   subtitle,
   defaultApp,
-  isHindi = false,
   className = '',
 }: QuickApplicationFormProps) {
+  const { locale, t } = useI18n();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const queryApp = searchParams?.get('app');
@@ -70,7 +71,6 @@ function QuickApplicationFormInner({
   const isSubmittingRef = useRef(false);
   const userChangedAppRef = useRef(false);
 
-  // Sync app selection when route or ?app= query changes unless user manually overrode it
   useEffect(() => {
     if (!userChangedAppRef.current && resolvedInitialApp) {
       setAppName(resolvedInitialApp);
@@ -87,18 +87,9 @@ function QuickApplicationFormInner({
   const apiRoute = mode === 'agent' ? '/api/agent-application' : '/api/host-application';
 
   const resolvedTitle =
-    title ||
-    (isHindi
-      ? 'Agent Ban-ne Ke Liye Apply Karein'
-      : mode === 'agent'
-        ? 'Join as an Agent – Free'
-        : 'Join as a Host – Free');
+    title || (mode === 'agent' ? t('forms.agentTitle') : t('forms.hostTitle'));
 
-  const resolvedSubtitle =
-    subtitle ||
-    (mode === 'agent'
-      ? 'Apni details bharein. 24 ghante mein agency code aur training milegi.'
-      : 'Apni details bharein. 24 ghante mein WhatsApp par onboarding support milegi.');
+  const resolvedSubtitle = subtitle || t('forms.quickSubtitle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,22 +103,22 @@ function QuickApplicationFormInner({
 
     const nextErrors: typeof fieldErrors = {};
     if (!trimmedName) {
-      nextErrors.name = 'Apna poora naam likhein.';
+      nextErrors.name = t('validation.nameRequired');
     }
     if (!phoneCheck.valid) {
-      nextErrors.phoneNumber = phoneCheck.error || '10 digit number daalein.';
+      nextErrors.phoneNumber = t('validation.whatsappInvalid');
     }
     if (!trimmedCity) {
-      nextErrors.city = 'Apna city / shehar likhein.';
+      nextErrors.city = t('validation.cityRequired');
     }
     if (trimmedEmail && !isValidOptionalEmail(trimmedEmail)) {
-      nextErrors.email = 'Valid email address likhein ya khali chhodein.';
+      nextErrors.email = t('validation.emailInvalid');
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
       setStatus('error');
-      setSubmitError('Kripya upar di gayi details sahi karein.');
+      setSubmitError(t('validation.fixRequiredFields'));
       return;
     }
 
@@ -150,6 +141,7 @@ function QuickApplicationFormInner({
           appName: chosenApp,
           email: trimmedEmail,
           message: trimmedMessage,
+          language: locale,
           website,
         }),
       });
@@ -158,10 +150,7 @@ function QuickApplicationFormInner({
 
       if (!apiRes.ok && apiRes.status >= 400 && apiRes.status < 500) {
         setStatus('error');
-        setSubmitError(
-          apiData?.message ||
-            'Kripya apni details check karke dobara try karein.'
-        );
+        setSubmitError(apiData?.message || t('validation.fixRequiredFields'));
         return;
       }
 
@@ -226,17 +215,20 @@ function QuickApplicationFormInner({
         userChangedAppRef.current = false;
       } else {
         setStatus('error');
-        setSubmitError(
-          apiData?.message ||
-            'Form submit nahi ho paya. Kripya dobara try karein ya WhatsApp par baat karein.'
-        );
+        setSubmitError(apiData?.message || t('validation.submitError'));
       }
     } catch {
       setStatus('error');
-      setSubmitError('Network error aaya hai. Kripya apna internet check karke dobara try karein.');
+      setSubmitError(t('validation.networkError'));
     } finally {
       isSubmittingRef.current = false;
     }
+  };
+
+  const getAppLabel = (opt: SupportedAppOption) => {
+    const key = `forms.appOptions.${opt}`;
+    const translated = t(key);
+    return translated === key ? opt : translated;
   };
 
   return (
@@ -250,20 +242,20 @@ function QuickApplicationFormInner({
             <CheckCircle2 className="w-9 h-9 text-green-500" aria-hidden="true" />
           </div>
           <h3 className="text-2xl font-extrabold text-on-surface dark:text-white leading-snug">
-            Thank you! Hamari team 24 ghante mein aapko WhatsApp karegi.
+            {t('forms.successHeadingAgent')}
           </h3>
           <p className="text-base text-on-surface-variant dark:text-[#E2E8F0] max-w-md leading-relaxed">
-            Agar aap turant shuru karna chahte hain, toh neeche button par click karke seedha WhatsApp par baat karein.
+            {t('forms.successMessage')}
           </p>
 
           <TrackedWhatsAppLink
             app={appName || 'general'}
             source="form_success"
-            message={`Namaste Livengage! Maine abhi ${mode === 'agent' ? 'Agent' : 'Host'} form apply kiya hai${appName ? ` (${appName})` : ''}.`}
+            message={`Hello Livengage! I just submitted my ${mode === 'agent' ? 'Agent' : 'Host'} application${appName ? ` (${appName})` : ''}.`}
             className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg transition-colors min-h-[48px]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
-            <span>Abhi WhatsApp Par Baat Karein</span>
+            <span>{t('commonButtons.whatsappChatNow')}</span>
           </TrackedWhatsAppLink>
 
           <button
@@ -274,7 +266,7 @@ function QuickApplicationFormInner({
             }}
             className="text-sm font-semibold text-primary dark:text-[#D2BBFF] hover:underline cursor-pointer pt-2"
           >
-            Ek aur application bhejein
+            {t('forms.sendAnother')}
           </button>
         </div>
       ) : (
@@ -288,8 +280,8 @@ function QuickApplicationFormInner({
             </p>
             {appName && (
               <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary dark:text-[#D2BBFF] text-xs font-bold">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Selected App: {appName}</span>
+                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t('forms.preselectedNotice', { app: getAppLabel(appName) })}</span>
               </div>
             )}
           </div>
@@ -327,7 +319,7 @@ function QuickApplicationFormInner({
                 htmlFor={`${id}-name`}
                 className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
               >
-                Full Name *
+                {t('forms.fullNameLabel')} <span className="text-red-500">*</span>
               </label>
               <input
                 id={`${id}-name`}
@@ -341,7 +333,7 @@ function QuickApplicationFormInner({
                   setName(e.target.value);
                   if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
                 }}
-                placeholder="Apna poora naam likhein"
+                placeholder={t('forms.fullNamePlaceholder')}
                 className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/50 dark:border-white/20 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
               />
               {fieldErrors.name && (
@@ -357,7 +349,7 @@ function QuickApplicationFormInner({
                 htmlFor={`${id}-phone`}
                 className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
               >
-                WhatsApp Number *
+                {t('forms.whatsappLabel')} <span className="text-red-500">*</span>
               </label>
               <div className="flex items-stretch rounded-xl overflow-hidden border border-outline-variant/50 dark:border-white/20 bg-white dark:bg-[#0B0114] focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
                 <span className="inline-flex items-center px-3.5 min-h-[48px] bg-surface-container dark:bg-white/10 text-on-surface dark:text-white font-bold text-base border-r border-outline-variant/40 dark:border-white/15 select-none">
@@ -369,6 +361,7 @@ function QuickApplicationFormInner({
                   type="tel"
                   inputMode="numeric"
                   autoComplete="tel-national"
+                  maxLength={10}
                   required
                   value={phoneNumber}
                   onFocus={handleFirstInteraction}
@@ -379,7 +372,7 @@ function QuickApplicationFormInner({
                       setFieldErrors((prev) => ({ ...prev, phoneNumber: undefined }));
                     }
                   }}
-                  placeholder="9876543210 (10 digits)"
+                  placeholder={t('forms.whatsappPlaceholder')}
                   className="w-full min-h-[48px] bg-transparent px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none"
                 />
               </div>
@@ -396,7 +389,7 @@ function QuickApplicationFormInner({
                 htmlFor={`${id}-city`}
                 className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
               >
-                City *
+                {t('forms.cityLabel')} <span className="text-red-500">*</span>
               </label>
               <input
                 id={`${id}-city`}
@@ -410,7 +403,7 @@ function QuickApplicationFormInner({
                   setCity(e.target.value);
                   if (fieldErrors.city) setFieldErrors((prev) => ({ ...prev, city: undefined }));
                 }}
-                placeholder="e.g. Jaipur, Lucknow, Indore, Delhi"
+                placeholder={t('forms.cityPlaceholder')}
                 className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/50 dark:border-white/20 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
               />
               {fieldErrors.city && (
@@ -426,7 +419,8 @@ function QuickApplicationFormInner({
                 htmlFor={`${id}-app`}
                 className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
               >
-                App Name (Optional)
+                {t('forms.appNameLabel')}{' '}
+                <span className="text-xs font-normal opacity-75">{t('forms.optionalTag')}</span>
               </label>
               <div className="relative">
                 <select
@@ -441,10 +435,10 @@ function QuickApplicationFormInner({
                   }}
                   className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/50 dark:border-white/20 rounded-xl px-4 py-3 pr-10 text-base text-on-surface dark:text-white focus:ring-2 focus:ring-primary focus:border-primary outline-none appearance-none cursor-pointer transition-all"
                 >
-                  <option value="">Select App (Optional)</option>
+                  <option value="">{t('forms.appNamePlaceholder')}</option>
                   {SUPPORTED_APP_OPTIONS.map((option) => (
                     <option key={option} value={option}>
-                      {option}
+                      {getAppLabel(option)}
                     </option>
                   ))}
                 </select>
@@ -462,7 +456,7 @@ function QuickApplicationFormInner({
                 aria-expanded={showMoreDetails}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-[#D2BBFF] hover:underline cursor-pointer"
               >
-                <span>More Details (Optional)</span>
+                <span>{t('forms.moreDetailsToggle')}</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${showMoreDetails ? 'rotate-180' : ''}`}
                   aria-hidden="true"
@@ -476,7 +470,8 @@ function QuickApplicationFormInner({
                       htmlFor={`${id}-email`}
                       className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
                     >
-                      Email (Optional)
+                      {t('forms.emailLabel')}{' '}
+                      <span className="text-xs font-normal opacity-75">{t('forms.optionalTag')}</span>
                     </label>
                     <input
                       id={`${id}-email`}
@@ -489,7 +484,7 @@ function QuickApplicationFormInner({
                           setFieldErrors((prev) => ({ ...prev, email: undefined }));
                         }
                       }}
-                      placeholder="you@example.com"
+                      placeholder={t('forms.emailPlaceholder')}
                       className="w-full min-h-[48px] bg-white dark:bg-[#0B0114] border border-outline-variant/50 dark:border-white/20 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                     />
                     {fieldErrors.email && (
@@ -504,7 +499,8 @@ function QuickApplicationFormInner({
                       htmlFor={`${id}-message`}
                       className="block text-sm font-semibold text-on-surface dark:text-[#E2E8F0] px-1"
                     >
-                      Message / Experience (Optional)
+                      {t('forms.messageLabel')}{' '}
+                      <span className="text-xs font-normal opacity-75">{t('forms.optionalTag')}</span>
                     </label>
                     <textarea
                       id={`${id}-message`}
@@ -512,11 +508,7 @@ function QuickApplicationFormInner({
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder={
-                        mode === 'agent'
-                          ? 'Kitne hosts aapke paas hain ya koi sawal?'
-                          : 'Kya aapne pehle live streaming ki hai?'
-                      }
+                      placeholder={t('forms.messagePlaceholder')}
                       className="w-full min-h-[88px] bg-white dark:bg-[#0B0114] border border-outline-variant/50 dark:border-white/20 rounded-xl px-4 py-3 text-base text-on-surface dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:border-primary outline-none resize-y"
                     />
                   </div>
@@ -531,12 +523,16 @@ function QuickApplicationFormInner({
                 status === 'loading' ? 'opacity-75 cursor-not-allowed' : 'hover:scale-[1.01] active:scale-[0.99]'
               }`}
             >
-              <span>{status === 'loading' ? 'Submitting...' : 'Apply Karein – Free'}</span>
+              <span>
+                {status === 'loading'
+                  ? t('commonButtons.submitting')
+                  : t('commonButtons.applyFree')}
+              </span>
               {status !== 'loading' && <Send className="w-5 h-5" aria-hidden="true" />}
             </button>
 
             <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] text-center leading-relaxed pt-1">
-              100% Free registration · Koi joining fees nahi · 24 ghante mein WhatsApp call.
+              {t('forms.zeroFeeShortNote')}
             </p>
           </form>
         </>

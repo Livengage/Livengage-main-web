@@ -24,10 +24,12 @@ import {
 import { PartnerApps } from '@/components/PartnerApps';
 import { FALLBACK_PARTNER_APPS } from '@/data/partner-apps';
 import { APP_RICH_CONTENT } from '@/data/app-pages-content';
+import { APP_RICH_CONTENT_HI } from '@/data/app-pages-hi';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 import { VONE_LINKS } from '@/constants/site-stats';
 import { AgentApplicationForm } from '@/components/AgentForm';
 import { resolveAppOption } from '@/lib/apps';
+import { getServerLocale } from '@/lib/i18n-server';
 
 export async function generateStaticParams() {
   const staticSlugs = [
@@ -89,8 +91,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const locale = await getServerLocale();
   const appData = await getAppData(slug);
   const rich = APP_RICH_CONTENT[slug];
+  const richHi = APP_RICH_CONTENT_HI[slug];
 
   if (!appData && !rich) {
     return {
@@ -99,12 +103,15 @@ export async function generateMetadata({
   }
 
   const fallback = FALLBACK_PARTNER_APPS[slug];
+  const isHi = locale === 'hi';
   const appTitle =
+    (isHi ? richHi?.metaTitle : undefined) ||
     rich?.metaTitle ||
     fallback?.metaTitle ||
     `${appData?.name || 'Live Streaming'} Agency & Host Guide – Livengage`;
 
   const appDesc =
+    (isHi ? richHi?.metaDescription : undefined) ||
     rich?.metaDescription ||
     fallback?.metaDescription ||
     appData?.hero?.description ||
@@ -112,24 +119,21 @@ export async function generateMetadata({
 
   const canonicalSlug = slug.includes('agency') ? slug : `${slug}-agency`;
   const canonicalUrl = `https://www.livengage.com/${canonicalSlug}`;
+  const hiUrl = rich?.hiAlternate || `https://www.livengage.com/hi/${canonicalSlug}`;
   const ogImage = rich?.ogImage || '/og-image.png';
   const isNoIndex = slug === 'poppo-live-agency';
-
-  const languages = rich?.hiAlternate
-    ? {
-        'en-IN': canonicalUrl,
-        'hi-IN': rich.hiAlternate,
-        en: canonicalUrl,
-        'x-default': canonicalUrl,
-      }
-    : undefined;
 
   return {
     title: appTitle,
     description: appDesc,
     alternates: {
-      canonical: canonicalUrl,
-      ...(languages ? { languages } : {}),
+      canonical: isHi ? hiUrl : canonicalUrl,
+      languages: {
+        'en-IN': canonicalUrl,
+        'hi-IN': hiUrl,
+        en: canonicalUrl,
+        'x-default': canonicalUrl,
+      },
     },
     ...(isNoIndex
       ? {
@@ -142,7 +146,7 @@ export async function generateMetadata({
     openGraph: {
       title: appTitle,
       description: appDesc,
-      url: canonicalUrl,
+      url: isHi ? hiUrl : canonicalUrl,
       siteName: 'Livengage',
       images: [
         {
@@ -152,7 +156,7 @@ export async function generateMetadata({
           alt: appTitle,
         },
       ],
-      locale: 'en_IN',
+      locale: isHi ? 'hi_IN' : 'en_IN',
       type: 'website',
     },
     twitter: {
@@ -266,7 +270,7 @@ export default async function PartnerAppPage({
       )}
       {activeFaqs.length > 0 && <FaqJsonLd faqs={activeFaqs} />}
 
-      {heroData && <PartnerAppHero data={heroData} />}
+      {heroData && <PartnerAppHero data={heroData} isVonePage={isVonePage} />}
       <section className="max-w-3xl mx-auto px-6 md:px-12 py-10">
         <AgentApplicationForm
           id="apply"
@@ -288,7 +292,7 @@ export default async function PartnerAppPage({
         </>
       )}
       {!isVonePage && (
-        <PartnerApps data={{ heading: 'Featured Partner Apps', apps: EXACT_FEATURED_PARTNER_APPS }} />
+        <PartnerApps data={{ apps: EXACT_FEATURED_PARTNER_APPS }} />
       )}
     </div>
   );

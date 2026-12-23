@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { SITE_STATS } from '@/constants/site-stats';
+import { useI18n } from '@/lib/i18n';
 
 interface StatItem {
   value: string;
@@ -12,46 +14,9 @@ interface Props {
   };
 }
 
-export function Stats({ data }: Props) {
-  // Filter out broken/unverified stats like "$" or "Millions Earned Monthly"
-  // and normalize partner platform count to match verified SITE_STATS baseline
-  const rawStats = data?.stats || [];
-  const sanitized = rawStats
-    .filter(
-      (s) =>
-        s.value &&
-        s.value.trim() !== '$' &&
-        !s.label?.toLowerCase().includes('millions')
-    )
-    .map((s) => {
-      const labelLower = (s.label || '').toLowerCase();
-      if (labelLower.includes('partner platform') || labelLower.includes('platform')) {
-        return { value: SITE_STATS.partnerPlatforms, label: 'Core Partner Platforms' };
-      }
-      if (labelLower.includes('creator')) {
-        return { value: SITE_STATS.creators, label: 'Active Creators' };
-      }
-      if (labelLower.includes('countr')) {
-        return { value: SITE_STATS.countries, label: 'Countries' };
-      }
-      return s;
-    });
-
-  // Standard audited verified stats
-  const defaultStats: StatItem[] = [
-    { value: SITE_STATS.creators, label: 'Active Creators' },
-    { value: SITE_STATS.countries, label: 'Countries' },
-    { value: SITE_STATS.partnerPlatforms, label: 'Core Partner Platforms' },
-    { value: '100% Free', label: 'To Join' },
-  ];
-
-  // Ensure consistent 4-stat bar including "100% Free To Join"
-  const stats =
-    sanitized.length >= 4
-      ? sanitized
-      : sanitized.length === 3
-        ? [...sanitized, { value: '100% Free', label: 'To Join' }]
-        : defaultStats;
+export function Stats({ data: _data }: Props) {
+  const { dict } = useI18n();
+  const stats = dict.home.stats;
 
   return (
     <section className="py-12 bg-surface-container border-y border-outline-variant/50 dark:bg-surface-container/30 dark:border-outline-variant/30 dark:backdrop-blur-md">

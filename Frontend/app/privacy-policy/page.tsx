@@ -1,49 +1,27 @@
 import type { Metadata } from 'next';
-
-import {
-  PrivacyHero,
-  PrivacyContent,
-  PrivacyCTA,
-} from '@/components/privacy-policy';
-
-import {
-  PRIVACY_HERO,
-  PRIVACY_NAV_ITEMS,
-  PRIVACY_SECTIONS,
-  PRIVACY_CTA,
-} from '@/constants/privacy-policy';
+import { PrivacyHero, PrivacyContent, PrivacyCTA } from '@/components/privacy-policy';
+import { PRIVACY_HERO, PRIVACY_NAV_ITEMS, PRIVACY_SECTIONS, PRIVACY_CTA } from '@/constants/privacy-policy';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { buildMultilingualMetadata } from '@/lib/seo';
+import { getServerLocale } from '@/lib/i18n-server';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy – Livengage',
-  description:
-    'How Livengage collects, uses and protects the information you share when you apply as a host or agent.',
-  alternates: {
-    canonical: 'https://www.livengage.com/privacy-policy',
-  },
-  openGraph: {
-    title: 'Privacy Policy – Livengage',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMultilingualMetadata({
+    path: '/privacy-policy',
+    enTitle: 'Privacy Policy – Livengage',
+    enDescription:
       'How Livengage collects, uses and protects the information you share when you apply as a host or agent.',
-    url: 'https://www.livengage.com/privacy-policy',
-    siteName: 'Livengage',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Privacy Policy – Livengage',
-    description:
-      'How Livengage collects, uses and protects the information you share when you apply as a host or agent.',
-    images: ['/og-image.png'],
-  },
-};
+    hiTitle: 'गोपनीयता नीति (Privacy Policy) – Livengage',
+    hiDescription:
+      'जानिए Livengage होस्ट या एजेंट आवेदन करते समय आपकी साझा की गई जानकारी को कैसे सुरक्षित रखता है।',
+  });
+}
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  const locale = await getServerLocale();
   const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Privacy Policy', url: '/privacy-policy' },
+    { name: locale === 'hi' ? 'होम' : 'Home', url: locale === 'hi' ? '/hi' : '/' },
+    { name: locale === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy', url: '/privacy-policy' },
   ];
 
   return (

@@ -1,11 +1,11 @@
 export const BECOME_AN_AGENT_HERO = {
   badge: 'Official Agency Program',
-  headingPart1: 'Apni Live Streaming',
-  headingHighlight: 'Agency Shuru Karein',
+  headingPart1: 'Start Your Live Streaming',
+  headingHighlight: 'Agency Partner Program',
   headingPart3: '100% Free.',
   description:
-    'Hosts jodo, unhe guide karo, aur har mahine kamao. Apni team ke hosts ki kamai par commission kamao – har hafte UPI/Bank mein.',
-  primaryCtaLabel: 'Apply as an Agent',
+    'Recruit hosts, mentor their broadcasts, and earn weekly commission overrides settled directly to UPI or Bank.',
+  primaryCtaLabel: 'Become an Agent',
   primaryCtaHref: '#apply',
   secondaryCtaLabel: 'Explore Commission Tiers',
   secondaryCtaHref: '#revenue',
@@ -20,15 +20,15 @@ export const BECOME_AN_AGENT_HERO = {
 export const BECOME_AN_AGENT_RESPONSIBILITIES = {
   heading: 'What You Do as a Partner Agent',
   description:
-    'Free mein agency shuru karo, hum training aur support denge. Aap hosts ko onboard aur guide karein.',
+    'Start your agency for free — we provide training and onboarding support while you invite and guide hosts.',
   items: [
     {
       id: 1,
       icon: 'groups',
       themeColor: 'primary',
-      title: 'Hosts Jodo & Onboard Karein',
+      title: 'Recruit & Onboard Hosts',
       description:
-        'Social media ya apne network se interested creators ko invite karein aur unka free registration karwayein.',
+        'Invite talented creators from your network or social media and complete their free verified registration.',
       checklist: [
         { id: 1, text: 'Fast verified host onboarding' },
         { id: 2, text: 'Instant agency code binding' },
@@ -39,25 +39,25 @@ export const BECOME_AN_AGENT_RESPONSIBILITIES = {
       id: 2,
       icon: 'trending_up',
       themeColor: 'secondary',
-      title: 'Guide & Support Karein',
+      title: 'Guide & Support Creators',
       description:
-        'Apne hosts ko camera setup, lighting aur regular streaming schedule ke baare mein simple guidance dein.',
+        'Help your hosts improve camera setup, lighting, and daily live streaming consistency.',
       checklist: [
-        { id: 1, text: 'Lighting aur camera tips share karein' },
-        { id: 2, text: 'Daily live targets track karein' },
-        { id: 3, text: 'Friendly PK events mein help karein' },
+        { id: 1, text: 'Share lighting and camera framing tips' },
+        { id: 2, text: 'Track daily live streaming targets' },
+        { id: 3, text: 'Support hosts during friendly PK events' },
       ],
     },
     {
       id: 3,
       icon: 'verified_user',
       themeColor: 'tertiary',
-      title: 'Team Manage & Grow Karein',
+      title: 'Manage & Grow Your Team',
       description:
-        'Jitne zyada active hosts, utna zyada commission (10%–20%). Real-time dashboard se team progress dekhein.',
+        'Higher active host volume unlocks tiered commission rates (10%–20%) tracked live on your dashboard.',
       checklist: [
         { id: 1, text: 'Real-time agency tracking dashboard' },
-        { id: 2, text: 'Har hafte UPI / Bank mein payout' },
+        { id: 2, text: 'Weekly payouts via UPI or Bank transfer' },
         { id: 3, text: '24/7 WhatsApp agency support' },
       ],
     },
@@ -67,39 +67,39 @@ export const BECOME_AN_AGENT_RESPONSIBILITIES = {
 export const BECOME_AN_AGENT_REVENUE_MODEL = {
   heading: 'Simple Commission Model',
   description:
-    'Jitne zyada active hosts, utna zyada commission (10%–20%). Shuruaati agents ki kamai team size aur host activity par depend karti hai.',
+    'Higher active host volume unlocks higher commission tiers (10%–20%). New agent earnings depend on team size and host activity.',
   tiers: [
     {
       id: 1,
       number: '01',
       title: 'Starter Agency (5+ Active Hosts)',
       description:
-        'Platform rules ke hisaab se shuruaati commission tier (~10%) aur free onboarding training.',
+        'Entry commission tier (~10%) per platform policy along with free onboarding training.',
     },
     {
       id: 2,
       number: '02',
       title: 'Growth Agency (15+ Active Hosts)',
       description:
-        'Team activity badhne par higher commission tier (10%–15%) aur priority manager support.',
+        'Higher commission tier (10%–15%) and priority account manager support as team volume grows.',
     },
     {
       id: 3,
       number: '03',
       title: 'Senior Agency Partner (30+ Active Hosts)',
       description:
-        'Up to 20% platform-funded commission tier aur dedicated WhatsApp operations manager.',
+        'Up to 20% platform-funded commission tier and dedicated WhatsApp operations manager.',
     },
   ],
   projection: {
     title: 'Commission Overview',
     disclaimer:
-      'Disclaimer: Shuruaati agents ki kamai team size aur host activity par depend karti hai. Livengage koi fixed salary guarantee nahi deta aur joining 100% free hai.',
+      'Disclaimer: New agent earnings depend on team size and active host hours. Livengage does not guarantee a fixed salary, and joining is 100% free.',
   },
 };
 
 export const BECOME_AN_AGENT_APPLICATION = {
-  heading: 'Free Mein Agency Shuru Karein',
+  heading: 'Start Your Agency Free Today',
   description:
-    'Neeche short form bharein. Hamari team 24 ghante mein WhatsApp par contact karke aapka agency code issue karegi.',
+    'Fill out the short form below. Our team will reach out on WhatsApp within 24 hours to issue your official agency code.',
 };

@@ -95,7 +95,7 @@ export default function HindiVoneAppAgencyPage() {
               href="#apply"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
             >
-              <span>Become a VONE Agent (फ्री आवेदन)</span>
+              <span>VONE एजेंट बनें (फ्री आवेदन)</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedInviteLink
@@ -103,7 +103,7 @@ export default function HindiVoneAppAgencyPage() {
               href={VONE_LINKS.agentDownloadUrl}
               className="px-7 py-4 rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center justify-center gap-2 hover:bg-secondary/20 transition-colors"
             >
-              <span>Download VONE App</span>
+              <span>VONE ऐप डाउनलोड करें</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </TrackedInviteLink>
             <TrackedWhatsAppLink
@@ -161,7 +161,7 @@ export default function HindiVoneAppAgencyPage() {
 
         <section className="space-y-6">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            Vone App Agency Registration Kaise Kare (4 आसान चरण)
+            Vone App एजेंसी रजिस्ट्रेशन कैसे करें (4 आसान चरण)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {STEPS.map((s, i) => (

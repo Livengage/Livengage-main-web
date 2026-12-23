@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from 'next/font/google';
 import { headers } from 'next/headers';
 import Script from 'next/script';
 import { ScrollRevealProvider } from '@/components/ui/ScrollRevealProvider';
@@ -9,6 +9,8 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { MobileStickyBar } from '@/components/MobileStickyBar';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/JsonLd';
+import { I18nProvider } from '@/lib/i18n';
+import { getServerLocale } from '@/lib/i18n-server';
 import './globals.css';
 
 /* ── Fonts ──────────────────────────────────────────────────────────────────
@@ -24,6 +26,13 @@ const inter = Inter({
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-jakarta-var',
+  display: 'swap',
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari', 'latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-devanagari-var',
   display: 'swap',
 });
 
@@ -111,14 +120,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const hdrs = await headers();
-  const pathname = hdrs.get('x-pathname') || '';
-  const htmlLang = pathname === '/hi' || pathname.startsWith('/hi/') ? 'hi' : 'en';
+  const htmlLang = await getServerLocale();
 
   return (
     <html
       lang={htmlLang}
-      className={`${inter.variable} ${plusJakartaSans.variable} scroll-smooth`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${notoSansDevanagari.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <head>
@@ -205,13 +212,15 @@ fbq('track', 'PageView');`,
         </noscript>
         {/* End Meta Pixel (noscript) */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ScrollRevealProvider>
-            <Navbar />
-            <main className="w-full overflow-x-hidden">{children}</main>
-            <Footer />
-            <WhatsAppButton />
-            <MobileStickyBar />
-          </ScrollRevealProvider>
+          <I18nProvider initialLocale={htmlLang}>
+            <ScrollRevealProvider>
+              <Navbar />
+              <main className="w-full overflow-x-hidden">{children}</main>
+              <Footer />
+              <WhatsAppButton />
+              <MobileStickyBar />
+            </ScrollRevealProvider>
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>
