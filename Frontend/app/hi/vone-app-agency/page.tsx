@@ -82,10 +82,10 @@ export default function HindiVoneAppAgencyPage() {
       <section className="px-6 md:px-12 max-w-5xl mx-auto py-12 space-y-12">
         <div className="text-center space-y-5">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
-            Vone App (Poppo Live India) · एजेंट प्रोग्राम
+            Vone App (Poppo Live भारत) · एजेंट प्रोग्राम
           </span>
           <h1 className="font-display-lg text-3xl md:text-5xl font-black text-on-surface dark:text-white leading-tight">
-            Vone App Agency India: <span className="text-gradient">Become a VONE Agent</span>
+            Vone App एजेंसी भारत: <span className="text-gradient">VONE एजेंट बनें</span>
           </h1>
           <p className="text-on-surface-variant text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
             Vone App भारत में Poppo Live का आधिकारिक और सुरक्षित लाइव स्ट्रीमिंग प्लेटफॉर्म है। Livengage के साथ 100% फ्री Vone App एजेंट बनकर अपनी होस्ट टीम तैयार करें और साप्ताहिक UPI व बैंक कमीशन प्राप्त करें।
@@ -117,9 +117,9 @@ export default function HindiVoneAppAgencyPage() {
             </TrackedWhatsAppLink>
           </div>
           <p className="text-xs text-on-surface-variant">
-            English version:{' '}
+            अंग्रेजी संस्करण:{' '}
             <Link href="/vone-app-agency" className="text-primary font-bold underline">
-              Vone App (Poppo Live) Agent Program India
+              Vone App (Poppo Live) एजेंट प्रोग्राम भारत
             </Link>
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function HindiVoneAppAgencyPage() {
 
         <section className="space-y-4">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            अक्सर पूछे जाने वाले सवाल (Vone App FAQs)
+            अक्सर पूछे जाने वाले सवाल
           </h2>
           {FAQS.map((f, i) => (
             <div key={i} className="glass-card p-6 rounded-2xl border border-outline-variant/30">
@@ -200,7 +200,7 @@ export default function HindiVoneAppAgencyPage() {
         <div className="p-5 rounded-2xl bg-surface-container/60 dark:bg-white/5 border border-outline-variant/40 flex items-start gap-3 text-xs md:text-sm text-on-surface-variant">
           <ShieldAlert className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            आय अस्वीकरण (Income Disclaimer): लाइव स्ट्रीमिंग से होने वाली कमाई आपके स्ट्रीमिंग समय, दर्शकों की सहभागिता और वर्चुअल गिफ्ट्स पर निर्भर करती है। Livengage किसी निश्चित मासिक वेतन की गारंटी नहीं देता; हमारी एजेंसी सेवाएं और रजिस्ट्रेशन 100% मुफ्त हैं।
+            आय अस्वीकरण: लाइव स्ट्रीमिंग से होने वाली कमाई आपके स्ट्रीमिंग समय, दर्शकों की सहभागिता और वर्चुअल गिफ्ट्स पर निर्भर करती है। Livengage किसी निश्चित मासिक वेतन की गारंटी नहीं देता; हमारी एजेंसी सेवाएं और रजिस्ट्रेशन 100% मुफ्त हैं।
           </p>
         </div>
       </section>

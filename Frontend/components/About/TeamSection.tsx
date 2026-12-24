@@ -5,6 +5,7 @@ interface TeamSectionProps {
   data?: {
     heading?: string;
     description?: string;
+    isHindi?: boolean;
     members?: Array<{
       id?: number;
       name?: string;
@@ -28,12 +29,37 @@ const getInitials = (name?: string) => {
 };
 
 // Role-specific fallback bios so no two leadership cards share an identical one-liner
-function getIndividualBio(member: { name?: string; role?: string; description?: string; bio?: string }, index: number): string {
+function getIndividualBio(
+  member: { name?: string; role?: string; description?: string; bio?: string },
+  index: number,
+  isHindi?: boolean
+): string {
   const custom = (member.bio || member.description || '').trim();
   if (custom && !custom.includes('Passionate about creating amazing live streaming experiences')) {
     return custom;
   }
   const roleLower = (member.role || '').toLowerCase();
+  if (isHindi) {
+    if (roleLower.includes('ceo') || roleLower.includes('founder') || roleLower.includes('मुख्य कार्यकारी')) {
+      return 'भारत, दक्षिण-पूर्व एशिया और मध्य पूर्व में Livengage के क्रिएटर-प्रथम दृष्टिकोण, एजेंसी संचालन और अंतरराष्ट्रीय विस्तार का नेतृत्व करते हैं।';
+    }
+    if (roleLower.includes('tech') || roleLower.includes('talent') || roleLower.includes('टैलेंट')) {
+      return '6,500+ सक्रिय ब्रॉडकास्टर्स के लिए क्रिएटर ऑनबोर्डिंग सिस्टम, होस्ट वेरिफिकेशन प्रक्रिया और प्रदर्शन विश्लेषण की देखरेख करते हैं।';
+    }
+    if (roleLower.includes('operations') || roleLower.includes('partnership') || roleLower.includes('पार्टनरशिप')) {
+      return 'Chill Chat, Vone App, Niki Live और Bigo Live पर दैनिक एजेंसी संचालन, 24/7 होस्ट सहायता और प्लेटफॉर्म समन्वय संभालते हैं।';
+    }
+    if (roleLower.includes('strategy') || roleLower.includes('coo') || roleLower.includes('operating') || roleLower.includes('संचालन')) {
+      return 'UPI, भारतीय बैंक ट्रांसफर और वैश्विक वॉलेट के लिए होस्ट रिटेंशन गाइड, सब-एजेंसी कमीशन संरचना और पेआउट अनुपालन तैयार करते हैं।';
+    }
+    const hiDefaults = [
+      'वैश्विक लाइव स्ट्रीमिंग बाजारों में Livengage की रणनीतिक दिशा और क्रिएटर कल्याण मानकों का नेतृत्व करते हैं।',
+      'होस्ट खोज, ऑनबोर्डिंग मार्गदर्शन और मल्टी-प्लेटफॉर्म क्रिएटर विकास कार्यक्रमों का प्रबंधन करते हैं।',
+      'पार्टनर प्लेटफॉर्म संचालन, KYC वेरिफिकेशन सहायता और साप्ताहिक पेआउट मार्गदर्शन में समन्वय करते हैं।',
+      'सब-एजेंसी लीडर्स को ट्रेनिंग गाइड, अनुपालन समीक्षा और ग्रोथ एनालिटिक्स में सहायता देते हैं।',
+    ];
+    return hiDefaults[index % hiDefaults.length];
+  }
   if (roleLower.includes('ceo') || roleLower.includes('founder')) {
     return 'Leads Livengage’s creator-first vision, long-term agency governance, and international expansion across India, Southeast Asia, and the Middle East.';
   }
@@ -65,7 +91,7 @@ export function TeamSection({ data }: TeamSectionProps) {
 
   if (!normalized.members || normalized.members.length === 0) return null;
 
-  const { heading, description, members } = normalized;
+  const { heading, description, members, isHindi } = normalized;
   
   return (
     <section id="team" className="py-[120px] bg-[#F4F6FF] dark:bg-transparent relative transform-gpu overflow-hidden">
@@ -77,7 +103,9 @@ export function TeamSection({ data }: TeamSectionProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-highest dark:bg-white/5 border border-outline-variant/20 dark:border-white/10 shadow-sm mb-6">
-            <span className="font-label-sm md:text-[12px] font-bold uppercase tracking-widest text-primary dark:text-on-surface-variant">Leadership</span>
+            <span className="font-label-sm md:text-[12px] font-bold uppercase tracking-widest text-primary dark:text-on-surface-variant">
+              {isHindi ? 'नेतृत्व' : 'Leadership'}
+            </span>
           </div>
           {heading && (
             <h2 className="font-display-md text-4xl md:text-5xl font-black text-on-surface dark:text-white mb-6 tracking-tight drop-shadow-sm">
@@ -96,7 +124,7 @@ export function TeamSection({ data }: TeamSectionProps) {
           {members.map((member, i) => {
             const rawImageUrl = member.image?.url || member.image?.data?.attributes?.url;
             const photoUrl = rawImageUrl ? (getMediaUrl(rawImageUrl) as string) : null;
-            const individualBio = getIndividualBio(member, i);
+            const individualBio = getIndividualBio(member, i, isHindi);
 
             return (
               <div key={member.id || i} className="group [perspective:1000px]">
@@ -145,7 +173,7 @@ export function TeamSection({ data }: TeamSectionProps) {
                     </p>
                     {member.linkedinUrl && (
                       <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="mt-6 font-label-sm text-sm font-semibold text-primary hover:text-primary-dark transition-colors flex items-center gap-1 bg-primary/10 px-4 py-2 rounded-full">
-                        LinkedIn Profile
+                        {isHindi ? 'LinkedIn प्रोफ़ाइल' : 'LinkedIn Profile'}
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>

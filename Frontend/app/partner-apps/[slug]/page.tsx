@@ -175,6 +175,7 @@ export default async function PartnerAppPage({
 }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;
+  const locale = await getServerLocale();
   const appData = await getAppData(slug);
   const rich = APP_RICH_CONTENT[slug];
 
@@ -239,11 +240,23 @@ export default async function PartnerAppPage({
       <BreadcrumbJsonLd items={breadcrumbs} />
       {slug === 'poppo-live-agency' && (
         <div className="mt-24 bg-primary/10 border-b border-primary/20 py-3.5 px-6 text-center text-sm font-medium text-on-surface dark:text-white">
-          Notice for Indian Creators: The official compliant platform for Poppo Live in India is{' '}
-          <Link href="/vone-app-agency" className="text-primary font-bold underline ml-1">
-            Vone App (Poppo Live India)
-          </Link>
-          . Please register via Vone App for direct UPI &amp; INR settlements.
+          {locale === 'hi' ? (
+            <>
+              भारतीय क्रिएटर्स के लिए सूचना: भारत में Poppo Live का आधिकारिक प्लेटफॉर्म{' '}
+              <Link href="/vone-app-agency" className="text-primary font-bold underline ml-1">
+                Vone App (Poppo Live भारत)
+              </Link>{' '}
+              है। सीधे UPI और INR पेआउट के लिए Vone App से जुड़ें।
+            </>
+          ) : (
+            <>
+              Notice for Indian Creators: The official compliant platform for Poppo Live in India is{' '}
+              <Link href="/vone-app-agency" className="text-primary font-bold underline ml-1">
+                Vone App (Poppo Live India)
+              </Link>
+              . Please register via Vone App for direct UPI &amp; INR settlements.
+            </>
+          )}
         </div>
       )}
       <SoftwareApplicationJsonLd
@@ -270,7 +283,7 @@ export default async function PartnerAppPage({
       )}
       {activeFaqs.length > 0 && <FaqJsonLd faqs={activeFaqs} />}
 
-      {heroData && <PartnerAppHero data={heroData} isVonePage={isVonePage} />}
+      {heroData && <PartnerAppHero data={heroData} isVonePage={isVonePage} appSlug={slug} />}
       <section className="max-w-3xl mx-auto px-6 md:px-12 py-10">
         <AgentApplicationForm
           id="apply"

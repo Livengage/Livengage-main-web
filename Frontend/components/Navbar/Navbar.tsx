@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, Globe, ChevronDown, Phone, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -70,6 +70,7 @@ export function Navbar() {
   }, []);
 
   const pathname = usePathname() || '/';
+  const router = useRouter();
   const currentAppSlug = resolveAppQuerySlug(pathname);
   const appQuerySuffix = currentAppSlug ? `?app=${currentAppSlug}` : '';
 
@@ -91,6 +92,18 @@ export function Navbar() {
   const handleLanguageChange = (nextLocale: 'en' | 'hi') => {
     setLocale(nextLocale);
     setIsLangOpen(false);
+    if (nextLocale === 'en' && (pathname === '/hi' || pathname.startsWith('/hi/'))) {
+      const hiToEnMap: Record<string, string> = {
+        '/hi': '/',
+        '/hi/become-an-agent': '/become-an-agent',
+        '/hi/vone-app-agency': '/vone-app-agency',
+        '/hi/chill-chat-agency': '/chill-chat-agency',
+        '/hi/blog/chill-chat-kya-hai': '/blog/what-is-chill-chat-chamet-app',
+        '/hi/blog/vone-app-kya-hai': '/blog/vone-app-poppo-live-real-or-fake',
+      };
+      const targetPath = hiToEnMap[pathname] || pathname.replace(/^\/hi/, '') || '/';
+      router.push(targetPath);
+    }
   };
 
   return (

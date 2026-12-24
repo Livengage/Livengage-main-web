@@ -85,10 +85,10 @@ export default function HindiChillChatAgencyPage() {
       <section className="px-6 md:px-12 max-w-5xl mx-auto py-12 space-y-12">
         <div className="text-center space-y-5">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
-            Chill Chat (Chamet India) · हिंदी गाइड
+            Chill Chat (Chamet भारत) · हिंदी गाइड
           </span>
           <h1 className="font-display-lg text-3xl md:text-5xl font-black text-on-surface dark:text-white leading-tight">
-            Chill Chat Agency India: <span className="text-gradient">Chamet Host Registration &amp; UPI Payouts</span>
+            Chill Chat एजेंसी भारत: <span className="text-gradient">Chamet होस्ट रजिस्ट्रेशन और UPI पेआउट</span>
           </h1>
           <p className="text-on-surface-variant text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
             भारत में Chamet अब आधिकारिक रूप से <strong>Chill Chat</strong> के नाम से चलता है। भारतीय होस्ट्स और एजेंट्स Livengage के साथ 100% फ्री जुड़कर 1-ऑन-1 वीडियो कॉल, लाइव गिफ्टिंग और साप्ताहिक UPI/बैंक पेआउट का लाभ उठा सकते हैं।
@@ -112,13 +112,13 @@ export default function HindiChillChatAgencyPage() {
             </TrackedWhatsAppLink>
           </div>
           <p className="text-xs text-on-surface-variant">
-            English version:{' '}
+            अंग्रेजी संस्करण:{' '}
             <Link href="/chill-chat-agency" className="text-primary font-bold underline">
-              Chill Chat (Chamet) Agency India
+              Chill Chat (Chamet) एजेंसी भारत
             </Link>{' '}
-            · Outside India?{' '}
+            · भारत से बाहर?{' '}
             <Link href="/chamet-agency" className="text-primary font-bold underline">
-              International Chamet Agency
+              अंतरराष्ट्रीय Chamet एजेंसी
             </Link>
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function HindiChillChatAgencyPage() {
 
         <section className="space-y-4">
           <h2 className="font-display-md text-2xl md:text-3xl font-bold text-on-surface dark:text-white">
-            अक्सर पूछे जाने वाले सवाल (Chill Chat FAQs)
+            अक्सर पूछे जाने वाले सवाल
           </h2>
           {FAQS.map((f, i) => (
             <div key={i} className="glass-card p-6 rounded-2xl border border-outline-variant/30">
@@ -199,7 +199,7 @@ export default function HindiChillChatAgencyPage() {
         <div className="p-5 rounded-2xl bg-surface-container/60 dark:bg-white/5 border border-outline-variant/40 flex items-start gap-3 text-xs md:text-sm text-on-surface-variant">
           <ShieldAlert className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            आय अस्वीकरण (Income Disclaimer): होस्ट और एजेंट की आय पूरी तरह सक्रिय स्ट्रीमिंग घंटों, कॉल गुणवत्ता और दर्शकों के गिफ्ट्स पर निर्भर करती है। Livengage किसी निश्चित कमाई की गारंटी नहीं देता।
+            आय अस्वीकरण: होस्ट और एजेंट की आय पूरी तरह सक्रिय स्ट्रीमिंग घंटों, कॉल गुणवत्ता और दर्शकों के गिफ्ट्स पर निर्भर करती है। Livengage किसी निश्चित कमाई की गारंटी नहीं देता।
           </p>
         </div>
       </section>

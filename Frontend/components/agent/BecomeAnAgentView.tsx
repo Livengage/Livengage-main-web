@@ -81,7 +81,7 @@ const HI_AGENT_FAQS = [
   {
     question: 'किन-किन ऐप्स के लिए एजेंसी कोड मिल सकता है?',
     answer:
-      'आप Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Chamet (Global), Niki Live और Bigo Live के लिए मुफ्त एजेंसी पार्टनरशिप ले सकते हैं।',
+      'आप Vone App (Poppo Live), Chill Chat (Chamet भारत), Livestream, Chamet (वैश्विक), Niki Live और Bigo Live के लिए मुफ्त एजेंसी पार्टनरशिप ले सकते हैं।',
   },
 ];
 

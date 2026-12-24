@@ -95,7 +95,7 @@ export default function HindiVoneBlogPage() {
               Priya Sharma
             </Link>
             <Link href="/blog/vone-app-poppo-live-real-or-fake" className="text-primary font-bold underline">
-              Read in English
+              अंग्रेजी में पढ़ें
             </Link>
           </div>
           <h1 className="font-display-lg text-3xl md:text-5xl font-black text-on-surface dark:text-white leading-tight">
@@ -175,7 +175,7 @@ export default function HindiVoneBlogPage() {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link href="/become-an-agent" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2">
-              <span>Become a VONE Agent</span>
+              <span>VONE एजेंट बनें</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <TrackedInviteLink
@@ -183,7 +183,7 @@ export default function HindiVoneBlogPage() {
               href={VONE_LINKS.agentDownloadUrl}
               className="px-6 py-3.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center gap-2 hover:bg-secondary/20 transition-colors"
             >
-              <span>Download VONE App</span>
+              <span>VONE App डाउनलोड करें</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </TrackedInviteLink>
           </div>

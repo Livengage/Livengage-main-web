@@ -93,7 +93,7 @@ export default function HindiChillChatBlogPage() {
               Priya Sharma
             </Link>
             <Link href="/blog/what-is-chill-chat-chamet-app" className="text-primary font-bold underline">
-              Read in English
+              अंग्रेजी में पढ़ें
             </Link>
           </div>
           <h1 className="font-display-lg text-3xl md:text-5xl font-black text-on-surface dark:text-white leading-tight">
@@ -173,7 +173,7 @@ export default function HindiChillChatBlogPage() {
             <p className="text-sm text-on-surface-variant">100% फ्री रजिस्ट्रेशन · साप्ताहिक UPI/बैंक भुगतान</p>
           </div>
           <Link href="/become-an-agent" className="btn-gradient px-7 py-3.5 rounded-full text-white font-bold inline-flex items-center gap-2 shrink-0">
-            <span>Join as an Agent</span>
+            <span>एजेंट के रूप में जुड़ें</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

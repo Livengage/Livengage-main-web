@@ -9,6 +9,7 @@ interface PartnerAppTileProps {
   badge?: string;
   name?: string;
   description?: string;
+  ctaLabel?: string;
   accentColor?: AccentColor;
 }
 
@@ -41,7 +42,15 @@ function renderAppIcon(titleOrName: string, iconColor: string) {
   return <Sparkles className={`w-8 h-8 ${iconColor}`} />;
 }
 
-export function PartnerAppTile({ icon, title, badge, name, description, accentColor = 'primary' }: PartnerAppTileProps) {
+export function PartnerAppTile({
+  icon,
+  title,
+  badge,
+  name,
+  description,
+  ctaLabel = 'View Agency Details →',
+  accentColor = 'primary',
+}: PartnerAppTileProps) {
   const iconColor = colorMap[accentColor] || colorMap.primary;
 
   const displayBadge = badge || name;
@@ -65,7 +74,7 @@ export function PartnerAppTile({ icon, title, badge, name, description, accentCo
         {displayTitle}
       </h3>
       <span className="text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-        View Agency Details →
+        {ctaLabel}
       </span>
     </Link>
   );

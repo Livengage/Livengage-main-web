@@ -23,7 +23,7 @@ const HI_TERMS_NAV: TermsNavItem[] = [
 const HI_TERMS_SECTIONS: TermsSection[] = [
   {
     id: 'introduction',
-    title: '1. परिचय (Introduction)',
+    title: '1. परिचय',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>
@@ -40,7 +40,7 @@ const HI_TERMS_SECTIONS: TermsSection[] = [
   },
   {
     id: 'conduct',
-    title: '2. एजेंसी आचरण (Agency Conduct)',
+    title: '2. एजेंसी आचरण',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>शीर्ष ऐप्स के साथ हमारी पार्टनर स्थिति बनाए रखने के लिए सभी होस्ट्स और सब-एजेंट्स को इन मानकों का पालन करना आवश्यक है:</p>
@@ -69,7 +69,7 @@ const HI_TERMS_SECTIONS: TermsSection[] = [
   },
   {
     id: 'payment',
-    title: '3. पेआउट शर्तें (Payout Terms)',
+    title: '3. पेआउट शर्तें',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>Livengage पार्टनर ऐप्स पर आपके प्रदर्शन के आधार पर सुरक्षित और पारदर्शी भुगतान प्रक्रिया सुनिश्चित करता है।</p>
@@ -107,7 +107,7 @@ const HI_TERMS_SECTIONS: TermsSection[] = [
   },
   {
     id: 'termination',
-    title: '5. समाप्ति नियम (Termination)',
+    title: '5. समाप्ति नियम',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>
@@ -118,7 +118,7 @@ const HI_TERMS_SECTIONS: TermsSection[] = [
   },
   {
     id: 'liability',
-    title: '6. दायित्व सीमा (Limitation of Liability)',
+    title: '6. दायित्व सीमा',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>

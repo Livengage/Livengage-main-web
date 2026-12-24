@@ -248,6 +248,11 @@
     "featuredHeading": "Featured Partner Apps",
     "eliteHeading": "Elite Partner Apps",
     "eliteSub": "Direct agency onboarding and creator support across leading live streaming ecosystems.",
+    "featuredTitles": {
+      "chill-chat-agency": "Live Video Chat (Chamet)",
+      "niki-live-agency": "Live Streaming & Social App (Niki Live)",
+      "vone-app-agency": "Vone App – Live, Video Party & Fun"
+    },
     "featuredDescriptions": {
       "chill-chat-agency": "Partner with Chill Chat (Chamet in India) as a verified agency. Recruit active hosts, earn tiered platform commissions, and receive weekly UPI and bank settlements.",
       "niki-live-agency": "Build your Niki Live sub-agency with Livengage. Beginner-friendly host milestones, party rooms, 24/7 support, and structured weekly commission payouts.",
@@ -431,7 +436,14 @@
     "gridHeading": "Comprehensive Agency Services",
     "gridSub": "Everything partner agents and creators need to launch, verify, and scale cleanly.",
     "ctaHeading": "Ready to Scale Your Agency?",
-    "ctaDesc": "Partner with Livengage to build your creator roster and earn weekly tiered commissions across leading live-streaming platforms."
+    "ctaDesc": "Partner with Livengage to build your creator roster and earn weekly tiered commissions across leading live-streaming platforms.",
+    "viewAgencyDetails": "View Agency Details →",
+    "partnerTileDescriptions": {
+      "chamet": "Premium global audience — top earning potential",
+      "poppo": "Fastest growing creator community worldwide",
+      "niki": "Elite ecosystem — quality creators only",
+      "bigo": "World's largest live streaming platform"
+    }
   },
   "growthStrategy": {
     "badge": "Agency Growth Strategy",

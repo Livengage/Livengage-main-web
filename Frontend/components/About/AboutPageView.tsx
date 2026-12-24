@@ -122,6 +122,7 @@ export function AboutPageView({
 
   const leadershipData = isHindi
     ? {
+        isHindi: true,
         heading: ab.leadershipHeading,
         description: ab.leadershipDesc,
         members: (enLeadership.members || []).map((m: any) => ({

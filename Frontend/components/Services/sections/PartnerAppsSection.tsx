@@ -9,6 +9,18 @@ export function PartnerAppsSection({ data }: { data?: any }) {
   if (!apps.length) return null;
 
   const accents = ['primary', 'secondary', 'tertiary', 'outline'] as const;
+  const tileDescriptions = dict.services.partnerTileDescriptions as Record<string, string>;
+
+  const resolveTileDescription = (app: any): string => {
+    const rawName = (app?.name || app?.title || app?.description || '').toLowerCase();
+    if (isHindi) {
+      if (rawName.includes('chamet') || rawName.includes('chill')) return tileDescriptions.chamet;
+      if (rawName.includes('poppo') || rawName.includes('vone')) return tileDescriptions.poppo;
+      if (rawName.includes('niki')) return tileDescriptions.niki;
+      if (rawName.includes('bigo')) return tileDescriptions.bigo;
+    }
+    return app.title || app.description || '';
+  };
 
   return (
     <section className="py-[80px] bg-white dark:bg-transparent" aria-labelledby="partner-apps-section-heading">
@@ -25,7 +37,9 @@ export function PartnerAppsSection({ data }: { data?: any }) {
             <PartnerAppTile
               key={app.id || index}
               {...app}
-              badge={isHindi ? 'सक्रिय पार्टनर' : app.badge}
+              title={resolveTileDescription(app)}
+              badge={app.name || (isHindi ? 'सक्रिय पार्टनर' : app.badge)}
+              ctaLabel={dict.services.viewAgencyDetails}
               accentColor={accents[index % accents.length]}
             />
           ))}

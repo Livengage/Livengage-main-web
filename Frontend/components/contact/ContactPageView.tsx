@@ -139,7 +139,7 @@ const HI_FAQS = [
   {
     question: 'यदि मैं पहले से होस्ट्स जोड़ता हूँ, तो क्या मैं एजेंट बन सकता हूँ?',
     answer:
-      'हाँ। Livengage आपको Chill Chat (Chamet India), Vone App (Poppo Live), Livestream, Niki Live और Bigo Live पर सब-एजेंसी पार्टनरशिप प्रदान करता है।',
+      'हाँ। Livengage आपको Chill Chat (Chamet भारत), Vone App (Poppo Live), Livestream, Niki Live और Bigo Live पर सब-एजेंसी पार्टनरशिप प्रदान करता है।',
   },
   {
     question: 'लाइव स्ट्रीमिंग शुरू करने के लिए क्या आवश्यकताएं हैं?',

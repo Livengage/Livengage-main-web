@@ -43,7 +43,7 @@ const APPS_DATA = {
       minRequirements: 'Smartphone with front camera, 18+ years',
     },
     {
-      name: 'Chamet Agency (Global)',
+      name: 'Chamet एजेंसी (वैश्विक)',
       slug: '/chamet-agency',
       query: 'chamet',
       earningModel: 'International 1-on-1 Calls, Live Gifts & Sub-Agency Overrides',
@@ -99,7 +99,7 @@ const APPS_DATA = {
       minRequirements: 'फ्रंट कैमरा वाला स्मार्टफोन, 18+ आयु',
     },
     {
-      name: 'Chamet Agency (Global)',
+      name: 'Chamet एजेंसी (वैश्विक)',
       slug: '/chamet-agency',
       query: 'chamet',
       earningModel: 'अंतरराष्ट्रीय 1-ऑन-1 वीडियो कॉल, लाइव गिफ्ट्स और सब-एजेंसी कमीशन',
@@ -141,7 +141,7 @@ const FAQS_DATA = {
     {
       question: 'भारतीय होस्ट्स के लिए कौन सा लाइव स्ट्रीमिंग ऐप सबसे उपयुक्त है?',
       answer:
-        'भारत में UPI और बैंक पेआउट के लिए Chill Chat (Chamet India) और Vone App (Poppo Live India) सबसे लोकप्रिय प्लेटफॉर्म हैं, जबकि नए लोगों के लिए Livestream और Niki Live बेहतरीन हैं।',
+        'भारत में UPI और बैंक पेआउट के लिए Chill Chat (Chamet भारत) और Vone App (Poppo Live भारत) सबसे लोकप्रिय प्लेटफॉर्म हैं, जबकि नए लोगों के लिए Livestream और Niki Live बेहतरीन हैं।',
     },
     {
       question: 'क्या मैं एक साथ कई ऐप्स पर स्ट्रीम या एजेंट कार्य कर सकता हूँ?',

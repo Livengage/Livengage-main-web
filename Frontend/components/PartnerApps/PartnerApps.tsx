@@ -23,6 +23,21 @@ function resolveAppUrl(slug: string): string {
   return `/${slug}-agency`;
 }
 
+function resolveCanonicalKey(slug?: string, title?: string): string {
+  const s = (slug || '').toLowerCase();
+  const t = (title || '').toLowerCase();
+  if (s === 'partner-app-1' || s.includes('chill') || s.includes('chamet') || t.includes('chamet') || t.includes('chill')) {
+    return 'chill-chat-agency';
+  }
+  if (s === 'partner-app-2' || s.includes('niki') || t.includes('niki')) {
+    return 'niki-live-agency';
+  }
+  if (s === 'partner-app' || s.includes('vone') || s.includes('poppo') || t.includes('vone') || t.includes('poppo')) {
+    return 'vone-app-agency';
+  }
+  return s;
+}
+
 function resolveCaptionUrl(directUrl: string): string {
   const clean = directUrl.replace(/^\//, '');
   if (clean === 'chill-chat-agency' || clean === 'niki-live-agency' || clean === 'vone-app-agency' || clean === 'chamet-agency' || clean === 'bigo-live-agency') {
@@ -63,6 +78,15 @@ export function PartnerApps({ data }: Props) {
             const resolvedBgUrl = bgUrl ? (getMediaUrl(bgUrl) as string) : undefined;
             const videoUrl = videoPreview.video?.url;
             const directUrl = resolveAppUrl(app.slug);
+            const canonicalKey = resolveCanonicalKey(app.slug, app.title);
+            const displayTitle =
+              locale === 'hi'
+                ? (dict.partnerApps.featuredTitles as Record<string, string>)[canonicalKey] || app.title
+                : app.title;
+            const displayDescription =
+              locale === 'hi'
+                ? (dict.partnerApps.featuredDescriptions as Record<string, string>)[canonicalKey] || hero.description
+                : hero.description;
             const captionUrl = resolveCaptionUrl(directUrl);
             const appQuery = resolveAppQuerySlug(app.slug || app.title);
             const hostHref = appQuery ? `/become-a-host?app=${appQuery}#apply` : '/become-a-host#apply';
@@ -86,7 +110,7 @@ export function PartnerApps({ data }: Props) {
                 {/* Full card & video click area linking to dedicated partner app landing page */}
                 <Link
                   href={directUrl}
-                  aria-label={`${app.title} details`}
+                  aria-label={locale === 'hi' ? `${displayTitle} विवरण` : `${displayTitle} details`}
                   onClick={() =>
                     trackAppClick({
                       app: app.title,
@@ -115,7 +139,11 @@ export function PartnerApps({ data }: Props) {
                     loop
                     muted
                     playsInline
-                    aria-label={`${app.title} live streaming app preview video`}
+                    aria-label={
+                      locale === 'hi'
+                        ? `${displayTitle} लाइव स्ट्रीमिंग ऐप प्रीव्यू वीडियो`
+                        : `${displayTitle} live streaming app preview video`
+                    }
                     className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 lg:group-hover:opacity-100 pointer-events-none"
                   >
                     <track
@@ -138,15 +166,14 @@ export function PartnerApps({ data }: Props) {
                       <Star className="w-6 h-6 lg:w-8 lg:h-8 text-white lg:group-hover:text-primary transition-colors fill-white/20" aria-hidden="true" />
                     </div>
                     <h3 className="font-headline-lg text-xl lg:text-2xl font-black uppercase tracking-tighter text-white drop-shadow-md lg:mb-4 pr-10 lg:pr-0">
-                      {app.title}
+                      {displayTitle}
                     </h3>
                   </div>
 
                   {/* Description & Dual CTAs (Become a Host / Become an Agent) */}
                   <div className="flex flex-col gap-3 transition-all duration-500 max-lg:translate-y-0 max-lg:opacity-100 lg:translate-y-2 lg:opacity-95 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 pointer-events-auto">
                     <p className="text-white/90 max-w-xs drop-shadow text-sm leading-relaxed line-clamp-3">
-                      {(dict.partnerApps.featuredDescriptions as Record<string, string>)[app.slug] ||
-                        hero.description}
+                      {displayDescription}
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 pt-1">
                       <Link

@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTheme } from 'next-themes';
 import { MapPin, ExternalLink } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 interface MapWrapperProps {
   networks?: unknown;
@@ -10,7 +11,9 @@ interface MapWrapperProps {
 
 interface OfficeMapLocation {
   title: string;
+  hiTitle: string;
   badge: string;
+  hiBadge: string;
   lines: string[];
   query: string;
   mapsHref: string;
@@ -19,7 +22,9 @@ interface OfficeMapLocation {
 const OFFICE_LOCATIONS: OfficeMapLocation[] = [
   {
     title: 'Global Headquarters (Singapore)',
+    hiTitle: 'वैश्विक मुख्यालय (सिंगापुर)',
     badge: 'Singapore HQ',
+    hiBadge: 'सिंगापुर मुख्यालय',
     lines: [
       'LIVENGAGE',
       '1 Wallich St, Guocotower, Floor 1',
@@ -30,7 +35,9 @@ const OFFICE_LOCATIONS: OfficeMapLocation[] = [
   },
   {
     title: 'India Office (New Delhi)',
+    hiTitle: 'भारत कार्यालय (नई दिल्ली)',
     badge: 'India Office',
+    hiBadge: 'भारत कार्यालय',
     lines: [
       'LIVENGAGE',
       'RZH 700/A, Raj Nagar Part - 2',
@@ -44,6 +51,7 @@ const OFFICE_LOCATIONS: OfficeMapLocation[] = [
 const emptySubscribe = () => () => {};
 
 export function MapWrapper({}: MapWrapperProps) {
+  const { isHindi } = useI18n();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
   const mounted = React.useSyncExternalStore(
@@ -77,10 +85,10 @@ export function MapWrapper({}: MapWrapperProps) {
                 </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                    {loc.badge}
+                    {isHindi ? loc.hiBadge : loc.badge}
                   </span>
                   <h3 className="text-lg font-bold text-on-surface dark:text-white mt-0.5">
-                    {loc.title}
+                    {isHindi ? loc.hiTitle : loc.title}
                   </h3>
                   <p className="text-sm text-on-surface-variant dark:text-[#94A3B8] mt-1 leading-relaxed">
                     {loc.lines.map((line, i) => (
@@ -98,7 +106,7 @@ export function MapWrapper({}: MapWrapperProps) {
                 rel="noopener noreferrer"
                 className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline px-3 py-1.5 rounded-full bg-primary/10"
               >
-                <span>Open Map</span>
+                <span>{isHindi ? 'मैप खोलें' : 'Open Map'}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>

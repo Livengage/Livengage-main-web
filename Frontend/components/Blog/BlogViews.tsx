@@ -117,7 +117,7 @@ export function BlogIndexView({
                   आधिकारिक <strong>Livengage नॉलेज बेस</strong> में आपका स्वागत है। यहाँ भारत और दक्षिण एशिया के लाइव स्ट्रीमिंग होस्ट्स और एजेंसी लीडर्स के लिए व्यावहारिक गाइड उपलब्ध हैं।
                 </p>
                 <p>
-                  <strong>Chill Chat (Chamet India)</strong>, <strong>Vone App (Poppo Live India)</strong>, <strong>Livestream</strong> और <strong>Niki Live</strong> जैसे प्लेटफॉर्म्स पर नियमित स्ट्रीमिंग, सही कैमरा/लाइटिंग सेटअप और UPI पेआउट की पूरी प्रक्रिया सरल भाषा में समझें।
+                  <strong>Chill Chat (Chamet भारत)</strong>, <strong>Vone App (Poppo Live भारत)</strong>, <strong>Livestream</strong> और <strong>Niki Live</strong> जैसे प्लेटफॉर्म्स पर नियमित स्ट्रीमिंग, सही कैमरा/लाइटिंग सेटअप और UPI पेआउट की पूरी प्रक्रिया सरल भाषा में समझें।
                 </p>
               </>
             ) : (
@@ -376,7 +376,9 @@ export function BlogDetailChromeTop({
         </div>
 
         <h1 className="font-display-lg text-3xl md:text-5xl lg:text-6xl leading-tight text-on-surface dark:text-white mb-8">
-          {blog.title}
+          {isHindi && HI_BLOG_META[blog.slug || '']
+            ? HI_BLOG_META[blog.slug || ''].title
+            : blog.title}
         </h1>
 
         {imageUrl && (

@@ -21,7 +21,7 @@ const HI_PRIVACY_NAV: PrivacyNavItem[] = [
 const HI_PRIVACY_SECTIONS: PrivacySection[] = [
   {
     id: 'collection',
-    title: '1. जानकारी का संग्रह (Information Collection)',
+    title: '1. जानकारी का संग्रह',
     content: (
       <div className="space-y-stack-lg text-on-surface-variant leading-relaxed">
         <p>

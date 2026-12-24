@@ -4,14 +4,16 @@ import Link from 'next/link';
 import { getMediaUrl } from '@/lib/api';
 import { Icon } from '@/components/ui/Icon';
 import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+import { APP_RICH_CONTENT_HI } from '@/data/app-pages-hi';
 import { useI18n } from '@/lib/i18n';
 
 interface Props {
   data?: any;
   isVonePage?: boolean;
+  appSlug?: string;
 }
 
-export function PartnerAppHero({ data, isVonePage = false }: Props) {
+export function PartnerAppHero({ data, isVonePage = false, appSlug }: Props) {
   const { isHindi, dict, t } = useI18n();
   const heroData = data as any;
   if (!heroData) return null;
@@ -32,15 +34,24 @@ export function PartnerAppHero({ data, isVonePage = false }: Props) {
   } = heroData;
 
   const isVone = isVonePage || (titlePart1 || '').toLowerCase().includes('vone');
+  const hiRich = appSlug ? APP_RICH_CONTENT_HI[appSlug] : undefined;
 
   const resolvedBadge = isVone
     ? dict.vone.exclusiveBadge
     : isHindi
-    ? `${heroData.titleHighlight || ''} आधिकारिक एजेंसी प्रोग्राम`.trim()
+    ? hiRich?.indiaNameNote || `${heroData.titleHighlight || ''} आधिकारिक एजेंसी प्रोग्राम`.trim()
     : badgeText;
 
-  const resolvedTitle1 = isVone ? dict.vone.heroTitle : titlePart1;
-  const resolvedDesc = isVone ? dict.vone.heroDesc : description;
+  const resolvedTitle1 = isVone
+    ? dict.vone.heroTitle
+    : isHindi && hiRich
+    ? hiRich.introHeading
+    : titlePart1;
+  const resolvedDesc = isVone
+    ? dict.vone.heroDesc
+    : isHindi && hiRich
+    ? hiRich.metaDescription
+    : description;
 
   const resolvedPrimaryLabel = isVone
     ? t('commonButtons.becomeVoneAgent')
@@ -67,7 +78,7 @@ export function PartnerAppHero({ data, isVonePage = false }: Props) {
 
           <h1 className="font-display-lg text-4xl sm:text-5xl md:text-6xl font-black text-on-background dark:text-white mb-6 leading-[1.08] tracking-tight">
             {resolvedTitle1}
-            {!isVone && titleHighlight ? (
+            {!isVone && !(isHindi && hiRich) && titleHighlight ? (
               <>
                 {' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
