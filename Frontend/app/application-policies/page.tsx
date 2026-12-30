@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
     enTitle: 'Partner Application Policies & Official PDFs – Livengage',
     enDescription:
       'Access verified host and agency policies for Chamet, NIKI Live, Crush Live, Vone App, and Takka, plus Livengage Agent and Host Guidelines.',
-    hiTitle: 'पार्टनर ऐप नीतियां और आधिकारिक PDF गाइड – Livengage',
+    hiTitle: 'Partner App Policies aur Official PDF Guides – Livengage',
     hiDescription:
-      'Chamet, NIKI Live, Crush Live, Vone App और Takka की सत्यापित होस्ट व एजेंसी नीतियां और आधिकारिक PDF डाउनलोड करें।',
+      'Chamet, NIKI Live, Crush Live, Vone App aur Takka ki verified Host aur Agency Policies aur official PDF guides download karein.',
   });
 }
 

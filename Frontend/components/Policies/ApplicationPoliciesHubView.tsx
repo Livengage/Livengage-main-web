@@ -10,6 +10,16 @@ import { useI18n } from '@/lib/i18n';
 import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
 import { PolicyDownloadDropdown } from '@/components/PartnerApps/PolicyDownloadDropdown';
 
+const ROMAN_SOURCE_LABELS: Record<string, string> = {
+  chamet: 'Livengage Official Chamet Host aur Agency Policy Guide',
+  'niki-live': 'Livengage Official NIKI Live Host, Agency aur Coin Seller Policy Guide',
+  vone: 'Vone App ke liye dedicated policy document upload pending hai',
+  'crush-live': 'Livengage Official Crush Live Host aur Agency Policy Guide',
+  takka: 'Official Takka policy document upload pending hai',
+  'poppo-live':
+    'Livengage Poppo Live Host, Agency, Coin Seller aur Star/Rocket Policy Guide (Approval Pending)',
+};
+
 export function ApplicationPoliciesHubView() {
   const { locale } = useI18n();
   const isHi = locale === 'hi';
@@ -22,14 +32,14 @@ export function ApplicationPoliciesHubView() {
         <header className="text-center max-w-3xl mx-auto space-y-4">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary dark:text-[#D2BBFF] text-xs font-extrabold uppercase tracking-wider">
             <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            {isHi ? 'आधिकारिक ऐप नीतियां' : 'Official Application Policies'}
+            {isHi ? 'Official App Policies' : 'Official Application Policies'}
           </span>
           <h1 className="font-display-lg text-3xl sm:text-5xl font-black text-on-surface dark:text-white leading-tight">
-            {isHi ? 'पार्टनर ऐप नीति और नियम केंद्र' : 'Partner Application Policy Hub'}
+            {isHi ? 'Partner App Policy aur Rules Hub' : 'Partner Application Policy Hub'}
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
             {isHi
-              ? 'हमारे पाँच प्रमुख पार्टनर ऐप्स के लिए सत्यापित होस्ट नियम, एजेंसी कमीशन स्लैब, विथड्रॉल प्रक्रिया और आधिकारिक PDF दस्तावेज़ पढ़ें।'
+              ? 'Hamare 5 major partner apps ke liye verified host rules, agency commission slabs, withdrawal process aur official PDF documents yahan padhein.'
               : 'Review verified host rules, agency commission slabs, withdrawal mechanics, and official downloadable PDFs across our five core partner applications.'}
           </p>
         </header>
@@ -81,10 +91,10 @@ export function ApplicationPoliciesHubView() {
                           )}
                           {isVerified
                             ? isHi
-                              ? 'सत्यापित नीति उपलब्ध'
+                              ? 'Verified Policy Available'
                               : 'Verified Policy Live'
                             : isHi
-                              ? 'दस्तावेज़ पुष्टि लंबित'
+                              ? 'Policy Document Pending'
                               : 'Policy Document Pending'}
                         </span>
                       </div>
@@ -94,13 +104,14 @@ export function ApplicationPoliciesHubView() {
                       app={app}
                       source="application_policies_hub"
                       variant="surface"
+                      romanHindi
                       onOpenAppDownload={(targetApp) => setDownloadApp(targetApp)}
                       onOpenChange={(isOpen) => setOpenDropdownId(isOpen ? app.id : null)}
                     />
                   </div>
 
                   <p className="text-sm text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
-                    {isHi ? app.policy.sourceLabel.hi : app.policy.sourceLabel.en}
+                    {isHi ? ROMAN_SOURCE_LABELS[app.id] || app.policy.sourceLabel.en : app.policy.sourceLabel.en}
                   </p>
                 </div>
 
@@ -110,7 +121,7 @@ export function ApplicationPoliciesHubView() {
                     className="flex-1 min-h-[42px] px-4 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
                   >
                     <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{isHi ? 'नीति देखें' : 'View Policy'}</span>
+                    <span>{isHi ? 'Policy Dekhein' : 'View Policy'}</span>
                   </Link>
 
                   {app.policy.pdfUrl && (
@@ -139,16 +150,16 @@ export function ApplicationPoliciesHubView() {
         {/* Livengage Governance & Guidelines Links */}
         <section className="rounded-3xl bg-surface-container dark:bg-white/5 border border-outline-variant/30 dark:border-white/10 p-6 sm:p-8 space-y-4">
           <h2 className="font-headline-lg text-xl sm:text-2xl font-extrabold text-on-surface dark:text-white">
-            {isHi ? 'Livengage कानूनी और अनुपालन दिशानिर्देश' : 'Livengage Legal & Compliance Guidelines'}
+            {isHi ? 'Livengage Legal aur Compliance Guidelines' : 'Livengage Legal & Compliance Guidelines'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-bold">
             {[
-              { href: '/agent-guidelines', en: 'Agent Guidelines', hi: 'एजेंट दिशानिर्देश' },
-              { href: '/host-guidelines', en: 'Host Guidelines', hi: 'होस्ट दिशानिर्देश' },
-              { href: '/disclaimer', en: 'Disclaimer & Zero-Fee Notice', hi: 'अस्वीकरण और शून्य-शुल्क नीति' },
-              { href: '/cookie-policy', en: 'Cookie Policy', hi: 'कुकी नीति' },
-              { href: '/privacy-policy', en: 'Privacy Policy', hi: 'गोपनीयता नीति' },
-              { href: '/terms-and-conditions', en: 'Terms & Conditions', hi: 'नियम एवं शर्तें' },
+              { href: '/agent-guidelines', en: 'Agent Guidelines', hi: 'Agent Guidelines' },
+              { href: '/host-guidelines', en: 'Host Guidelines', hi: 'Host Guidelines' },
+              { href: '/disclaimer', en: 'Disclaimer & Zero-Fee Notice', hi: 'Disclaimer aur Zero-Fee Notice' },
+              { href: '/cookie-policy', en: 'Cookie Policy', hi: 'Cookie Policy' },
+              { href: '/privacy-policy', en: 'Privacy Policy', hi: 'Privacy Policy' },
+              { href: '/terms-and-conditions', en: 'Terms & Conditions', hi: 'Terms & Conditions' },
             ].map((item) => (
               <Link
                 key={item.href}

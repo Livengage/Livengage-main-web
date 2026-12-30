@@ -82,7 +82,22 @@ interface PolicyDownloadDropdownProps {
   onOpenAppDownload: (app: PartnerAppConfig) => void;
   onOpenChange?: (open: boolean) => void;
   variant?: 'overlay' | 'surface';
+  romanHindi?: boolean;
 }
+
+const APP_POLICY_MENU_ROMAN: Record<string, string> = {
+  'Host Policy': 'Host Policy',
+  'Agency Policy': 'Agency Policy',
+  'Withdrawals & MetWallet': 'Withdrawals aur MetWallet',
+  'Live Standards & Rules': 'Live Standards aur Rules',
+  'Full Policy PDF': 'Full Policy PDF',
+  'Coin Seller Policy': 'Coin Seller Policy',
+  'Vone Policy Status': 'Vone Policy Status',
+  'Agent Guidelines': 'Agent Guidelines',
+  'Rankings & Withdrawals': 'Rankings aur Withdrawals',
+  'Takka Policy Status': 'Takka Policy Status',
+  'Host Guidelines': 'Host Guidelines',
+};
 
 export function PolicyDownloadDropdown({
   app,
@@ -90,6 +105,7 @@ export function PolicyDownloadDropdown({
   onOpenAppDownload,
   onOpenChange,
   variant = 'surface',
+  romanHindi = false,
 }: PolicyDownloadDropdownProps) {
   const { locale } = useI18n();
   const isHi = locale === 'hi';
@@ -145,10 +161,12 @@ export function PolicyDownloadDropdown({
         aria-controls={panelId}
         aria-label={
           isHi
-            ? `${app.name} नीति और डाउनलोड विकल्प`
+            ? romanHindi
+              ? `${app.name} policy aur download options`
+              : `${app.name} नीति और डाउनलोड विकल्प`
             : `${app.name} policy and download options`
         }
-        title={isHi ? 'नीतियाँ व डाउनलोड' : 'Policies & Download'}
+        title={isHi ? (romanHindi ? 'Policies aur Download' : 'नीतियाँ व डाउनलोड') : 'Policies & Download'}
         className={`inline-flex items-center justify-center transition-all cursor-pointer active:scale-95 ${triggerClasses} ${
           open ? 'ring-2 ring-primary' : ''
         }`}
@@ -163,7 +181,11 @@ export function PolicyDownloadDropdown({
           className="absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#1b0b2e] border border-[#e5dfd3] dark:border-white/15 shadow-2xl overflow-hidden z-50 divide-y divide-[#ece7dc] dark:divide-white/10 text-left"
         >
           {items.map((item) => {
-            const label = isHi ? item.labelHi : item.labelEn;
+            const label = isHi
+              ? romanHindi
+                ? APP_POLICY_MENU_ROMAN[item.labelEn] || item.labelEn
+                : item.labelHi
+              : item.labelEn;
             if (item.isPdf) {
               return (
                 <a
@@ -212,7 +234,11 @@ export function PolicyDownloadDropdown({
             className="w-full flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-bold text-primary dark:text-[#D2BBFF] bg-primary/[0.04] dark:bg-primary/15 hover:bg-primary/10 dark:hover:bg-primary/25 transition-colors cursor-pointer text-left"
           >
             <span className="leading-snug">
-              {isHi ? 'ऐप डाउनलोड (Android / iOS)' : 'Download App (Android / iOS)'}
+              {isHi
+                ? romanHindi
+                  ? 'App Download (Android / iOS)'
+                  : 'ऐप डाउनलोड (Android / iOS)'
+                : 'Download App (Android / iOS)'}
             </span>
             <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
