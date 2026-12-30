@@ -28,6 +28,8 @@ import { APP_RICH_CONTENT_HI } from '@/data/app-pages-hi';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 import { VONE_LINKS } from '@/constants/site-stats';
 import { AgentApplicationForm } from '@/components/AgentForm';
+import { BrandedPartnerAppPage } from '@/components/PartnerAppDetail/BrandedPartnerAppPage';
+import { PARTNER_APPS_CONFIG } from '@/lib/partner-apps-config';
 import { resolveAppOption } from '@/lib/apps';
 import { getServerLocale } from '@/lib/i18n-server';
 
@@ -234,6 +236,59 @@ export default async function PartnerAppPage({
             }),
       }
     : null;
+
+  const isBrandedRedesign =
+    slug === 'chill-chat-agency' ||
+    slug === 'niki-live-agency' ||
+    slug === 'vone-app-agency';
+
+  if (isBrandedRedesign) {
+    const brandedApp =
+      slug === 'chill-chat-agency'
+        ? PARTNER_APPS_CONFIG.chamet
+        : slug === 'niki-live-agency'
+          ? PARTNER_APPS_CONFIG['niki-live']
+          : PARTNER_APPS_CONFIG.vone;
+
+    return (
+      <>
+        <BreadcrumbJsonLd items={breadcrumbs} />
+        <SoftwareApplicationJsonLd
+          name={brandedApp.name}
+          alternateName={alternateName}
+          description={brandedApp.seo.description.en}
+          url={canonicalUrl}
+          operatingSystem="Android, iOS"
+        />
+        <HowToJsonLd
+          name={`How to Start a ${brandedApp.name} Agency`}
+          description={brandedApp.seo.description.en}
+          steps={brandedApp.content.agentSteps.map((s, i) => ({
+            name: `Step ${i + 1}`,
+            text: s.en,
+          }))}
+        />
+        {brandedApp.videoUrl && (
+          <VideoObjectJsonLd
+            name={`${brandedApp.name} Live Streaming Agency Overview`}
+            description={brandedApp.seo.description.en}
+            thumbnailUrl={`https://www.livengage.com${brandedApp.cardImage}`}
+            contentUrl={brandedApp.videoUrl}
+          />
+        )}
+        <FaqJsonLd
+          faqs={brandedApp.content.faqs.map((f) => ({
+            question: f.question.en,
+            answer: f.answer.en,
+          }))}
+        />
+        <BrandedPartnerAppPage
+          app={brandedApp}
+          isIndiaChillChat={slug === 'chill-chat-agency'}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="overflow-x-hidden bg-background dark:bg-[#0B0114] min-h-screen">

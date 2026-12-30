@@ -13,10 +13,9 @@ export const TALENT_HERO: TalentHeroContent = {
     'Launch your live streaming agency with Livengage. Recruit and train creators, place them on top partner apps, and earn tiered commissions with a dedicated Livengage manager.',
   primaryButtonText: 'Join as an Agent',
   secondaryButtonText: 'Explore Agent Ecosystem',
-  imageUrl:
-    'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop',
+  imageUrl: '/images/site/talent-hero.webp',
   imageAlt:
-    'A charismatic streamer engaging with their audience in a studio with soft ambient lighting.',
+    'Live streaming broadcast studio setup with mirrorless camera, studio microphone, and live video monitor.',
   retentionRate: '100% Free',
 };
 
@@ -54,8 +53,7 @@ export const VALUE_PROPOSITION: ValuePropositionContent = {
   heading: 'Who We Are Looking For',
   description:
     "We are looking for engaging communicators, performers, artists, and driven individuals motivated to turn their passion into a consistent income stream.",
-  brandDealsImageUrl:
-    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop',
+  brandDealsImageUrl: '/images/site/ecosystem-dashboard.webp',
   brandDealsImageAlt:
     'A professional data analytics dashboard showing explosive audience growth and revenue metrics.',
 };

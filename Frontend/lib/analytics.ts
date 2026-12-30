@@ -2,15 +2,12 @@
 
 /**
  * GA4, GTM, and Meta Pixel conversion event tracking.
- * Preserves existing event names:
- * - agent_form_submit
- * - host_form_submit
- * - registration_submit
- * - whatsapp_click
- * - form_start
- * - cta_click
- * - app_click
- * - invite_link_click
+ * Preserves existing event names and adds deduplicated events for:
+ * - agent_registration_click
+ * - host_registration_click
+ * - app_download_click
+ * - policy_page_view
+ * - policy_pdf_download
  */
 
 export type TrackedApp =
@@ -20,6 +17,9 @@ export type TrackedApp =
   | 'chamet'
   | 'niki'
   | 'bigo'
+  | 'crush_live'
+  | 'takka'
+  | 'poppo_live'
   | 'other'
   | 'general';
 
@@ -28,7 +28,10 @@ const recentEvents = new Map<string, number>();
 export function normalizeAppParameter(app?: string): TrackedApp {
   if (!app) return 'general';
   const lower = app.toLowerCase();
-  if (lower.includes('vone') || lower.includes('poppo')) return 'vone';
+  if (lower.includes('crush')) return 'crush_live';
+  if (lower.includes('takka') || lower === 'taka') return 'takka';
+  if (lower.includes('poppo')) return 'poppo_live';
+  if (lower.includes('vone')) return 'vone';
   if (lower.includes('chill')) return 'chill_chat';
   if (lower.includes('livestream')) return 'livestream';
   if (lower.includes('chamet')) return 'chamet';
@@ -40,11 +43,11 @@ export function normalizeAppParameter(app?: string): TrackedApp {
 export function trackEvent(eventName: string, params: Record<string, unknown> = {}) {
   if (typeof window === 'undefined') return;
 
-  // Prevent duplicate event firing within 500ms for the same event + payload target
-  const dedupeKey = `${eventName}:${String(params.app || 'general')}:${String(params.source || params.label || '')}`;
+  // Prevent duplicate event firing within 600ms for the same event + payload target
+  const dedupeKey = `${eventName}:${String(params.app || 'general')}:${String(params.source || params.platform || params.label || '')}`;
   const now = Date.now();
   const lastFired = recentEvents.get(dedupeKey) || 0;
-  if (now - lastFired < 500) return;
+  if (now - lastFired < 600) return;
   recentEvents.set(dedupeKey, now);
 
   try {
@@ -71,7 +74,9 @@ export function trackEvent(eventName: string, params: Record<string, unknown> = 
       if (
         eventName === 'host_form_submit' ||
         eventName === 'agent_form_submit' ||
-        eventName === 'registration_submit'
+        eventName === 'registration_submit' ||
+        eventName === 'agent_registration_click' ||
+        eventName === 'host_registration_click'
       ) {
         win.fbq('track', 'Lead', { content_name: eventName, app: params.app || 'general' });
       } else if (eventName === 'whatsapp_click') {
@@ -129,6 +134,63 @@ export function trackAppClick(data: {
   });
 }
 
+export function trackRegistrationClick(data: {
+  app: string;
+  role: 'agent' | 'host';
+  destination: string;
+  source?: string;
+}) {
+  const appParam = normalizeAppParameter(data.app);
+  const eventName =
+    data.role === 'agent' ? 'agent_registration_click' : 'host_registration_click';
+  trackEvent(eventName, {
+    app: appParam,
+    app_name: data.app,
+    role: data.role,
+    destination: data.destination,
+    source: data.source || 'partner_app',
+    category: 'Partner Registration',
+  });
+}
+
+export function trackAppDownloadClick(data: {
+  app: string;
+  platform: 'android' | 'android_india' | 'ios' | 'official_web' | 'apk' | 'modal_open';
+  destination?: string;
+  source?: string;
+}) {
+  const appParam = normalizeAppParameter(data.app);
+  trackEvent('app_download_click', {
+    app: appParam,
+    app_name: data.app,
+    platform: data.platform,
+    destination: data.destination || '',
+    source: data.source || 'download_modal',
+    category: 'App Downloads',
+  });
+}
+
+export function trackPolicyPageView(data: { app: string; policyStatus?: string }) {
+  const appParam = normalizeAppParameter(data.app);
+  trackEvent('policy_page_view', {
+    app: appParam,
+    app_name: data.app,
+    policy_status: data.policyStatus || 'verified',
+    category: 'Policy Engagement',
+  });
+}
+
+export function trackPolicyPdfDownload(data: { app: string; pdfUrl: string; source?: string }) {
+  const appParam = normalizeAppParameter(data.app);
+  trackEvent('policy_pdf_download', {
+    app: appParam,
+    app_name: data.app,
+    pdf_url: data.pdfUrl,
+    source: data.source || 'policy_page',
+    category: 'Policy Engagement',
+  });
+}
+
 export function trackHostFormSubmit(data?: Record<string, unknown>) {
   const appParam = normalizeAppParameter(
     (data?.app as string) || (data?.targetApp as string) || (data?.platform as string)
@@ -175,7 +237,10 @@ export function trackWhatsAppClick(appOrSource?: string, explicitSource?: string
     explicitSource ||
     (isSourceOnly
       ? appOrSource
-      : appOrSource && !['chill_chat', 'vone', 'livestream', 'chamet', 'niki', 'bigo'].includes(appParam)
+      : appOrSource &&
+          !['chill_chat', 'vone', 'livestream', 'chamet', 'niki', 'bigo', 'crush_live', 'takka'].includes(
+            appParam
+          )
         ? appOrSource
         : 'floating_button');
   trackEvent('whatsapp_click', {

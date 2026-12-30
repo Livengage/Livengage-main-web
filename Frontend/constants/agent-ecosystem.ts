@@ -12,8 +12,7 @@ export const ECOSYSTEM_HERO_DATA: EcosystemHeroContent = {
     'Recruit hosts, guide them, and earn every month. Earn tiered commission on your team hosts’ earnings — settled weekly via UPI or Bank with zero joining fees.',
   primaryButtonText: 'Apply Now',
   secondaryButtonText: 'View Agent Benefits',
-  imageUrl:
-    'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop',
+  imageUrl: '/images/site/ecosystem-hero.webp',
   imageAlt:
     'Livengage live streaming sub-agency management dashboard and growth overview.',
 };
@@ -26,7 +25,7 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
     subtitle: 'Weekly Settlements',
     features: [
       'Earn commission overrides on your team hosts’ earnings — paid weekly via UPI or Bank.',
-      'The more active hosts you manage, the higher your commission tier (10%–20%).',
+      'Higher verified team revenue unlocks higher platform commission slabs (ranging from 4% up to 24% depending on partner app policy).',
       'Zero hidden fees — nothing is deducted from host earnings.',
     ],
   },

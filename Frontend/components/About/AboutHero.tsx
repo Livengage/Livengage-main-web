@@ -30,7 +30,7 @@ export function AboutHero({ data }: AboutHeroProps) {
     secondaryCtaHref,
   } = data;
 
-  const imageUrl = getMediaUrl(bgImage?.url || bgImage?.data?.attributes?.url) || 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80';
+  const imageUrl = getMediaUrl(bgImage?.url || bgImage?.data?.attributes?.url) || '/images/site/about-hero.webp';
 
   return (
     <section className="relative min-h-[716px] flex items-center pt-32 pb-[80px] overflow-hidden bg-surface-container-low dark:bg-transparent mesh-gradient dark:bg-none transform-gpu">

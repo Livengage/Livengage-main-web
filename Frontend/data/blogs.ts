@@ -13,8 +13,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-08-17T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1200&auto=format&fit=crop",
-      "alternativeText": "Live streaming smartphone camera setup with lighting and microphone"
+      "url": "/images/blogs/camera-setup.webp",
+      "alternativeText": "Live streaming studio camera, broadcast microphone, and live video monitor setup"
     },
     "faqs": [
       {
@@ -56,13 +56,13 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-08-18T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop",
-      "alternativeText": "Live streaming agency leadership dashboard and team management review"
+      "url": "/images/blogs/agency-team.webp",
+      "alternativeText": "Live streaming agency managers reviewing host onboarding and performance metrics on a laptop"
     },
     "faqs": [
       {
         "question": "What is a live streaming agency and how does it make money?",
-        "answer": "A live streaming agency recruits, trains, and manages broadcasters on platforms like Chill Chat (Chamet) and Vone App (Poppo Live). The agency earns recurring override commissions (typically 5% to 20%) paid directly by the platform based on the talent's total monthly gifting revenue."
+        "answer": "A live streaming agency recruits, trains, and manages broadcasters on platforms like Chamet (Chill Chat), NIKI Live, Vone App, Crush Live, and Takka. The agency earns tiered platform-funded override commissions (for example, 5% to 24% on Chamet or 4% to 20% on NIKI Live and Crush Live) based on verified team revenue."
       },
       {
         "question": "Do agents take a percentage from the host's earnings?",
@@ -78,14 +78,14 @@ export const DEFAULT_BLOGS: BlogPost[] = [
       },
       {
         "question": "How many hosts do I need to start earning good agency revenue?",
-        "answer": "Most agencies start seeing substantial recurring profit with 10 to 25 active hosts. For example, a team of 50 active hosts generating standard diamond quotas can yield over \u20b92,00,000 to \u20b95,00,000 in monthly override commissions."
+        "answer": "Most agencies begin seeing steady commissions once they mentor 10 to 25 consistent active hosts. Actual agency earnings vary strictly with verified team revenue and platform commission slabs \u2014 no fixed monthly income is guaranteed."
       },
       {
         "question": "What support does Livengage provide to new sub-agents?",
         "answer": "Livengage provides direct master contracts, recruitment templates, dashboard onboarding, automated accounting tools, and dedicated 24/7 account manager support."
       }
     ],
-    "content": "The global live streaming economy has transformed from individual hobby broadcasting into a multi-billion dollar digital talent industry. Today, professional master agencies and sub-agencies earn substantial, recurring monthly revenue by scouting, training, and guiding teams of talented creators.\n\nIf you are looking to build a digital business with recurring cash flow and zero inventory costs, starting a sub-agency with Livengage offers direct master platform agreements, transparent tracking dashboards, and comprehensive operational support.\n\nIn this practical handbook, we break down exactly how to launch, structure, and scale your live streaming agency from scratch.\n\n---\n\n## 01. Introduction: The Live Streaming Agency Business Opportunity\n\nLive streaming is growing exponentially across India, Southeast Asia, and the Middle East. Millions of daily active users spend virtual coins on gifts, party room entertainment, and private video calls.\n\nHowever, top apps like [Chill Chat (Chamet)](/chill-chat-agency) and [Vone App (Poppo Live)](/vone-app-agency) cannot manage hundreds of thousands of individual creators directly. Instead, they rely on verified agencies to recruit, verify, and coach talent. In exchange, the platforms reward agency owners with generous recurring commission overrides.\n\n### What a Successful Agency Actually Does:\n- **Talent Discovery:** Identify individuals who are naturally charismatic, conversational, and motivated to maintain a regular broadcast schedule.\n- **Structured Onboarding:** Guide new recruits through profile setup, KYC identity verification, and initial stream framing.\n- **Day-to-Day Mentorship:** Provide ongoing encouragement, answer technical questions, and help creators overcome initial on-camera hesitation.\n- **Performance Optimization:** Analyze stream metrics, advise on peak broadcast hours, and organize PK battles to accelerate gifting.\n\n---\n\n## 02. Your Core Responsibilities as an Agency Leader\n\nOperating an agency is fundamentally a people-first leadership business. Your earnings scale in direct proportion to how successful, motivated, and well-supported your hosts are.\n\n- **Active Communication:** Set up a dedicated WhatsApp or Telegram support group for your agency roster. Share daily tips, celebrate top-earning milestones, and resolve issues promptly.\n- **Policy Compliance:** Ensure all hosts strictly follow platform community guidelines regarding age verification, respectful interactions, and anti-fraud rules. A compliant agency protects its master platform contract.\n- **Goal Setting:** Work with each streamer to establish realistic weekly targets (such as completing 2 hours of daily streaming or reaching specific bean thresholds).\n\n---\n\n## 03. Proven Talent Recruitment Channels for Live Streaming Agencies\n\nRecruiting consistent, engaged creators is the primary engine of agency growth. Here are the highest-converting recruitment channels used by top agencies:\n\n- **Social Media Talent Scouting:** Reach out directly to aspiring creators on Instagram Reels and YouTube Shorts who already demonstrate strong on-camera presence.\n- **College & Performing Arts Communities:** Partner with students in drama, music, modeling, and communications who want high-paying, flexible evening work that fits around their class schedules.\n- **Host Referral Loops:** Offer existing hosts a referral cash bonus (e.g. \u20b92,000 to \u20b95,000) when they introduce a friend who completes their first month of verified broadcasts.\n- **Transparent Marketing:** Be completely honest about the work required. Emphasize that live streaming is a legitimate performance and conversation career, not a get-rich-quick scheme.\n\n---\n\n## 04. Coach, Support & Retain Talent Long-Term\n\nRecruiting a host is only the first step; retaining them is where true agency equity is built.\n\n- **The Critical First 7 Days:** Over 60% of new hosts quit in their first week if they do not receive immediate guidance. Host a 15-minute onboarding call on Day 1, review their camera framing (see our [Live Streaming Camera Setup Guide](/blog/live-streaming-camera-setup-tips)), and be present in their chat during their debut broadcast.\n- **PK Battle Coordination:** Match your hosts against friendly creators from partner agencies. PK battles create thrilling competitive energy that multiplies audience diamond contributions.\n- **Mental Wellness & Burnout Prevention:** Encourage balanced broadcast schedules. Streamers who broadcast 3 to 4 focused hours per day consistently outperform those who attempt exhausting 10-hour marathons.\n\n---\n\n## 05. Understand the Agency Earning Structure and Commission Tiers\n\nAs an official partner agent with Livengage, you earn an override percentage on the gross platform revenue generated by all creators registered under your agency code.\n\n### Commission Model Overview:\n- **Tier 1 (5\u201315 Active Hosts):** 8% to 10% override on host diamond revenue. At this tier, an agency typically generates \u20b940,000 to \u20b91,00,000 per month.\n- **Tier 2 (20\u201350 Active Hosts):** 10% to 14% override with performance bonuses. Revenue reaches \u20b91,50,000 to \u20b94,00,000 per month.\n- **Tier 3 (100+ Active Streamers):** 15% to 20% master override plus dedicated platform account representation. Monthly revenues exceed \u20b98,00,000+.\n\n> **Important Policy Note:** Agency overrides are paid entirely by the platform as a bonus. They are never deducted from host earnings. Hosts receive 100% of their earned beans and diamonds.\n\n---\n\n## 06. The Practical Operational Skills You Really Need\n\nYou do not need a computer science degree or a commercial office lease to build a profitable agency. The core operational tools are already on your phone:\n\n1. **Dashboard Tracking:** Log in daily to the official agency portal to track active broadcast hours, daily bean counts, and upcoming withdrawal balances.\n2. **Payment Reconciliations:** Monitor that your hosts have registered correct Indian bank accounts (IFSC) or UPI IDs so settlements arrive smoothly without bank rejections.\n3. **App Diversification:** Match creators to platforms that fit their personality. Direct party room entertainers to [Vone App (Poppo Live)](/vone-app-agency) and 1-on-1 conversational talent to [Chill Chat (Chamet)](/chill-chat-agency).\n\nReady to build your digital agency enterprise? [Register as an Agent Partner with Livengage](/become-an-agent) today or review our [Agent Ecosystem Details](/agent-ecosystem). If you know talent ready to broadcast, direct them to [Apply as a Host](/become-a-host)."
+    "content": "The global live streaming economy has transformed from individual hobby broadcasting into a multi-billion dollar digital talent industry. Today, professional master agencies and sub-agencies earn substantial, recurring monthly revenue by scouting, training, and guiding teams of talented creators.\n\nIf you are looking to build a digital business with recurring cash flow and zero inventory costs, starting a sub-agency with Livengage offers direct master platform agreements, transparent tracking dashboards, and comprehensive operational support.\n\nIn this practical handbook, we break down exactly how to launch, structure, and scale your live streaming agency from scratch.\n\n---\n\n## 01. Introduction: The Live Streaming Agency Business Opportunity\n\nLive streaming is growing exponentially across India, Southeast Asia, and the Middle East. Millions of daily active users spend virtual coins on gifts, party room entertainment, and private video calls.\n\nHowever, top apps like [Chill Chat (Chamet)](/chill-chat-agency) and [Vone App (Poppo Live)](/vone-app-agency) cannot manage hundreds of thousands of individual creators directly. Instead, they rely on verified agencies to recruit, verify, and coach talent. In exchange, the platforms reward agency owners with generous recurring commission overrides.\n\n### What a Successful Agency Actually Does:\n- **Talent Discovery:** Identify individuals who are naturally charismatic, conversational, and motivated to maintain a regular broadcast schedule.\n- **Structured Onboarding:** Guide new recruits through profile setup, KYC identity verification, and initial stream framing.\n- **Day-to-Day Mentorship:** Provide ongoing encouragement, answer technical questions, and help creators overcome initial on-camera hesitation.\n- **Performance Optimization:** Analyze stream metrics, advise on peak broadcast hours, and organize PK battles to accelerate gifting.\n\n---\n\n## 02. Your Core Responsibilities as an Agency Leader\n\nOperating an agency is fundamentally a people-first leadership business. Your earnings scale in direct proportion to how successful, motivated, and well-supported your hosts are.\n\n- **Active Communication:** Set up a dedicated WhatsApp or Telegram support group for your agency roster. Share daily tips, celebrate top-earning milestones, and resolve issues promptly.\n- **Policy Compliance:** Ensure all hosts strictly follow platform community guidelines regarding age verification, respectful interactions, and anti-fraud rules. A compliant agency protects its master platform contract.\n- **Goal Setting:** Work with each streamer to establish realistic weekly targets (such as completing 2 hours of daily streaming or reaching specific bean thresholds).\n\n---\n\n## 03. Proven Talent Recruitment Channels for Live Streaming Agencies\n\nRecruiting consistent, engaged creators is the primary engine of agency growth. Here are the highest-converting recruitment channels used by top agencies:\n\n- **Social Media Talent Scouting:** Reach out directly to aspiring creators on Instagram Reels and YouTube Shorts who already demonstrate strong on-camera presence.\n- **College & Performing Arts Communities:** Partner with students in drama, music, modeling, and communications who want high-paying, flexible evening work that fits around their class schedules.\n- **Host Referral Loops:** Encourage existing active hosts to introduce reliable creator friends who complete verified onboarding and consistent streaming schedules.\n- **Transparent Marketing:** Be completely honest about the work required. Emphasize that live streaming is a legitimate performance and conversation career, not a get-rich-quick scheme.\n\n---\n\n## 04. Coach, Support & Retain Talent Long-Term\n\nRecruiting a host is only the first step; retaining them is where true agency equity is built.\n\n- **The Critical First 7 Days:** Over 60% of new hosts quit in their first week if they do not receive immediate guidance. Host a 15-minute onboarding call on Day 1, review their camera framing (see our [Live Streaming Camera Setup Guide](/blog/live-streaming-camera-setup-tips)), and be present in their chat during their debut broadcast.\n- **PK Battle Coordination:** Match your hosts against friendly creators from partner agencies. PK battles create thrilling competitive energy that multiplies audience diamond contributions.\n- **Mental Wellness & Burnout Prevention:** Encourage balanced broadcast schedules. Streamers who broadcast 3 to 4 focused hours per day consistently outperform those who attempt exhausting 10-hour marathons.\n\n---\n\n## 05. Understand the Agency Earning Structure and Commission Tiers\n\nAs an official partner agent with Livengage, you earn an override percentage on the gross platform revenue generated by all creators registered under your agency code.\n\n### Commission Model Overview:\n- **Entry Agency Slabs (4%\u20138%):** New sub-agencies building their initial roster of active, verified hosts start at each platform's entry commission tier (such as 5% on Chamet from $500\u2013$1,500 rolling 30-day revenue, or 4% entry tiers on NIKI Live and Crush Live).\n- **Growth Agency Slabs (10%\u201316%):** Agencies mentoring larger active rosters unlock higher platform percentage slabs as verified 7-day or 30-day team revenue grows.\n- **High-Volume Agency Slabs (18%\u201324%):** Established agencies managing large multi-region teams and sub-agents can qualify for top published platform slabs (up to 20% on NIKI Live & Crush Live, and up to 24% on Chamet).\n\n> **Important Policy & Income Note:** Agency overrides are paid directly by the platform as a partner bonus and are never deducted from host earnings. Actual earnings depend strictly on verified team revenue and current platform rules; no fixed monthly income is guaranteed.\n\n---\n\n## 06. The Practical Operational Skills You Really Need\n\nYou do not need a computer science degree or a commercial office lease to build a profitable agency. The core operational tools are already on your phone:\n\n1. **Dashboard Tracking:** Log in daily to the official agency portal to track active broadcast hours, daily bean counts, and upcoming withdrawal balances.\n2. **Payment Reconciliations:** Monitor that your hosts have registered correct Indian bank accounts (IFSC) or UPI IDs so settlements arrive smoothly without bank rejections.\n3. **App Diversification:** Match creators to platforms that fit their personality. Direct party room entertainers to [Vone App (Poppo Live)](/vone-app-agency) and 1-on-1 conversational talent to [Chill Chat (Chamet)](/chill-chat-agency).\n\nReady to build your digital agency enterprise? [Register as an Agent Partner with Livengage](/become-an-agent) today or review our [Agent Ecosystem Details](/agent-ecosystem). If you know talent ready to broadcast, direct them to [Apply as a Host](/become-a-host)."
   },
   {
     "id": 3,
@@ -99,8 +99,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-08-19T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/chill-chat-agency.png",
-      "alternativeText": "Chill Chat Chamet live streaming host guide and Bean payout overview"
+      "url": "/images/blogs/chill-chat-earn.webp",
+      "alternativeText": "Chill Chat (Chamet) live video creator broadcasting with ring light and smartphone"
     },
     "faqs": [
       {
@@ -142,8 +142,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-08-20T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop",
-      "alternativeText": "Indian creator going live on mobile streaming app with smartphone and ring light"
+      "url": "/images/blogs/beginner-streaming.webp",
+      "alternativeText": "Content creator adjusting smartphone on a ring light tripod before going live"
     },
     "faqs": [
       {
@@ -185,8 +185,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-12-02T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/chill-chat-agency.png",
-      "alternativeText": "Chill Chat (Chamet) app overview showing uses, safety features, and host monetization"
+      "url": "/images/blogs/chill-chat-overview.webp",
+      "alternativeText": "Glowing studio ring light and camera framing setup for Chill Chat (Chamet) hosts"
     },
     "faqs": [
       {
@@ -224,8 +224,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-12-03T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/vone-app-agency.png",
-      "alternativeText": "Honest host review explaining whether Vone App (Poppo Live) is real or fake in India"
+      "url": "/images/blogs/vone-review.webp",
+      "alternativeText": "Vone App live video streaming and interactive party room overview"
     },
     "faqs": [
       {
@@ -263,8 +263,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-12-08T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/chill-chat-agency.png",
-      "alternativeText": "Chamet new name in India is Chill Chat host transition guide"
+      "url": "/images/blogs/chamet-chill-chat-guide.webp",
+      "alternativeText": "Multi-participant live video chat session illustrating Chamet and Chill Chat global rooms"
     },
     "faqs": [
       {
@@ -298,8 +298,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-12-10T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/chamet-agency.png",
-      "alternativeText": "Chamet agency salary and commission tier structure explained for international sub-agents"
+      "url": "/images/blogs/chamet-commission.webp",
+      "alternativeText": "Laptop analytics screen illustrating Chamet rolling 30-day agency commission tiers"
     },
     "faqs": [
       {
@@ -319,7 +319,7 @@ export const DEFAULT_BLOGS: BlogPost[] = [
         "answer": "Verified agency commissions settle weekly into your linked agency wallet and can be withdrawn via Payoneer, Epay, bank transfer, or supported regional payout rails."
       }
     ],
-    "content": "Many aspiring digital recruiters search for **\"Chamet agency salary\"** and **\"Chamet agency commission\"** hoping to understand how sub-agencies generate recurring income. Understanding the exact platform mechanics prevents costly misconceptions before you build your roster.\n\n---\n\n## Does a Chamet Agency Earn a Fixed Salary?\n\nChamet does not pay a guaranteed flat monthly salary regardless of team output. Instead, agency earnings are calculated as a **commission override percentage** on the total verified revenue produced by every active host bound under your agency ID.\n\nImportantly, **agency commissions are never deducted from hosts**. Hosts retain 100% of their earned Beans; the platform pays your agency percentage separately as an operational reward for recruiting, training, and supporting active broadcasters.\n\n---\n\n## How Chamet Agency Commission Tiers Work\n\nChamet evaluates agency performance on a **rolling 30-day team revenue window**:\n\n- **Starter Agency Tier:** New sub-agencies onboarding their first 5 to 15 active hosts begin at the entry commission slab (typically 5%–10% depending on current platform schedule).\n- **Growth Agency Tier:** Agencies mentoring 20 to 50 consistent broadcasters unlock higher percentage slabs (typically 10%–15%+) as rolling 30-day volume climbs.\n- **Master / Sub-Agent Override Bonus:** When you recruit sub-agents under your agency, you earn the **percentage spread** between your higher tier rate and your sub-agent's tier rate on their team's verified output.\n\n*Note: Exact dollar thresholds for each slab are governed directly by platform policy and displayed transparently inside your live agency dashboard.*\n\n---\n\n## How to Maximize Agency Retention (and Commission Stability)\n\n1. **Focus on Week-1 Coaching:** Helping new hosts pass face KYC and optimize lighting prevents early drop-off.\n2. **Diversify Time Zones:** International sub-agents on [International Chamet Agency](/chamet-agency) who recruit across Philippines, Middle East, and European time zones see steadier daily volume.\n3. **Keep Operations 100% Free:** Never charge hosts to join your roster.\n\n> **Income Disclaimer:** Agency commission depends entirely on your team's active verified Bean revenue and prevailing platform tier schedules. Livengage guarantees zero upfront fees, not fixed agency payouts.\n\nWant to launch your own sub-agency with free training and dashboard setup? Visit [International Chamet Agency](/chamet-agency), explore our [Agent Ecosystem](/agent-ecosystem), or [Register as an Agent](/become-an-agent)."
+    "content": "Many aspiring digital recruiters search for **\"Chamet agency salary\"** and **\"Chamet agency commission\"** hoping to understand how sub-agencies generate recurring income. Understanding the exact platform mechanics prevents costly misconceptions before you build your roster.\n\n---\n\n## Does a Chamet Agency Earn a Fixed Salary?\n\nChamet does not pay a guaranteed flat monthly salary regardless of team output. Instead, agency earnings are calculated as a **commission override percentage** on the total verified revenue produced by every active host bound under your agency ID.\n\nImportantly, **agency commissions are never deducted from hosts**. Hosts retain 100% of their earned Beans; the platform pays your agency percentage separately as an operational reward for recruiting, training, and supporting active broadcasters.\n\n---\n\n## How Chamet Agency Commission Tiers Work\n\nChamet evaluates agency performance on a **rolling 30-day team revenue window**:\n\n- **Starter Agency Tiers (5%–10%):** $500–$1,500 rolling 30-day team revenue earns 5%; $1,500–$5,000 earns 10%.\n- **Growth Agency Tiers (15%–20%):** $5,000–$15,000 earns 15%; $15,000–$50,000 earns 18%; $50,000–$150,000 earns 20%.\n- **Top Agency Tiers (22%–24%):** $150,000–$500,000 earns 22%; over $500,000 rolling 30-day team revenue earns 24%.\n- **Sub-Agent Override Bonus:** When you invite sub-agents, you earn `(your rate − their rate) × their daily revenue`. See our full [Chamet Official Policy Guide](/apps/chamet/policy) for complete verified tables.\n\n*Note: Exact dollar thresholds for each slab are governed directly by platform policy and displayed transparently inside your live agency dashboard.*\n\n---\n\n## How to Maximize Agency Retention (and Commission Stability)\n\n1. **Focus on Week-1 Coaching:** Helping new hosts pass face KYC and optimize lighting prevents early drop-off.\n2. **Diversify Time Zones:** International sub-agents on [International Chamet Agency](/chamet-agency) who recruit across Philippines, Middle East, and European time zones see steadier daily volume.\n3. **Keep Operations 100% Free:** Never charge hosts to join your roster.\n\n> **Income Disclaimer:** Agency commission depends entirely on your team's active verified Bean revenue and prevailing platform tier schedules. Livengage guarantees zero upfront fees, not fixed agency payouts.\n\nWant to launch your own sub-agency with free training and dashboard setup? Visit [International Chamet Agency](/chamet-agency), explore our [Agent Ecosystem](/agent-ecosystem), or [Register as an Agent](/become-an-agent)."
   },
   {
     "id": 9,
@@ -333,8 +333,8 @@ export const DEFAULT_BLOGS: BlogPost[] = [
     "publishedAt": "2026-12-15T10:00:00Z",
     "author": "Priya Sharma",
     "coverImage": {
-      "url": "/og/chamet-agency.png",
-      "alternativeText": "Step-by-step Chamet agency dashboard walkthrough for authorized sub-agents"
+      "url": "/images/blogs/chamet-dashboard.webp",
+      "alternativeText": "Agency performance dashboard metrics for tracking Chamet host activity and settlements"
     },
     "faqs": [
       {

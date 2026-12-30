@@ -67,7 +67,7 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       statsValue: 'Weekly',
       statsLabel: 'Agent Commission Settlements',
       heroImage: {
-        url: 'https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1200&auto=format&fit=crop',
+        url: '/images/apps/vone-card.webp',
         alternativeText: 'Vone App live streaming agency partner program',
       },
     },
@@ -132,7 +132,7 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       statsValue: 'Weekly',
       statsLabel: 'UPI & INR Bank Payouts',
       heroImage: {
-        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop',
+        url: '/images/apps/chamet-card.webp',
         alternativeText: 'Chill Chat Chamet live streaming host video interface',
       },
     },
@@ -192,7 +192,7 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       statsValue: '100% Free',
       statsLabel: 'Agency Onboarding',
       heroImage: {
-        url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop',
+        url: '/images/site/about-hero.webp',
         alternativeText: 'Niki Live streaming host interactive room',
       },
     },
@@ -247,7 +247,7 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       statsValue: '24/7',
       statsLabel: 'Active Agency Support',
       heroImage: {
-        url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop',
+        url: '/images/apps/niki-live-card.webp',
         alternativeText: 'Poppo Live verified host and agency community',
       },
     },
@@ -302,7 +302,7 @@ export const FALLBACK_PARTNER_APPS: Record<string, FallbackPartnerApp> = {
       statsValue: 'Weekly',
       statsLabel: 'UPI & Bank Payouts',
       heroImage: {
-        url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',
+        url: '/images/site/ecosystem-hero.webp',
         alternativeText: 'Livestream App official agency onboarding',
       },
     },

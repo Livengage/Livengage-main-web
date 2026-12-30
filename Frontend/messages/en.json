@@ -91,7 +91,9 @@
       "Chamet": "Chamet",
       "Niki": "Niki",
       "Bigo": "Bigo",
-      "Not Sure": "Not Sure"
+      "Not Sure": "Not Sure",
+      "Crush Live": "Crush Live",
+      "Takka": "Takka"
     },
     "enquiryTypes": {
       "Become an Agent": "Become an Agent",
@@ -110,14 +112,26 @@
     "heroHeadingPart1": "Join as an",
     "heroHeadingHighlight": "Agency Partner",
     "heroHeadingPart3": "on Top Live Apps",
-    "heroDescription": "Start your agency for free with full training and onboarding support. Earn weekly commissions via UPI or bank transfer on your hosts' earnings across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, and Bigo Live.",
+    "heroDescription": "Start your agency for free with full training and onboarding support. Earn platform-funded agency commissions across Chamet, NIKI Live, Vone App, Crush Live, and Takka.",
     "agentProgramOpen": "AGENT PROGRAM OPEN",
     "trustedNote": "creators & agents trust us worldwide",
     "stats": [
-      { "value": "6,500+", "label": "Active Creators Worldwide" },
-      { "value": "50+", "label": "Countries Represented" },
-      { "value": "6+", "label": "Partner Streaming Apps" },
-      { "value": "100% Free", "label": "To Join" }
+      {
+        "value": "6,500+",
+        "label": "Active Creators Worldwide"
+      },
+      {
+        "value": "50+",
+        "label": "Countries Represented"
+      },
+      {
+        "value": "5",
+        "label": "Core Partner Apps"
+      },
+      {
+        "value": "100% Free",
+        "label": "To Join"
+      }
     ],
     "servicesHeading": "Start Your Agency Free with Training & Support",
     "servicesDescription": "Recruit hosts, mentor them with simple onboarding checklists, and earn recurring weekly commissions with 100% free official agency codes and 24/7 WhatsApp support.",
@@ -136,7 +150,7 @@
       },
       {
         "title": "Strategic Platform Placement",
-        "description": "Unlock higher tiered commissions (10%–20%) as your active host roster grows by placing creators on the best-fit partner apps.",
+        "description": "Unlock tiered platform commissions (4%–24% depending on app policy and verified team volume) by matching creators to the best-fit partner apps.",
         "linkText": "Growth Strategy",
         "href": "/growth-strategy"
       }
@@ -152,8 +166,8 @@
     "cell3Desc": "Get step-by-step guidance on onboarding, verification, and creator retention from an experienced coordinator.",
     "cell4Heading": "All-India & Global Reach",
     "cell4Desc": "Recruit hosts across India and 50+ countries and earn commissions on global team volume.",
-    "cell5Heading": "10%–20% Commission Tiers",
-    "cell5Desc": "The more active hosts on your team, the higher commission tier (10%–20%) you unlock — settled weekly via UPI or bank transfer.",
+    "cell5Heading": "4%–24% Platform Commission Tiers",
+    "cell5Desc": "Commission rates scale automatically with verified team revenue (5%–24% on Chamet, 4%–20% on NIKI Live & Crush Live) — paid directly by each platform with zero cuts from host pay.",
     "cell5Progress": "Weekly Settlement",
     "trustBadge": "Verified Agency Network & Trust",
     "trustHeadingTop": "Start your agency free,",
@@ -163,7 +177,7 @@
       {
         "tag": "Direct Onboarding",
         "title": "Direct Sub-Agency Representation",
-        "description": "Official agency ID onboarding on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, and Bigo Live."
+        "description": "Official agency registration links and onboarding support for Chamet (Chill Chat), NIKI Live, Vone App, Crush Live, and Takka."
       },
       {
         "tag": "Weekly Payouts",
@@ -188,11 +202,31 @@
     "howItWorksHeading": "How It Works",
     "howItWorksSub": "Start your agency for free — follow 5 straightforward steps to build and manage your live streaming team.",
     "howItWorksSteps": [
-      { "step": "01", "title": "Apply", "description": "Complete our quick 30-second form with your name, WhatsApp number, and city." },
-      { "step": "02", "title": "WhatsApp Call", "description": "Our agency coordinator calls you on WhatsApp within 24 hours with full guidance." },
-      { "step": "03", "title": "Agency Code", "description": "Receive your official platform agency code and real-time tracking dashboard." },
-      { "step": "04", "title": "Recruit Hosts", "description": "Onboard and mentor hosts using our free training guides and checklists." },
-      { "step": "05", "title": "Weekly Payout", "description": "Earn weekly commissions directly into your UPI or bank account." }
+      {
+        "step": "01",
+        "title": "Apply",
+        "description": "Complete our quick 30-second form with your name, WhatsApp number, and city."
+      },
+      {
+        "step": "02",
+        "title": "WhatsApp Call",
+        "description": "Our agency coordinator calls you on WhatsApp within 24 hours with full guidance."
+      },
+      {
+        "step": "03",
+        "title": "Agency Code",
+        "description": "Receive your official platform agency code and real-time tracking dashboard."
+      },
+      {
+        "step": "04",
+        "title": "Recruit Hosts",
+        "description": "Onboard and mentor hosts using our free training guides and checklists."
+      },
+      {
+        "step": "05",
+        "title": "Weekly Payout",
+        "description": "Earn weekly commissions directly into your UPI or bank account."
+      }
     ],
     "testimonialsBadge": "SUCCESS STORIES",
     "testimonialsHeading": "What Our Creators Say",
@@ -232,7 +266,7 @@
       },
       {
         "question": "How do agents earn commissions?",
-        "answer": "Agents earn tiered commission overrides (10%–20%) funded directly by the platform based on the verified activity of hosts on their team—with zero deductions from host payouts. Starter earnings depend on team size and host activity."
+        "answer": "Agents earn platform-funded commission overrides based on verified team revenue (for example, 5%–24% on Chamet and 4%–20% on NIKI Live and Crush Live) with zero deductions from host earnings. Actual earnings depend on team activity and are never guaranteed."
       },
       {
         "question": "Is there any fee to become a sub-agent or host?",
@@ -240,18 +274,20 @@
       },
       {
         "question": "Which live streaming apps can I partner with?",
-        "answer": "You can apply for free agency onboarding or host registration on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Chamet (Global), Niki Live, and Bigo Live."
+        "answer": "You can register for free on our five core partner applications: Chamet (Chill Chat in India), NIKI Live, Vone App, Crush Live, and Takka."
       }
     ]
   },
   "partnerApps": {
-    "featuredHeading": "Featured Partner Apps",
+    "featuredHeading": "Key Partner Apps",
     "eliteHeading": "Elite Partner Apps",
     "eliteSub": "Direct agency onboarding and creator support across leading live streaming ecosystems.",
     "featuredTitles": {
-      "chill-chat-agency": "Live Video Chat (Chamet)",
-      "niki-live-agency": "Live Streaming & Social App (Niki Live)",
-      "vone-app-agency": "Vone App – Live, Video Party & Fun"
+      "chill-chat-agency": "Chamet",
+      "niki-live-agency": "NIKI Live",
+      "vone-app-agency": "Vone App",
+      "crush-live-agency": "Crush Live",
+      "takka-agency": "Takka"
     },
     "featuredDescriptions": {
       "chill-chat-agency": "Partner with Chill Chat (Chamet in India) as a verified agency. Recruit active hosts, earn tiered platform commissions, and receive weekly UPI and bank settlements.",
@@ -264,7 +300,9 @@
       "livestream": "Livestream App",
       "chamet": "Chamet (Global)",
       "niki": "Niki Live",
-      "bigo": "Bigo Live"
+      "bigo": "Bigo Live",
+      "crush-live": "Crush Live",
+      "takka": "Takka"
     }
   },
   "vone": {
@@ -319,8 +357,8 @@
     "heroBadge": "Official Agency Program",
     "heroTitlePre": "Start Your Live Streaming",
     "heroTitleHighlight": "Agency Free",
-    "heroDesc": "Recruit and mentor hosts to earn weekly commissions (10%–20%) directly into your UPI or bank account — 100% free joining with dedicated training and 24/7 support.",
-    "stat1Val": "10%–20%",
+    "heroDesc": "Recruit and mentor hosts to earn weekly commissions (4%–24%) directly into your UPI or bank account — 100% free joining with dedicated training and 24/7 support.",
+    "stat1Val": "4%–24%",
     "stat1Label": "Commission Tier",
     "stat2Val": "Weekly",
     "stat2Label": "UPI / Bank Payout",
@@ -333,22 +371,34 @@
       {
         "title": "Recruit & Onboard Hosts",
         "desc": "Invite creators from Instagram, YouTube, or your network and complete their free agency verification cleanly.",
-        "bullets": ["Free creator onboarding", "Instant agency code assignment", "Multi-app agency access"]
+        "bullets": [
+          "Free creator onboarding",
+          "Instant agency code assignment",
+          "Multi-app agency access"
+        ]
       },
       {
         "title": "Mentor & Guide Creators",
         "desc": "Coach your hosts with simple guidelines on smartphone lighting, clear audio, and consistent live streaming schedules.",
-        "bullets": ["Simple onboarding checklists", "Daily milestone tracking", "Friendly PK event support"]
+        "bullets": [
+          "Simple onboarding checklists",
+          "Daily milestone tracking",
+          "Friendly PK event support"
+        ]
       },
       {
         "title": "Earn Weekly Commissions",
-        "desc": "Receive 10%–20% platform-funded commissions settled weekly via UPI or Indian bank transfer with full transparency.",
-        "bullets": ["Real-time earnings dashboard", "Weekly UPI / Bank payout", "24/7 WhatsApp partner help"]
+        "desc": "Receive 4%–24% platform-funded commissions settled weekly via UPI or Indian bank transfer with full transparency.",
+        "bullets": [
+          "Real-time earnings dashboard",
+          "Weekly UPI / Bank payout",
+          "24/7 WhatsApp partner help"
+        ]
       }
     ],
     "revBadge": "Transparent Overrides",
     "revHeading": "Simple Commission Model",
-    "revSub": "The more active hosts on your team, the higher commission tier (10%–20%) you earn. Starter earnings depend on team size and host activity.",
+    "revSub": "The more active hosts on your team, the higher commission tier (4%–24%) you earn. Starter earnings depend on team size and host activity.",
     "revTiers": [
       {
         "number": "01",
@@ -378,9 +428,18 @@
       "featuresHeading": "Core Infrastructure for Partner Agencies",
       "featuresSub": "Tools, verified onboarding, and direct support to grow your streaming agency cleanly.",
       "features": [
-        { "title": "Official Sub-Agency Codes", "desc": "Receive verified agency credentials directly connected to Vone App, Chill Chat, Livestream, Niki Live, and Bigo Live." },
-        { "title": "Weekly UPI & Bank Settlements", "desc": "Automated weekly payouts processed reliably via UPI, IMPS/NEFT bank transfer, or Payoneer." },
-        { "title": "24/7 Dedicated WhatsApp Support", "desc": "Priority coordinator assistance for creator verification, ban appeals, and host growth training." }
+        {
+          "title": "Official Sub-Agency Codes",
+          "desc": "Receive verified agency credentials directly connected to Vone App, Chill Chat, Livestream, Niki Live, and Bigo Live."
+        },
+        {
+          "title": "Weekly UPI & Bank Settlements",
+          "desc": "Automated weekly payouts processed reliably via UPI, IMPS/NEFT bank transfer, or Payoneer."
+        },
+        {
+          "title": "24/7 Dedicated WhatsApp Support",
+          "desc": "Priority coordinator assistance for creator verification, ban appeals, and host growth training."
+        }
       ],
       "tiersHeading": "Transparent Commission & Scaling Tiers",
       "tiersSub": "Zero deductions from hosts — all agency commission overrides are funded directly by the platform.",
@@ -406,10 +465,22 @@
     "requirementsCta": "View Requirements",
     "joinVoneInvite": "Join Vone with our invite link",
     "stats": [
-      { "title": "Global", "subtitle": "Audience Reach" },
-      { "title": "$0", "subtitle": "Startup Costs" },
-      { "title": "Flexible", "subtitle": "Streaming Schedule" },
-      { "title": "1-on-1", "subtitle": "Dedicated Mentor" }
+      {
+        "title": "Global",
+        "subtitle": "Audience Reach"
+      },
+      {
+        "title": "$0",
+        "subtitle": "Startup Costs"
+      },
+      {
+        "title": "Flexible",
+        "subtitle": "Streaming Schedule"
+      },
+      {
+        "title": "1-on-1",
+        "subtitle": "Dedicated Mentor"
+      }
     ],
     "reqBadge": "Host Eligibility",
     "reqHeading": "Who Can Become a Live Host?",
@@ -422,9 +493,18 @@
     "payoutHeading": "Transparent Weekly Payouts in India",
     "payoutDesc": "Livengage operates an automated settlement framework ensuring every bean and point converts smoothly into Indian Rupees (INR) with zero platform deductions.",
     "payoutCards": [
-      { "title": "UPI Instant Transfer", "desc": "Direct INR withdrawals to Google Pay, PhonePe, Paytm, and BHIM UPI IDs with fast processing." },
-      { "title": "Indian Bank (IMPS / NEFT)", "desc": "Automated weekly payouts directly into any Indian savings or current bank account upon crossing threshold." },
-      { "title": "International (Epay / Payoneer)", "desc": "Global creators across 50+ countries receive weekly payouts via Payoneer, Epay, or local bank settlement." }
+      {
+        "title": "UPI Instant Transfer",
+        "desc": "Direct INR withdrawals to Google Pay, PhonePe, Paytm, and BHIM UPI IDs with fast processing."
+      },
+      {
+        "title": "Indian Bank (IMPS / NEFT)",
+        "desc": "Automated weekly payouts directly into any Indian savings or current bank account upon crossing threshold."
+      },
+      {
+        "title": "International (Epay / Payoneer)",
+        "desc": "Global creators across 50+ countries receive weekly payouts via Payoneer, Epay, or local bank settlement."
+      }
     ],
     "faqHeading": "Host Frequently Asked Questions",
     "disclaimer": "Income Disclaimer: Host earnings depend on streaming hours, viewer engagement, and virtual gifting. Livengage does not guarantee fixed monthly salaries; onboarding is 100% free."

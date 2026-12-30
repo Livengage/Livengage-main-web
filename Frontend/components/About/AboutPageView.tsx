@@ -54,7 +54,7 @@ const HI_TIMELINE = [
     year: '2023',
     title: 'क्रिएटर नेटवर्क का विकास',
     description: 'भारत, दक्षिण-पूर्व एशिया और मध्य पूर्व में होस्ट ट्रेनिंग व पारदर्शी साप्ताहिक पेआउट के साथ समुदाय बढ़ाया।',
-    image: { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+    image: { url: '/images/site/about-story.webp' },
     color: 'tertiary' as const,
     layout: 'left' as const,
   },

@@ -25,7 +25,7 @@ const baseMockBlogs: any[] = [
     author: 'Sarah Jenkins',
     publishedDate: '2026-08-10',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1516280440502-a2f1b0a70196?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/camera-setup.webp',
       alternativeText: 'Live streaming setup with neon lights'
     }
   },
@@ -44,7 +44,7 @@ const baseMockBlogs: any[] = [
     author: 'Marcus Chen',
     publishedDate: '2026-08-05',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/agency-team.webp',
       alternativeText: 'Group of people laughing together'
     }
   },
@@ -63,7 +63,7 @@ const baseMockBlogs: any[] = [
     author: 'Elena Rodriguez',
     publishedDate: '2026-07-28',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/chamet-commission.webp',
       alternativeText: 'Person analyzing financial charts'
     }
   },
@@ -82,7 +82,7 @@ const baseMockBlogs: any[] = [
     author: 'David Kim',
     publishedDate: '2026-07-15',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/beginner-streaming.webp',
       alternativeText: 'Professional studio lighting'
     }
   },
@@ -101,7 +101,7 @@ const baseMockBlogs: any[] = [
     author: 'Dr. Emily Watson',
     publishedDate: '2026-07-02',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/chill-chat-overview.webp',
       alternativeText: 'Peaceful meditation scene'
     }
   },
@@ -120,7 +120,7 @@ const baseMockBlogs: any[] = [
     author: 'Alex Mercer',
     publishedDate: '2026-06-20',
     coverImage: {
-      url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop',
+      url: '/images/blogs/chamet-dashboard.webp',
       alternativeText: 'Graph showing exponential growth'
     }
   }

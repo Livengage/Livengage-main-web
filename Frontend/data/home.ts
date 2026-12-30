@@ -4,145 +4,156 @@ export const HOME_PAGE_DATA = {
     headingPart1: 'Join as an',
     headingHighlight: 'Agency Partner',
     headingPart3: 'on Top Live Apps',
-    description: 'Start your agency for free — we provide full training and onboarding support. Earn commission on your team hosts’ earnings settled weekly via UPI or Bank across Vone App (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live, and Bigo Live.',
+    description:
+      'Start your agency for free — we provide full training and onboarding support. Earn tiered platform commissions across Chamet, NIKI Live, Vone App, Crush Live, and Takka.',
     primaryCtaLabel: 'Apply Now – Become an Agent',
     primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Explore Agent Ecosystem',
     secondaryCtaHref: '/agent-ecosystem',
     creatorCount: '6,500+',
     earningsAmount: 'Weekly',
-    heroImage: { url: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80', alternativeText: 'Livengage creator live streaming studio setup' },
+    heroImage: {
+      url: '/images/hero-banner.webp',
+      alternativeText: 'Live streaming content creator broadcasting with smartphone and studio ring light',
+    },
     avatars: [
-      { url: 'https://i.pravatar.cc/150?u=10' },
-      { url: 'https://i.pravatar.cc/150?u=11' },
-      { url: 'https://i.pravatar.cc/150?u=12' },
-      { url: 'https://i.pravatar.cc/150?u=13' },
-    ]
+      { url: '/images/site/avatar-1.webp' },
+      { url: '/images/site/avatar-2.webp' },
+      { url: '/images/site/avatar-3.webp' },
+    ],
   },
   stats: {
     stats: [
       { value: '6,500+', label: 'Active Creators Worldwide' },
       { value: '50+', label: 'Countries Represented' },
-      { value: '6+', label: 'Partner Streaming Apps' },
-      { value: '100% Free', label: 'To Join' }
-    ]
+      { value: '5', label: 'Core Partner Apps' },
+      { value: '100% Free', label: 'To Join' },
+    ],
   },
   services: {
-    heading: 'Start Your Agency Free With Full Training & Support',
-    description: 'Recruit hosts, guide their growth, and earn monthly with official agency codes and dedicated WhatsApp support.',
+    heading: "Start an agency for free, we'll provide training and support",
+    description:
+      'Recruit hosts, guide their growth, and build a sustainable creator roster with official agency links, verified policy guides, and dedicated WhatsApp support.',
     services: [
       {
         title: 'Recruit & Onboard Hosts',
-        description: 'Guide new streamers through fast verified onboarding with our dedicated English and Hindi training playbooks.',
-        iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/1903/1903112.png', alternativeText: 'Recruitment' },
+        description:
+          'Guide new streamers through verified face-check onboarding with our dedicated English and Hindi training playbooks.',
         linkText: 'Become an Agent',
-        href: '/become-an-agent#apply'
+        href: '/become-an-agent#apply',
       },
       {
-        title: 'Weekly Commission Management',
-        description: 'Earn commission overrides on your team hosts’ earnings settled weekly to UPI or Bank with zero joining or software fees.',
-        iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/862/862828.png', alternativeText: 'Agency' },
+        title: 'Transparent Commission Tracking',
+        description:
+          'Earn platform-funded agency commission overrides (ranging from 4% up to 24% depending on platform policy and team volume) with zero joining fees.',
         linkText: 'Explore Agent Ecosystem',
-        href: '/agent-ecosystem'
+        href: '/agent-ecosystem',
       },
       {
-        title: 'Right App Selection',
-        description: 'Match every creator with the best streaming app to maximize active hosts and unlock higher commission tiers (10%–20%).',
-        iconImage: { url: 'https://cdn-icons-png.flaticon.com/512/3233/3233483.png', alternativeText: 'Analytics' },
+        title: 'Multi-App Portfolio Strategy',
+        description:
+          'Match creators with the right live streaming app across Chamet, NIKI Live, Vone App, Crush Live, and Takka.',
         linkText: 'Growth Strategy',
-        href: '/growth-strategy'
-      }
-    ]
+        href: '/growth-strategy',
+      },
+    ],
   },
   whyChooseUs: {
     heading: 'Why Build Your Agency With Livengage',
-    description: 'Start your agency free with direct official agency codes, hands-on training, and 24/7 WhatsApp support.',
+    description:
+      'Start your agency free with direct official registration links, verified policy documentation, hands-on training, and 24/7 WhatsApp support.',
     badge1: 'Trusted Agency',
-    badge2: 'Weekly UPI/Bank',
+    badge2: 'Verified Policies',
     cell2: {
       heading: 'Zero Startup Cost',
       description: 'Start your sub-agency with zero registration fees or security deposits.',
       bigNumber: '0',
-      label: 'Fees'
+      label: 'Fees',
     },
     cell3: {
       icon: 'support_agent',
       heading: 'Dedicated WhatsApp Manager',
-      description: 'Receive bilingual English and Hindi onboarding and recruitment guidance at every step.'
+      description: 'Receive bilingual English and Hindi onboarding and recruitment guidance at every step.',
     },
     cell4: {
       icon: 'public',
       heading: 'All-India & Global Reach',
-      description: 'Recruit hosts across India and 50+ countries and receive reliable weekly commissions.'
+      description: 'Recruit hosts across India and 50+ countries with clear platform payout rails.',
     },
     cell5: {
-      heading: '10%–20% Commission Tiers',
-      description: 'Unlock higher commission overrides (10%–20%) as active hosts grow — settled directly via UPI or Bank.',
-      progressLabel: 'Weekly Settlement'
-    }
+      heading: '4%–24% Platform Commission Tiers',
+      description:
+        'Commission slabs vary by platform policy and verified team volume — always funded by the platform with zero cuts from host earnings.',
+      progressLabel: 'Verified Policy Slabs',
+    },
   },
   testimonials: {
-    badge: 'SUCCESS STORIES',
-    heading: 'What Our Creators Say',
+    badge: 'CREATOR & AGENT EXPERIENCES',
+    heading: 'What Our Community Says',
     testimonials: [
       {
-        quote: 'Livengage helped me find the perfect platform for my singing talent. My earnings skyrocketed!',
+        quote: 'Livengage helped me set up my lighting, pass verification smoothly, and choose a platform that fits my schedule.',
         author: 'Sarah Jenkins',
         role: 'Music Streamer',
         rating: 5,
-        avatar: { src: { url: 'https://i.pravatar.cc/150?u=1' }, alt: 'Sarah Jenkins', type: 'image' }
+        avatar: { src: { url: '/images/site/avatar-1.webp' }, alt: 'Sarah Jenkins', type: 'image' },
       },
       {
-        quote: 'As an agent, Livengage gave me the dashboard and support I needed to scale my team to 500+ hosts.',
+        quote: 'As an agent, Livengage gave me clear policy walkthroughs and WhatsApp onboarding support to grow a steady host roster.',
         author: 'David Chen',
         role: 'Agency Leader',
         rating: 5,
-        avatar: { src: { url: 'https://i.pravatar.cc/150?u=2' }, alt: 'David Chen', type: 'image' }
+        avatar: { src: { url: '/images/site/avatar-2.webp' }, alt: 'David Chen', type: 'image' },
       },
       {
-        quote: 'The 24/7 priority support and cross-platform strategies have been a game-changer.',
+        quote: 'Having bilingual support and official registration steps saved my new hosts hours of confusion during KYC.',
         author: 'Elena Rossi',
         role: 'Lifestyle Streamer',
         rating: 5,
-        avatar: { src: { url: 'https://i.pravatar.cc/150?u=3' }, alt: 'Elena Rossi', type: 'image' }
+        avatar: { src: { url: '/images/site/avatar-3.webp' }, alt: 'Elena Rossi', type: 'image' },
       },
       {
-        quote: 'Their matchmaking strategy paired me with an app where my gaming content truly resonated.',
+        quote: 'Matching each host to the right partner app made a huge difference in team consistency and retention.',
         author: 'Marcus Thorne',
-        role: 'Gaming Creator',
+        role: 'Creator Manager',
         rating: 5,
-        avatar: { src: { url: 'https://i.pravatar.cc/150?u=4' }, alt: 'Marcus Thorne', type: 'image' }
-      }
-    ]
+        avatar: { src: { url: '/images/site/avatar-4.webp' }, alt: 'Marcus Thorne', type: 'image' },
+      },
+    ],
   },
   faq: {
     heading: 'Frequently Asked Questions',
     faqs: [
       {
         question: 'How do I become a Livengage agent?',
-        answer: 'Fill in your name, WhatsApp number, and city on the Become an Agent page in 30 seconds. Our team will send your official agency code and onboarding guide within 24 hours.'
+        answer:
+          'Choose your preferred partner app (Chamet, NIKI Live, Vone App, Crush Live, or Takka) or submit the Become an Agent form in 30 seconds. Our team shares your official onboarding steps and policy guide via WhatsApp.',
       },
       {
         question: 'How do agents earn commissions?',
-        answer: 'Higher active host counts unlock higher commission tiers (10%–20%). You receive weekly commission payouts via UPI or Bank transfer based on your team’s earnings. Starter earnings depend on team size and host activity.'
+        answer:
+          'Agency commissions are funded directly by each live streaming platform based on verified team revenue tiers (for example, 5%–24% on Chamet and 4%–20% on NIKI Live and Crush Live). Earnings depend on team activity and are never guaranteed.',
       },
       {
-        question: 'Is there any joining fee to become a sub-agent?',
-        answer: 'No. Starting your agency with Livengage is 100% free — there are no registration fees or security deposits.'
+        question: 'Is there any joining fee to become a sub-agent or host?',
+        answer:
+          'No. Starting your agency or joining as a host with Livengage is 100% free — there are no registration fees, deposits, or deductions from host earnings.',
       },
       {
-        question: 'Which live streaming apps offer agency programs?',
-        answer: 'You can apply for free as an agent or host on Vone App (Poppo Live), Chill Chat (Chamet India), Livestream, Niki Live, Chamet, and Bigo Live.'
-      }
-    ]
+        question: 'Which live streaming apps can I register for with Livengage?',
+        answer:
+          'Our five core partner apps are Chamet (Chill Chat in India), NIKI Live, Vone App, Crush Live, and Takka — each with verified official downloads and dedicated guidance.',
+      },
+    ],
   },
   cta: {
     headingPart1: 'Start Your Agency',
     headingHighlight: 'Free Today!',
-    description: 'Recruit hosts, guide their growth, and earn monthly commissions. We provide official agency codes, hands-on training, and weekly UPI/Bank payout support.',
+    description:
+      'Recruit hosts, guide their growth, and scale with official registration links, verified policy guides, and bilingual WhatsApp support.',
     primaryCtaLabel: 'Apply Now – Become an Agent',
     primaryCtaHref: '/become-an-agent#apply',
     secondaryCtaLabel: 'Contact Support',
-    secondaryCtaHref: '/contact-us'
-  }
+    secondaryCtaHref: '/contact-us',
+  },
 };

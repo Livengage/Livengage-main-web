@@ -68,7 +68,7 @@ export function ApplicationSection({ data: _data }: { data?: unknown }) {
               app="general"
               source="faq"
               message="Hello Livengage! I want to ask a question about becoming a Host."
-              className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg min-h-[48px]"
+              className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg min-h-[48px]"
             >
               <span>{t('commonButtons.moreQuestionsWhatsapp')}</span>
             </TrackedWhatsAppLink>

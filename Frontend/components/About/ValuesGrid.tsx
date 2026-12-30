@@ -50,7 +50,7 @@ export function ValuesGrid({ data }: ValuesGridProps) {
   return (
     <section className="py-[100px] bg-[#F4F6FF] dark:bg-surface-container-lowest relative overflow-hidden transform-gpu">
       {/* Background Orbs */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.03] dark:opacity-[0.1]"></div>
+      
       <div className="absolute -top-[20%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px] kinetic-shape"></div>
       <div className="absolute -bottom-[20%] right-[-10%] w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[100px] kinetic-shape" style={{ animationDelay: '1s' }}></div>
 

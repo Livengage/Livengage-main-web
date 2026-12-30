@@ -75,8 +75,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
             className="bg-cover bg-center w-full h-full"
             aria-label="Two professionals shaking hands in a modern office, representing professional agency conduct."
             style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2000&auto=format&fit=crop')",
+              backgroundImage: "url('/images/site/terms-bg.webp')",
             }}
           ></div>
         </div>
@@ -88,7 +87,9 @@ export const TERMS_SECTIONS: TermsSection[] = [
     title: '3. Payout Terms',
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
-        <p>Livengage guarantees secure and fast commission transfers based on your performance on partner applications.</p>
+        <p>
+          Payouts and agency commissions are calculated and released directly by the respective partner platforms according to each application’s official settlement schedule. Joining Livengage is 100% free — Livengage collects zero registration fees, so paid refund/cancellation terms do not apply to agency onboarding.
+        </p>
         <div className="grid md:grid-cols-2 gap-6 mt-8">
           <div className="border border-outline-variant p-6 rounded-xl bg-surface-container-low">
             <h3 className="text-primary font-bold mb-3 flex items-center gap-2">
@@ -119,7 +120,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>
-          Livengage places you on independent platforms (e.g., Chill Chat (Chamet), Vone App (Poppo Live), Niki Live, Bigo Live, etc.). We do not control these applications.
+          Livengage places you on independent platforms (e.g., Chamet / Chill Chat, NIKI Live, Vone App, Crush Live, and Takka). We do not control these applications.
         </p>
         <p>
           If your account is suspended or banned by a third-party app for violating their rules, Livengage will attempt to appeal on your behalf as an official agency. However, we cannot guarantee account reinstatement and we hold no liability for lost earnings resulting from platform bans.

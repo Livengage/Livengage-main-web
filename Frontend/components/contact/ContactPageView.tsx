@@ -222,7 +222,7 @@ export function ContactPageView() {
             app="general"
             source="faq"
             message="Hello Livengage! I have a question about agency or host registration."
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-base shadow-lg hover:bg-[#1ebe5d] transition-colors min-h-[48px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#15803D] text-white font-bold text-base shadow-lg hover:bg-[#166534] transition-colors min-h-[48px]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             <span>{t('commonButtons.moreQuestionsWhatsapp')}</span>

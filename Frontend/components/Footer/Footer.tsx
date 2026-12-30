@@ -8,7 +8,8 @@ import { NewsletterForm } from '@/components/Footer/NewsletterForm';
 import { useI18n } from '@/lib/i18n';
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isHi = locale === 'hi';
 
   return (
     <footer className="bg-surface-container-low pt-[80px] pb-24 md:pb-12 border-t border-outline-variant/50">
@@ -57,12 +58,12 @@ export function Footer() {
             {t('footer.partnerAppsHeading')}
           </p>
           <ul className="space-y-3.5 text-on-surface-variant text-sm">
-            <li><Link href="/vone-app-agency" className="hover:text-primary transition-colors">{t('footer.links.vone')}</Link></li>
+            <li><Link href="/chamet-agency" className="hover:text-primary transition-colors">Chamet</Link></li>
+            <li><Link href="/niki-live-agency" className="hover:text-primary transition-colors">NIKI Live</Link></li>
+            <li><Link href="/vone-app-agency" className="hover:text-primary transition-colors">Vone App</Link></li>
+            <li><Link href="/crush-live-agency" className="hover:text-primary transition-colors">Crush Live</Link></li>
+            <li><Link href="/takka-agency" className="hover:text-primary transition-colors">Takka</Link></li>
             <li><Link href="/chill-chat-agency" className="hover:text-primary transition-colors">{t('footer.links.chillChat')}</Link></li>
-            <li><Link href="/livestream-agency" className="hover:text-primary transition-colors">{t('footer.links.livestream')}</Link></li>
-            <li><Link href="/niki-live-agency" className="hover:text-primary transition-colors">{t('footer.links.niki')}</Link></li>
-            <li><Link href="/chamet-agency" className="hover:text-primary transition-colors">{t('footer.links.chamet')}</Link></li>
-            <li><Link href="/bigo-live-agency" className="hover:text-primary transition-colors">{t('footer.links.bigo')}</Link></li>
             <li><Link href="/earning-apps" className="hover:text-primary transition-colors">{t('footer.links.compareApps')}</Link></li>
           </ul>
         </div>
@@ -75,9 +76,9 @@ export function Footer() {
             <li><Link href="/become-an-agent" className="hover:text-primary transition-colors">{t('footer.links.becomeAgent')}</Link></li>
             <li><Link href="/become-a-host" className="hover:text-primary transition-colors">{t('footer.links.becomeHost')}</Link></li>
             <li><Link href="/agent-ecosystem" className="hover:text-primary transition-colors">{t('footer.links.agentEcosystem')}</Link></li>
-            <li><Link href="/agent-help" className="hover:text-primary transition-colors">{t('footer.links.agentHelp')}</Link></li>
-            <li><Link href="/services" className="hover:text-primary transition-colors">{t('footer.links.services')}</Link></li>
-            <li><Link href="/growth-strategy" className="hover:text-primary transition-colors">{t('footer.links.growthStrategy')}</Link></li>
+            <li><Link href="/application-policies" className="hover:text-primary transition-colors">{isHi ? 'ऐप नीतियां' : 'Application Policies'}</Link></li>
+            <li><Link href="/agent-guidelines" className="hover:text-primary transition-colors">{isHi ? 'एजेंट दिशानिर्देश' : 'Agent Guidelines'}</Link></li>
+            <li><Link href="/host-guidelines" className="hover:text-primary transition-colors">{isHi ? 'होस्ट दिशानिर्देश' : 'Host Guidelines'}</Link></li>
             <li><Link href="/blog" className="hover:text-primary transition-colors">{t('footer.links.blog')}</Link></li>
           </ul>
         </div>
@@ -91,9 +92,9 @@ export function Footer() {
             <li><Link href="/contact-us" className="hover:text-primary transition-colors">{t('footer.links.contactSupport')}</Link></li>
             <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">{t('footer.links.privacyPolicy')}</Link></li>
             <li><Link href="/terms-and-conditions" className="hover:text-primary transition-colors">{t('footer.links.terms')}</Link></li>
+            <li><Link href="/disclaimer" className="hover:text-primary transition-colors">{isHi ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}</Link></li>
+            <li><Link href="/cookie-policy" className="hover:text-primary transition-colors">{isHi ? 'कुकी नीति' : 'Cookie Policy'}</Link></li>
             <li><Link href="/hi" className="hover:text-primary transition-colors">{t('footer.links.hiHome')}</Link></li>
-            <li><Link href="/hi/become-an-agent" className="hover:text-primary transition-colors">{t('footer.links.hiAgent')}</Link></li>
-            <li><Link href="/hi/vone-app-agency" className="hover:text-primary transition-colors">{t('footer.links.hiVone')}</Link></li>
           </ul>
         </div>
 

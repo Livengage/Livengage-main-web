@@ -19,12 +19,12 @@ import { buildMultilingualMetadata } from '@/lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   return buildMultilingualMetadata({
     path: '/',
-    enTitle: 'Livengage – Live Streaming Agency for Hosts & Agents',
+    enTitle: 'Livengage – Live Streaming Agency for Agents & Hosts',
     enDescription:
-      'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-    hiTitle: 'Livengage – लाइव स्ट्रीमिंग होस्ट और एजेंसी पार्टनर बनें',
+      'Start a live streaming agency free with Livengage across Chamet, NIKI Live, Vone App, Crush Live, and Takka. Official registration links, verified downloads, training, and policies.',
+    hiTitle: 'Livengage – लाइव स्ट्रीमिंग एजेंसी और होस्ट पार्टनर बनें',
     hiDescription:
-      'Livengage भारत की प्रमुख लाइव स्ट्रीमिंग एजेंसी है। Vone (Poppo Live), Chill Chat (Chamet), Livestream, Niki Live पर होस्ट या एजेंट बनकर हर हफ्ते UPI व बैंक में कमाई करें।',
+      'Livengage के साथ मुफ्त में लाइव स्ट्रीमिंग एजेंसी शुरू करें। Chamet, NIKI Live, Vone App, Crush Live और Takka के लिए आधिकारिक रजिस्ट्रेशन, ऐप डाउनलोड और ट्रेनिंग।',
   });
 }
 
@@ -100,8 +100,8 @@ export default async function HomePage() {
       <FaqJsonLd faqs={data.faq?.faqs || HOME_PAGE_DATA.faq.faqs} />
       {data.hero && <Hero data={data.hero} />}
       {data.stats && <Stats data={data.stats} />}
+      <PartnerApps data={{ heading: 'Key Partner Apps' }} />
       {data.services && <Services data={data.services} />}
-      {featuredPartnerApps.length > 0 && <PartnerApps data={{ heading: "Featured Partner Apps", apps: featuredPartnerApps }} />}
       {data.whyChooseUs && <WhyChooseUs data={data.whyChooseUs} />}
       <TrustComplianceSection />
       {data.testimonials && <Testimonials data={data.testimonials} />}

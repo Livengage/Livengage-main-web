@@ -39,7 +39,7 @@ export function JoinHeroSection({ heroData, roleCardsData }: JoinHeroSectionProp
     <>
       <section className="relative pt-32 pb-24 md:pb-32 overflow-hidden bg-surface-container-low dark:bg-transparent mesh-gradient dark:bg-none transform-gpu mb-24">
         {/* Animated Floating Orbs */}
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.03] dark:opacity-[0.1] mix-blend-overlay pointer-events-none"></div>
+        
         <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary-container/30 dark:bg-primary/20 rounded-full blur-[120px] dark:blur-[150px] kinetic-shape pointer-events-none"></div>
         <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-secondary-container/30 dark:bg-secondary-container/20 rounded-full blur-[100px] dark:blur-[150px] kinetic-shape pointer-events-none" style={{ animationDelay: '-5s' }}></div>
 

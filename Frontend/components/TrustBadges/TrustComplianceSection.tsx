@@ -1,17 +1,26 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, CreditCard, Headphones, Lock, ArrowRight } from 'lucide-react';
-import { APP_CATALOG } from '@/lib/apps';
-import { trackAppClick, trackCtaClick } from '@/lib/analytics';
+import { ShieldCheck, CreditCard, Headphones, Lock, ArrowRight, Download, ArrowUpRight } from 'lucide-react';
+import { HOMEPAGE_PARTNER_APPS, type PartnerAppConfig } from '@/lib/partner-apps-config';
+import {
+  trackAppClick,
+  trackAppDownloadClick,
+  trackCtaClick,
+  trackRegistrationClick,
+} from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
+import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
 
 const ICONS = [ShieldCheck, CreditCard, Headphones, Lock];
 
 export function TrustComplianceSection() {
-  const { dict, t } = useI18n();
+  const { dict, t, locale } = useI18n();
+  const isHi = locale === 'hi';
   const features = dict.home.trustFeatures;
+  const [downloadApp, setDownloadApp] = useState<PartnerAppConfig | null>(null);
 
   return (
     <section className="py-[90px] relative overflow-hidden bg-surface-container-lowest/60 dark:bg-[#070110]/80 border-t border-outline-variant/30 dark:border-white/5">
@@ -65,7 +74,7 @@ export function TrustComplianceSection() {
           })}
         </div>
 
-        {/* Explore Our Partner Streaming Apps (Cards with Become a Host & Become an Agent) */}
+        {/* Explore Our Partner Streaming Apps */}
         <div className="glass-card p-6 md:p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -76,45 +85,68 @@ export function TrustComplianceSection() {
                 {dict.home.exploreAppsSub}
               </p>
             </div>
-            <Link
-              href="/earning-apps"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0"
-            >
-              <span>{t('commonButtons.compareAllApps')}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                href="/application-policies"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-on-surface dark:text-white hover:text-primary transition-colors"
+              >
+                <span>{isHi ? 'सभी ऐप नीतियाँ' : 'All App Policies'}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/earning-apps"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-primary dark:text-[#FF5E89] hover:underline"
+              >
+                <span>{t('commonButtons.compareAllApps')}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {APP_CATALOG.map((appItem) => {
-              const hostHref = `/become-a-host?app=${appItem.querySlug}#apply`;
-              const agentHref = `/become-an-agent?app=${appItem.querySlug}#apply`;
-              const displayLabel =
-                (dict.partnerApps.catalogLabels as Record<string, string>)[appItem.querySlug] ||
-                appItem.label;
+            {HOMEPAGE_PARTNER_APPS.map((appItem) => {
+              const displayLabel = isHi ? appItem.displayName.hi : appItem.displayName.en;
+              const agentHref = appItem.registration.agentUrl || `/become-an-agent?app=${appItem.querySlug}#apply`;
+              const hostHref = appItem.registration.hostUrl;
 
               return (
                 <div
-                  key={appItem.querySlug}
+                  key={appItem.id}
                   className="rounded-2xl border border-outline-variant/30 dark:border-white/10 bg-surface dark:bg-white/5 p-5 flex flex-col justify-between gap-4 hover:border-primary/50 transition-colors"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h4 className="font-bold text-base text-on-surface dark:text-white">
-                        {displayLabel}
-                      </h4>
-                      <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] mt-1">
-                        {dict.home.freeWeeklyTag}
-                      </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-xl bg-white p-1 border border-black/10 shrink-0 flex items-center justify-center shadow-xs">
+                        <Image
+                          src={appItem.logo}
+                          alt={`${appItem.name} logo`}
+                          width={36}
+                          height={36}
+                          className="w-full h-full object-contain rounded-lg"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="font-bold text-base text-on-surface dark:text-white truncate">
+                          {displayLabel}
+                        </h4>
+                        <p className="text-xs text-on-surface-variant dark:text-[#CBD5E1] mt-0.5 line-clamp-1">
+                          {appItem.regionalAlias
+                            ? isHi
+                              ? appItem.regionalAlias.hi
+                              : appItem.regionalAlias.en
+                            : dict.home.freeWeeklyTag}
+                        </p>
+                      </div>
                     </div>
                     <Link
-                      href={appItem.agencyPath}
+                      href={appItem.routePath}
                       onClick={() =>
                         trackAppClick({
-                          app: appItem.option,
+                          app: appItem.name,
                           action: 'card',
                           source: 'explore_partner_apps',
-                          destination: appItem.agencyPath,
+                          destination: appItem.routePath,
                         })
                       }
                       className="text-xs font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0 inline-flex items-center gap-1"
@@ -124,47 +156,117 @@ export function TrustComplianceSection() {
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <Link
-                      href={hostHref}
-                      onClick={() => {
-                        trackAppClick({
-                          app: appItem.option,
-                          action: 'host_bano',
-                          source: 'explore_partner_apps',
-                          destination: hostHref,
-                        });
-                        trackCtaClick({
-                          label: t('commonButtons.becomeHost'),
-                          destination: hostHref,
-                          source: 'explore_partner_apps',
-                          app: appItem.option,
-                        });
-                      }}
-                      className="min-h-[44px] px-2.5 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center hover:bg-primary/5 transition-colors text-center leading-tight"
-                    >
-                      {t('commonButtons.becomeHost')}
-                    </Link>
-                    <Link
-                      href={agentHref}
-                      onClick={() => {
-                        trackAppClick({
-                          app: appItem.option,
-                          action: 'agent_bano',
-                          source: 'explore_partner_apps',
-                          destination: agentHref,
-                        });
-                        trackCtaClick({
-                          label: t('commonButtons.becomeAgent'),
-                          destination: agentHref,
-                          source: 'explore_partner_apps',
-                          app: appItem.option,
-                        });
-                      }}
-                      className="min-h-[44px] px-2.5 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center shadow text-center leading-tight"
-                    >
-                      {t('commonButtons.becomeAgent')}
-                    </Link>
+                  <div className="space-y-2">
+                    <div className={appItem.registration.hostAvailable && hostHref ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-1 gap-2'}>
+                      {appItem.registration.agentIsExternal ? (
+                        <a
+                          href={agentHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackRegistrationClick({
+                              app: appItem.name,
+                              role: 'agent',
+                              destination: agentHref,
+                              source: 'explore_partner_apps',
+                            })
+                          }
+                          className="min-h-[42px] px-2.5 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1 shadow text-center leading-tight"
+                        >
+                          <span>{t('commonButtons.becomeAgent')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={agentHref}
+                          onClick={() => {
+                            trackRegistrationClick({
+                              app: appItem.name,
+                              role: 'agent',
+                              destination: agentHref,
+                              source: 'explore_partner_apps',
+                            });
+                            trackCtaClick({
+                              label: t('commonButtons.becomeAgent'),
+                              destination: agentHref,
+                              source: 'explore_partner_apps',
+                              app: appItem.name,
+                            });
+                          }}
+                          className="min-h-[42px] px-2.5 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center shadow text-center leading-tight"
+                        >
+                          {t('commonButtons.becomeAgent')}
+                        </Link>
+                      )}
+
+                      {appItem.registration.hostAvailable && hostHref && (
+                        appItem.registration.hostIsExternal ? (
+                          <a
+                            href={hostHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() =>
+                              trackRegistrationClick({
+                                app: appItem.name,
+                                role: 'host',
+                                destination: hostHref,
+                                source: 'explore_partner_apps',
+                              })
+                            }
+                            className="min-h-[42px] px-2.5 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1 hover:bg-primary/5 transition-colors text-center leading-tight"
+                          >
+                            <span>{t('commonButtons.becomeHost')}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={hostHref}
+                            onClick={() => {
+                              trackRegistrationClick({
+                                app: appItem.name,
+                                role: 'host',
+                                destination: hostHref,
+                                source: 'explore_partner_apps',
+                              });
+                              trackCtaClick({
+                                label: t('commonButtons.becomeHost'),
+                                destination: hostHref,
+                                source: 'explore_partner_apps',
+                                app: appItem.name,
+                              });
+                            }}
+                            className="min-h-[42px] px-2.5 py-2 rounded-full border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center hover:bg-primary/5 transition-colors text-center leading-tight"
+                          >
+                            {t('commonButtons.becomeHost')}
+                          </Link>
+                        )
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackAppDownloadClick({
+                            app: appItem.name,
+                            platform: 'modal_open',
+                            source: 'explore_partner_apps',
+                          });
+                          setDownloadApp(appItem);
+                        }}
+                        className="inline-flex items-center gap-1.5 font-bold text-primary dark:text-[#D2BBFF] hover:underline cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{isHi ? 'ऐप डाउनलोड करें' : 'Download App'}</span>
+                      </button>
+
+                      <Link
+                        href={appItem.policy.pageUrl}
+                        className="font-semibold text-on-surface-variant dark:text-[#CBD5E1] hover:text-primary transition-colors"
+                      >
+                        {isHi ? 'नीति देखें →' : 'View Policy →'}
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -172,6 +274,13 @@ export function TrustComplianceSection() {
           </div>
         </div>
       </div>
+
+      <AppDownloadModal
+        app={downloadApp}
+        open={Boolean(downloadApp)}
+        source="explore_partner_apps"
+        onClose={() => setDownloadApp(null)}
+      />
     </section>
   );
 }

@@ -252,7 +252,7 @@ function QuickApplicationFormInner({
             app={appName || 'general'}
             source="form_success"
             message={`Hello Livengage! I just submitted my ${mode === 'agent' ? 'Agent' : 'Host'} application${appName ? ` (${appName})` : ''}.`}
-            className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg transition-colors min-h-[48px]"
+            className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg transition-colors min-h-[48px]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             <span>{t('commonButtons.whatsappChatNow')}</span>

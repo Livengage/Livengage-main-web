@@ -103,7 +103,7 @@ export function MobileStickyBar() {
           app={currentAppSlug || 'general'}
           source="sticky_bar"
           message="Hello Livengage! I want to inquire about joining Livengage."
-          className="h-10 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
+          className="h-10 bg-[#15803D] hover:bg-[#166534] text-white rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
         >
           <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{t('commonButtons.stickyWhatsapp')}</span>

@@ -3,7 +3,7 @@ import { DEFAULT_BLOGS } from '@/data/blogs';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.livengage.com';
-  const lastUpdated = new Date('2026-12-23T12:00:00Z');
+  const lastUpdated = new Date('2026-12-30T12:00:00Z');
 
   const coreRoutes = [
     { path: '', priority: 1.0 },
@@ -13,52 +13,66 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/earning-apps', priority: 0.9 },
     { path: '/services', priority: 0.85 },
     { path: '/blog', priority: 0.85 },
+    { path: '/application-policies', priority: 0.85 },
     { path: '/growth-strategy', priority: 0.8 },
     { path: '/talent-recruitment', priority: 0.8 },
     { path: '/agent-help', priority: 0.75 },
     { path: '/about-us', priority: 0.75 },
     { path: '/contact-us', priority: 0.75 },
-    { path: '/privacy-policy', priority: 0.3 },
-    { path: '/terms-and-conditions', priority: 0.3 },
+    { path: '/agent-guidelines', priority: 0.65 },
+    { path: '/host-guidelines', priority: 0.65 },
+    { path: '/disclaimer', priority: 0.4 },
+    { path: '/cookie-policy', priority: 0.35 },
+    { path: '/privacy-policy', priority: 0.35 },
+    { path: '/terms-and-conditions', priority: 0.35 },
   ];
 
+  // Approved, active partner application pages (excludes unpublished/noindex Poppo Live)
   const appRoutes = [
-    { path: '/vone-app-agency', priority: 0.95 },
+    { path: '/chamet-agency', priority: 0.95 },
     { path: '/chill-chat-agency', priority: 0.95 },
-    { path: '/livestream-agency', priority: 0.9 },
-    { path: '/niki-live-agency', priority: 0.9 },
-    { path: '/chamet-agency', priority: 0.9 },
-    { path: '/bigo-live-agency', priority: 0.85 },
+    { path: '/niki-live-agency', priority: 0.95 },
+    { path: '/vone-app-agency', priority: 0.95 },
+    { path: '/crush-live-agency', priority: 0.95 },
+    { path: '/takka-agency', priority: 0.95 },
+    { path: '/livestream-agency', priority: 0.85 },
+    { path: '/bigo-live-agency', priority: 0.8 },
   ];
 
-  const enPages: MetadataRoute.Sitemap = [...coreRoutes, ...appRoutes].map((r) => ({
+  // Verified published policy pages ONLY (excludes pending Vone/Takka & unpublished Poppo Live)
+  const approvedPolicyRoutes = [
+    { path: '/apps/chamet/policy', priority: 0.85 },
+    { path: '/apps/niki-live/policy', priority: 0.85 },
+    { path: '/apps/crush-live/policy', priority: 0.85 },
+  ];
+
+  const enPages: MetadataRoute.Sitemap = [
+    ...coreRoutes,
+    ...appRoutes,
+    ...approvedPolicyRoutes,
+  ].map((r) => ({
     url: `${baseUrl}${r.path}`,
     lastModified: lastUpdated,
     changeFrequency: r.priority < 0.5 ? ('yearly' as const) : ('weekly' as const),
     priority: r.priority,
   }));
 
-  const hiPages: MetadataRoute.Sitemap = [...coreRoutes, ...appRoutes].map((r) => ({
-    url: `${baseUrl}/hi${r.path}`,
-    lastModified: lastUpdated,
-    changeFrequency: r.priority < 0.5 ? ('yearly' as const) : ('weekly' as const),
-    priority: Math.max(0.3, Number((r.priority - 0.05).toFixed(2))),
-  }));
-
-  const hiDedicatedBlogPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/hi/blog/chill-chat-kya-hai`,
-      lastModified: new Date('2026-12-02T10:00:00Z'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/hi/blog/vone-app-kya-hai`,
-      lastModified: new Date('2026-12-03T10:00:00Z'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+  // Dedicated indexed Hindi landing routes
+  const hiDedicatedRoutes = [
+    { path: '/hi', priority: 0.95 },
+    { path: '/hi/become-an-agent', priority: 0.9 },
+    { path: '/hi/chill-chat-agency', priority: 0.9 },
+    { path: '/hi/vone-app-agency', priority: 0.9 },
+    { path: '/hi/blog/chill-chat-kya-hai', priority: 0.8 },
+    { path: '/hi/blog/vone-app-kya-hai', priority: 0.8 },
   ];
+
+  const hiPages: MetadataRoute.Sitemap = hiDedicatedRoutes.map((r) => ({
+    url: `${baseUrl}${r.path}`,
+    lastModified: lastUpdated,
+    changeFrequency: 'weekly' as const,
+    priority: r.priority,
+  }));
 
   const blogPages: MetadataRoute.Sitemap = DEFAULT_BLOGS.map((blog) => ({
     url: `${baseUrl}/blog/${blog.slug}`,
@@ -76,5 +90,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...enPages, ...hiPages, ...hiDedicatedBlogPages, ...blogPages, ...authorPages];
+  return [...enPages, ...hiPages, ...blogPages, ...authorPages];
 }

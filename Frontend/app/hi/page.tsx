@@ -44,8 +44,8 @@ export default function HindiHomePage() {
       <FaqJsonLd faqs={HINDI_FAQS} />
       <Hero data={HOME_PAGE_DATA.hero} />
       <Stats data={HOME_PAGE_DATA.stats} />
+      <PartnerApps data={{ heading: 'Key Partner Apps' }} />
       <Services data={HOME_PAGE_DATA.services} />
-      <PartnerApps data={{ apps: EXACT_FEATURED_PARTNER_APPS }} />
       <WhyChooseUs data={HOME_PAGE_DATA.whyChooseUs} />
       <TrustComplianceSection />
       <Testimonials data={HOME_PAGE_DATA.testimonials} />

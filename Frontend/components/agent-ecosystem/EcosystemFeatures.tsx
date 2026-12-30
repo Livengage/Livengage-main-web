@@ -43,7 +43,7 @@ export function EcosystemFeatures() {
             </div>
             <div className="mt-10 bg-surface-container-highest dark:bg-black/50 rounded-3xl overflow-hidden h-48 border border-outline-variant/30 dark:border-white/5 relative z-10">
               <Image
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+                src="/images/site/ecosystem-dashboard.webp"
                 alt="Livengage agency analytics dashboard"
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-80"

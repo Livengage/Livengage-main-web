@@ -36,7 +36,7 @@ export function AboutCTA({ data }: AboutCTAProps) {
         <div className="relative bg-gradient-to-br from-[#7C3AED] via-[#DA2676] to-[#FF5E89] dark:from-background dark:via-surface-container-low dark:to-surface-container rounded-[40px] overflow-hidden p-16 md:p-24 text-center shadow-[0_30px_60px_-15px_rgba(218,38,118,0.3)] dark:shadow-2xl dark:border dark:border-white/10 dark:glowing-border group transition-all duration-700 hover:shadow-[0_40px_80px_-15px_rgba(218,38,118,0.5)]">
           
           {/* Animated Background Textures inside the CTA */}
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 mix-blend-overlay"></div>
+          
           
           {/* Dynamic inner orbs */}
           <div className="absolute top-[-20%] left-[-10%] w-[400px] h-[400px] bg-white/20 dark:bg-primary/20 rounded-full blur-[100px] group-hover:scale-150 transition-transform duration-[2000ms]"></div>

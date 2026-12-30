@@ -3,7 +3,7 @@ export const ABOUT_US_PAGE_DATA = {
     badge: 'OUR STORY',
     heading: 'About Livengage: Powering Global Live Streaming Agencies',
     description: 'Empowering ambitious agency partners with enterprise-grade infrastructure, direct platform onboarding, and scalable commission structures.',
-    bgImage: { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80' },
+    bgImage: { url: '/images/site/about-hero.webp' },
     primaryCtaLabel: 'Join as an Agent',
     primaryCtaHref: '/become-an-agent',
     secondaryCtaLabel: 'Explore Agent Program',
@@ -54,7 +54,7 @@ export const ABOUT_US_PAGE_DATA = {
       {
         year: '2021',
         title: 'Global Expansion',
-        description: 'We expanded our operations to over 20 countries, securing major partnerships with Twitch and Bigo Live.',
+        description: 'We expanded our operations to over 20 countries, supporting live-streaming creators and sub-agencies across leading international mobile platforms.',
         statValue: '20+',
         statLabel: 'Countries',
         color: 'secondary',
@@ -64,7 +64,7 @@ export const ABOUT_US_PAGE_DATA = {
         year: '2023',
         title: 'Creator Network Growth',
         description: 'Grew our international creator community across India, Southeast Asia, and the Middle East with structured host training and transparent weekly payouts.',
-        image: { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+        image: { url: '/images/site/about-story.webp' },
         color: 'tertiary',
         layout: 'left'
       },
@@ -86,25 +86,25 @@ export const ABOUT_US_PAGE_DATA = {
       {
         name: 'Sarah Jenkins',
         role: 'Chief Executive Officer',
-        image: { url: 'https://i.pravatar.cc/300?u=sarah' },
+        image: { url: '/images/site/avatar-1.webp' },
         linkedinUrl: 'https://linkedin.com'
       },
       {
         name: 'David Chen',
         role: 'Head of Talent Management',
-        image: { url: 'https://i.pravatar.cc/300?u=david' },
+        image: { url: '/images/site/avatar-2.webp' },
         linkedinUrl: 'https://linkedin.com'
       },
       {
         name: 'Elena Rodriguez',
         role: 'VP of Global Partnerships',
-        image: { url: 'https://i.pravatar.cc/300?u=elena' },
+        image: { url: '/images/site/avatar-3.webp' },
         linkedinUrl: 'https://linkedin.com'
       },
       {
         name: 'Marcus Thorne',
         role: 'Chief Operating Officer',
-        image: { url: 'https://i.pravatar.cc/300?u=marcus' },
+        image: { url: '/images/site/avatar-4.webp' },
         linkedinUrl: 'https://linkedin.com'
       }
     ]

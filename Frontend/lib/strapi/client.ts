@@ -78,6 +78,9 @@ export function getMediaUrl(url: string | null | undefined): string | null {
   if (
     url.startsWith('http') ||
     url.startsWith('//') ||
+    url.startsWith('/images/') ||
+    url.startsWith('/policies/') ||
+    url.startsWith('/captions/') ||
     url.startsWith('/og/') ||
     url.startsWith('/og-image') ||
     url.startsWith('/Dark.') ||

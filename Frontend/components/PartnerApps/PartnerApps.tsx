@@ -1,100 +1,80 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Star } from 'lucide-react';
-import { getMediaUrl } from '@/lib/strapi/client';
-import { resolveAppQuerySlug } from '@/lib/apps';
-import { trackAppClick, trackCtaClick } from '@/lib/analytics';
+import { ArrowUpRight, Download, Play } from 'lucide-react';
+import { HOMEPAGE_PARTNER_APPS, type PartnerAppConfig } from '@/lib/partner-apps-config';
+import {
+  trackAppClick,
+  trackAppDownloadClick,
+  trackCtaClick,
+  trackRegistrationClick,
+} from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
+import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
 
 interface Props {
-  data?: any;
-}
-
-function resolveAppUrl(slug: string): string {
-  if (!slug) return '/services';
-  if (slug.startsWith('/')) return slug;
-  if (slug === 'chill-chat-agency' || slug === 'partner-app-1' || slug === 'chamet') return '/chill-chat-agency';
-  if (slug === 'niki-live-agency' || slug === 'partner-app-2' || slug === 'niki') return '/niki-live-agency';
-  if (slug === 'vone-app-agency' || slug === 'partner-app' || slug === 'vone') return '/vone-app-agency';
-  if (slug === 'livestream-agency' || slug === 'livestream') return '/livestream-agency';
-  if (slug === 'poppo-live-agency' || slug === 'poppo') return '/poppo-live-agency';
-  if (slug.endsWith('-agency')) return `/${slug}`;
-  return `/${slug}-agency`;
-}
-
-function resolveCanonicalKey(slug?: string, title?: string): string {
-  const s = (slug || '').toLowerCase();
-  const t = (title || '').toLowerCase();
-  if (s === 'partner-app-1' || s.includes('chill') || s.includes('chamet') || t.includes('chamet') || t.includes('chill')) {
-    return 'chill-chat-agency';
-  }
-  if (s === 'partner-app-2' || s.includes('niki') || t.includes('niki')) {
-    return 'niki-live-agency';
-  }
-  if (s === 'partner-app' || s.includes('vone') || s.includes('poppo') || t.includes('vone') || t.includes('poppo')) {
-    return 'vone-app-agency';
-  }
-  return s;
-}
-
-function resolveCaptionUrl(directUrl: string): string {
-  const clean = directUrl.replace(/^\//, '');
-  if (clean === 'chill-chat-agency' || clean === 'niki-live-agency' || clean === 'vone-app-agency' || clean === 'chamet-agency' || clean === 'bigo-live-agency') {
-    return `/captions/${clean}.vtt`;
-  }
-  return '/captions/vone-app-agency.vtt';
+  data?: {
+    heading?: string;
+    apps?: unknown[];
+  };
 }
 
 export function PartnerApps({ data }: Props) {
   const { locale, t, dict } = useI18n();
-  const appsData = data as any;
-  if (!appsData || !appsData.apps || appsData.apps.length === 0) return null;
+  const isHi = locale === 'hi';
+  const [downloadApp, setDownloadApp] = useState<PartnerAppConfig | null>(null);
 
-  const heading =
-    locale === 'hi'
-      ? dict.partnerApps.featuredHeading
-      : appsData.heading || dict.partnerApps.featuredHeading;
+  const heading = isHi
+    ? dict.partnerApps.featuredHeading
+    : data?.heading || 'Key Partner Apps';
+
+  const subtitle = isHi
+    ? 'अपना पसंदीदा लाइव स्ट्रीमिंग प्लेटफॉर्म चुनें — सीधे एजेंट/होस्ट रजिस्ट्रेशन, आधिकारिक ऐप डाउनलोड और संपूर्ण नीति विवरण एक ही स्थान पर।'
+    : 'Explore our five core live-streaming partner platforms with official logos, verified downloads, policy guides, and direct registration.';
 
   return (
-    <section className="py-[100px] overflow-hidden bg-[#F4F6FF] dark:bg-[#060913] relative border-y border-outline-variant/20 dark:border-white/5 transform-gpu">
-      {/* Premium Fancy Background */}
-      <div className="absolute inset-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.05] dark:opacity-[0.15]"></div>
+    <section
+      id="partner-apps"
+      className="py-20 md:py-[96px] overflow-x-clip bg-[#F4F6FF] dark:bg-[#060913] relative border-y border-outline-variant/20 dark:border-white/5"
+    >
+      {/* Subtle Ambient Orbs (no external texture requests) */}
+      <div className="absolute top-[-15%] left-[-8%] w-[44vw] h-[44vw] max-w-[520px] max-h-[520px] bg-primary/20 dark:bg-primary/25 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-15%] right-[-8%] w-[44vw] h-[44vw] max-w-[520px] max-h-[520px] bg-[#E11D48]/15 dark:bg-[#E11D48]/20 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Glowing Ambient Orbs */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-primary/30 dark:bg-primary/30 rounded-full blur-[120px] opacity-70 animate-pulse"></div>
-      <div className="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-[#E11D48]/30 dark:bg-[#E11D48]/20 rounded-full blur-[120px] opacity-70 animate-pulse" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute top-[20%] left-[40%] w-[300px] h-[300px] bg-secondary/40 dark:bg-secondary-container/20 rounded-full blur-[100px] opacity-50"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary dark:text-[#D2BBFF] text-xs font-bold uppercase tracking-widest mb-4">
+            {isHi ? '5 प्रमुख पार्टनर ऐप्स' : '5 Core Partner Applications'}
+          </span>
+          <h2 className="font-display-md text-3xl sm:text-4xl md:text-5xl font-black text-on-surface dark:text-white tracking-tight mb-4">
+            {heading}
+          </h2>
+          <p className="text-sm sm:text-base md:text-lg text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
+            {subtitle}
+          </p>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {heading && (
-          <h2 className="font-display-md text-display-md mb-16 text-center text-on-surface dark:text-white">{heading}</h2>
-        )}
-        <div className={`flex flex-col lg:flex-row lg:h-[600px] gap-4 ${appsData.apps.length > 4 ? 'lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:pb-4 [&::-webkit-scrollbar]:hidden' : ''}`}>
-          {appsData.apps.map((app: any, idx: number) => {
-            const hero = app.hero || {};
-            const videoPreview = app.videoPreview || {};
-            const bgUrl = hero.heroImage?.url;
-            const resolvedBgUrl = bgUrl ? (getMediaUrl(bgUrl) as string) : undefined;
-            const videoUrl = videoPreview.video?.url;
-            const directUrl = resolveAppUrl(app.slug);
-            const canonicalKey = resolveCanonicalKey(app.slug, app.title);
-            const displayTitle =
-              locale === 'hi'
-                ? (dict.partnerApps.featuredTitles as Record<string, string>)[canonicalKey] || app.title
-                : app.title;
-            const displayDescription =
-              locale === 'hi'
-                ? (dict.partnerApps.featuredDescriptions as Record<string, string>)[canonicalKey] || hero.description
-                : hero.description;
-            const captionUrl = resolveCaptionUrl(directUrl);
-            const appQuery = resolveAppQuerySlug(app.slug || app.title);
-            const hostHref = appQuery ? `/become-a-host?app=${appQuery}#apply` : '/become-a-host#apply';
-            const agentHref = appQuery ? `/become-an-agent?app=${appQuery}#apply` : '/become-an-agent#apply';
+        {/* Balanced 5-app Desktop / 2-3 col Tablet / Stacked Mobile Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {HOMEPAGE_PARTNER_APPS.map((app, idx) => {
+            const displayTitle = isHi ? app.displayName.hi : app.displayName.en;
+            const displayDescription = isHi
+              ? app.content.shortDescription.hi
+              : app.content.shortDescription.en;
+            const alias = app.regionalAlias
+              ? isHi
+                ? app.regionalAlias.hi
+                : app.regionalAlias.en
+              : null;
+
+            const agentHref = app.registration.agentUrl || `/become-an-agent?app=${app.querySlug}#apply`;
+            const hostHref = app.registration.hostUrl;
 
             return (
-              <div
-                key={idx}
+              <article
+                key={app.id}
                 onMouseEnter={(e) => {
                   const vid = e.currentTarget.querySelector('video');
                   if (vid) vid.play().catch(() => {});
@@ -103,132 +83,271 @@ export function PartnerApps({ data }: Props) {
                   const vid = e.currentTarget.querySelector('video');
                   if (vid) vid.pause();
                 }}
-                className={`app-wheel-card relative flex-1 min-w-[200px] min-h-[300px] sm:min-h-[340px] lg:h-full rounded-2xl overflow-hidden p-6 lg:p-8 group shadow-lg transition-all duration-500 ease-in-out
-                  ${appsData.apps.length > 4 ? 'lg:flex-none lg:w-[280px] lg:snap-center' : ''}
-                `}
+                className="group relative flex flex-col rounded-3xl overflow-hidden bg-surface-container-lowest dark:bg-[#130824] border border-outline-variant/30 dark:border-white/10 shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 h-full"
               >
-                {/* Full card & video click area linking to dedicated partner app landing page */}
-                <Link
-                  href={directUrl}
-                  aria-label={locale === 'hi' ? `${displayTitle} विवरण` : `${displayTitle} details`}
-                  onClick={() =>
-                    trackAppClick({
-                      app: app.title,
-                      action: 'card',
-                      source: 'featured_partner_apps',
-                      destination: directUrl,
-                    })
-                  }
-                  className="absolute inset-0 z-10 rounded-2xl"
-                />
-
-                {/* Background Image (Default) */}
-                {resolvedBgUrl && (
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105 pointer-events-none"
-                    style={{ backgroundImage: `url('${resolvedBgUrl}')` }}
-                  />
-                )}
-
-                {/* Hover Video (desktop) / Preview Video with poster & caption track */}
-                {videoUrl && (
-                  <video
-                    src={getMediaUrl(videoUrl) as string}
-                    poster={resolvedBgUrl}
-                    preload="none"
-                    loop
-                    muted
-                    playsInline
-                    aria-label={
-                      locale === 'hi'
-                        ? `${displayTitle} लाइव स्ट्रीमिंग ऐप प्रीव्यू वीडियो`
-                        : `${displayTitle} live streaming app preview video`
+                {/* Visual Media Header (Clickable to Internal Page + Preserved Hover Video) */}
+                <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#0E071B]">
+                  <Link
+                    href={app.routePath}
+                    aria-label={isHi ? `${displayTitle} विवरण देखें` : `Explore ${displayTitle} agency details`}
+                    onClick={() =>
+                      trackAppClick({
+                        app: app.name,
+                        action: 'card',
+                        source: 'featured_partner_apps',
+                        destination: app.routePath,
+                      })
                     }
-                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 lg:group-hover:opacity-100 pointer-events-none"
+                    className="block relative w-full h-full"
                   >
-                    <track
-                      kind="captions"
-                      src={captionUrl}
-                      srcLang="en"
-                      label="English captions"
-                      default
+                    <Image
+                      src={app.cardImage}
+                      alt={`${app.name} official partner application preview`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 240px"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
                     />
-                  </video>
-                )}
 
-                {/* Gradient Overlay for Text Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20 pointer-events-none" />
+                    {app.videoUrl && (
+                      <video
+                        src={app.videoUrl}
+                        poster={app.cardImage}
+                        preload="none"
+                        loop
+                        muted
+                        playsInline
+                        aria-label={
+                          isHi
+                            ? `${displayTitle} लाइव स्ट्रीमिंग ऐप प्रीव्यू वीडियो`
+                            : `${displayTitle} live streaming app preview video`
+                        }
+                        className="absolute inset-0 w-full h-full object-cover opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                      >
+                        {app.captionUrl && (
+                          <track
+                            kind="captions"
+                            src={app.captionUrl}
+                            srcLang="en"
+                            label="English captions"
+                            default
+                          />
+                        )}
+                      </video>
+                    )}
 
-                <div className="relative z-20 h-full min-h-[252px] sm:min-h-[292px] lg:min-h-0 flex flex-col justify-between gap-4 pointer-events-none">
-                  {/* Top / Header section */}
-                  <div className="flex w-full lg:flex-col lg:items-start items-center gap-4 lg:gap-0 transition-transform duration-500">
-                    <div className="w-12 h-12 lg:w-16 lg:h-16 shrink-0 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center lg:mb-8 border border-white/30 lg:group-hover:bg-white lg:group-hover:text-primary transition-colors">
-                      <Star className="w-6 h-6 lg:w-8 lg:h-8 text-white lg:group-hover:text-primary transition-colors fill-white/20" aria-hidden="true" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10 pointer-events-none" />
+
+                    {/* Top Row: Official App Logo + Index Badge */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+                      <div className="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-lg border border-white/40 flex items-center justify-center shrink-0">
+                        <Image
+                          src={app.logo}
+                          alt={`${app.name} official logo`}
+                          width={40}
+                          height={40}
+                          className="w-full h-full object-contain rounded-lg"
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        {app.videoUrl && (
+                          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm text-white border border-white/25">
+                            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                          </span>
+                        )}
+                        <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-xs font-extrabold tracking-wider border border-white/20">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </div>
                     </div>
-                    <h3 className="font-headline-lg text-xl lg:text-2xl font-black uppercase tracking-tighter text-white drop-shadow-md lg:mb-4 pr-10 lg:pr-0">
-                      {displayTitle}
-                    </h3>
-                  </div>
 
-                  {/* Description & Dual CTAs (Become a Host / Become an Agent) */}
-                  <div className="flex flex-col gap-3 transition-all duration-500 max-lg:translate-y-0 max-lg:opacity-100 lg:translate-y-2 lg:opacity-95 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 pointer-events-auto">
-                    <p className="text-white/90 max-w-xs drop-shadow text-sm leading-relaxed line-clamp-3">
+                    {/* App Name overlaid cleanly at bottom of media */}
+                    <div className="absolute bottom-3 left-3.5 right-3.5 pointer-events-none">
+                      <h3 className="font-headline-lg text-xl font-black text-white tracking-tight leading-tight drop-shadow">
+                        {displayTitle}
+                      </h3>
+                      {alias && (
+                        <p className="text-[11px] font-semibold text-white/85 mt-0.5 line-clamp-1">
+                          {alias}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                </div>
+
+                {/* Card Body: Description & Actions */}
+                <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-4">
+                  <div className="space-y-2.5">
+                    <p className="text-xs sm:text-sm text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed line-clamp-3">
                       {displayDescription}
                     </p>
-                    <div className="grid grid-cols-2 gap-2.5 pt-1">
+
+                    <Link
+                      href={app.routePath}
+                      onClick={() =>
+                        trackAppClick({
+                          app: app.name,
+                          action: 'card',
+                          source: 'featured_partner_apps',
+                          destination: app.routePath,
+                        })
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-[#D2BBFF] hover:underline"
+                    >
+                      <span>{t('commonButtons.viewDetails')}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  {/* Registration + Separate Download Buttons */}
+                  <div className="flex flex-col gap-2 pt-2 border-t border-outline-variant/20 dark:border-white/10">
+                    {/* Agent Registration Button */}
+                    {app.registration.agentAvailable &&
+                      (app.registration.agentIsExternal ? (
+                        <a
+                          href={agentHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            trackRegistrationClick({
+                              app: app.name,
+                              role: 'agent',
+                              destination: agentHref,
+                              source: 'featured_partner_apps',
+                            });
+                            trackAppClick({
+                              app: app.name,
+                              action: 'agent_bano',
+                              source: 'featured_partner_apps',
+                              destination: agentHref,
+                            });
+                          }}
+                          className="w-full min-h-[42px] px-3 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-opacity"
+                        >
+                          <span>{t('commonButtons.becomeAgent')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={agentHref}
+                          onClick={() => {
+                            trackRegistrationClick({
+                              app: app.name,
+                              role: 'agent',
+                              destination: agentHref,
+                              source: 'featured_partner_apps',
+                            });
+                            trackCtaClick({
+                              label: t('commonButtons.becomeAgent'),
+                              destination: agentHref,
+                              source: 'featured_partner_apps',
+                              app: app.name,
+                            });
+                          }}
+                          className="w-full min-h-[42px] px-3 py-2 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-md hover:opacity-95 transition-opacity"
+                        >
+                          {t('commonButtons.becomeAgent')}
+                        </Link>
+                      ))}
+
+                    {/* Host Registration Button (ONLY rendered when approved & available!) */}
+                    {app.registration.hostAvailable && hostHref ? (
+                      app.registration.hostIsExternal ? (
+                        <a
+                          href={hostHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            trackRegistrationClick({
+                              app: app.name,
+                              role: 'host',
+                              destination: hostHref,
+                              source: 'featured_partner_apps',
+                            });
+                            trackAppClick({
+                              app: app.name,
+                              action: 'host_bano',
+                              source: 'featured_partner_apps',
+                              destination: hostHref,
+                            });
+                          }}
+                          className="w-full min-h-[42px] px-3 py-2 rounded-full bg-surface-container dark:bg-white/10 border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center gap-1.5 hover:bg-surface-container-high dark:hover:bg-white/15 transition-colors"
+                        >
+                          <span>{t('commonButtons.becomeHost')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={hostHref}
+                          onClick={() => {
+                            trackRegistrationClick({
+                              app: app.name,
+                              role: 'host',
+                              destination: hostHref,
+                              source: 'featured_partner_apps',
+                            });
+                            trackCtaClick({
+                              label: t('commonButtons.becomeHost'),
+                              destination: hostHref,
+                              source: 'featured_partner_apps',
+                              app: app.name,
+                            });
+                          }}
+                          className="w-full min-h-[42px] px-3 py-2 rounded-full bg-surface-container dark:bg-white/10 border border-outline-variant/50 dark:border-white/20 text-on-surface dark:text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-white/15 transition-colors"
+                        >
+                          {t('commonButtons.becomeHost')}
+                        </Link>
+                      )
+                    ) : (
                       <Link
-                        href={hostHref}
-                        onClick={() => {
+                        href={app.routePath}
+                        onClick={() =>
                           trackAppClick({
-                            app: app.title,
-                            action: 'host_bano',
-                            source: 'featured_partner_apps',
-                            destination: hostHref,
-                          });
-                          trackCtaClick({
-                            label: t('commonButtons.becomeHost'),
-                            destination: hostHref,
-                            source: 'featured_partner_apps',
-                            app: app.title,
-                          });
-                        }}
-                        className="min-h-[44px] px-2.5 py-2.5 rounded-full bg-white text-[#0F172A] border border-gray-200 font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors leading-tight"
+                            app: app.name,
+                            action: 'card',
+                            source: 'featured_partner_apps_agent_info',
+                            destination: app.routePath,
+                          })
+                        }
+                        className="w-full min-h-[42px] px-3 py-2 rounded-full bg-surface-container dark:bg-white/10 border border-outline-variant/40 dark:border-white/15 text-on-surface dark:text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center hover:bg-surface-container-high dark:hover:bg-white/15 transition-colors"
                       >
-                        {t('commonButtons.becomeHost')}
+                        {isHi ? 'एजेंसी विवरण देखें' : 'Agency Program Guide'}
                       </Link>
-                      <Link
-                        href={agentHref}
-                        onClick={() => {
-                          trackAppClick({
-                            app: app.title,
-                            action: 'agent_bano',
-                            source: 'featured_partner_apps',
-                            destination: agentHref,
-                          });
-                          trackCtaClick({
-                            label: t('commonButtons.becomeAgent'),
-                            destination: agentHref,
-                            source: 'featured_partner_apps',
-                            app: app.title,
-                          });
-                        }}
-                        className="min-h-[44px] px-2.5 py-2.5 rounded-full btn-gradient text-white font-bold text-xs sm:text-sm text-center inline-flex items-center justify-center shadow-lg hover:opacity-95 transition-opacity leading-tight"
-                      >
-                        {t('commonButtons.becomeAgent')}
-                      </Link>
-                    </div>
+                    )}
+
+                    {/* Dedicated Download App Button (separate from registration links) */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackAppDownloadClick({
+                          app: app.name,
+                          platform: 'modal_open',
+                          source: 'featured_partner_apps',
+                        });
+                        setDownloadApp(app);
+                      }}
+                      className="w-full min-h-[40px] px-3 py-2 rounded-full border border-primary/35 dark:border-[#D2BBFF]/30 text-primary dark:text-[#D2BBFF] hover:bg-primary/10 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{isHi ? 'ऐप डाउनलोड करें' : 'Download App'}</span>
+                    </button>
                   </div>
                 </div>
-
-                {/* Index Number */}
-                <div className="absolute top-6 right-6 lg:top-8 lg:right-8 text-2xl lg:text-4xl font-display-md text-white/50 lg:group-hover:text-white/80 transition-colors drop-shadow-md pointer-events-none z-20">
-                  {String(idx + 1).padStart(2, '0')}
-                </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
+
+      {/* Accessible Native Dialog for Official App Downloads */}
+      <AppDownloadModal
+        app={downloadApp}
+        open={Boolean(downloadApp)}
+        source="homepage_partner_apps"
+        onClose={() => setDownloadApp(null)}
+      />
     </section>
   );
 }

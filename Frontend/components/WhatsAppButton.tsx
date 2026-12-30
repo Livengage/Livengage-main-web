@@ -29,7 +29,7 @@ export function WhatsAppButton() {
       source="floating_button"
       message="Hello, I have a query regarding Livengage!"
       ariaLabel={label}
-      className={`fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-2.5 bg-[#25D366] text-white rounded-full shadow-xl hover:bg-[#128C7E] hover:scale-105 transition-all duration-300 font-bold text-sm ${
+      className={`fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-2.5 bg-[#15803D] text-white rounded-full shadow-xl hover:bg-[#166534] hover:scale-105 transition-all duration-300 font-bold text-sm ${
         collapsedOnMobile
           ? 'w-12 h-12 justify-center p-0 md:w-auto md:h-auto md:px-5 md:py-3.5'
           : 'px-4 py-3 md:px-5 md:py-3.5'
