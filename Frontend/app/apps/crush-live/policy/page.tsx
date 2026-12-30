@@ -14,9 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
     enTitle: 'Crush Live Host & Agency Policy Guide (A1–A5 Commission) – Livengage',
     enDescription:
       'Official Crush Live Policy Guide: A1–A5 agency commissions (4%–20%), 7-Day Task, Golden Host $40/$80 tasks, Weekly Rankings, 24-hour $10 withdrawals, and PDF download.',
-    hiTitle: 'Crush Live होस्ट और एजेंसी नीति गाइड (A1–A5 कमीशन) – Livengage',
+    hiTitle: 'Crush Live Host aur Agency Policy Guide (A1–A5 Commission) – Livengage',
     hiDescription:
-      'Crush Live की संपूर्ण नीति: A1–A5 एजेंसी कमीशन (4%–20%), 7-डे टास्क, गोल्डन होस्ट, साप्ताहिक रैंकिंग, 24 घंटे में विथड्रॉल और PDF डाउनलोड।',
+      'Crush Live ki poori policy: A1–A5 agency commission (4%–20%), 7-Day Task, Golden Host, weekly ranking, 24 ghante mein withdrawal aur PDF download.',
   });
 }
 

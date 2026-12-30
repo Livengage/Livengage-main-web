@@ -14,9 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
     enTitle: 'NIKI Live Host, Agency & Coin Seller Policy Guide – Livengage',
     enDescription:
       'Official NIKI Live Policy Guide: weekly Monday 4%–20% agency commission levels (D–SS), Growth Rewards Levels 0–10, anti-poaching rules, Coin Seller policy, and PDF download.',
-    hiTitle: 'NIKI Live होस्ट, एजेंसी और कॉइन सेलर नीति गाइड – Livengage',
+    hiTitle: 'NIKI Live Host, Agency aur Coin Seller Policy Guide – Livengage',
     hiDescription:
-      'NIKI Live की संपूर्ण नीति: साप्ताहिक 4%–20% एजेंसी कमीशन (D–SS), ग्रोथ रिवार्ड्स, एंटी-पोचिंग नियम, कॉइन सेलर नीति और PDF डाउनलोड।',
+      'NIKI Live ki poori policy: weekly 4%–20% agency commission (D–SS), Growth Rewards, anti-poaching rules, Coin Seller policy aur PDF download.',
   });
 }
 

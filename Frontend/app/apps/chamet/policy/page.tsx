@@ -14,9 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
     enTitle: 'Chamet Host & Agency Policy Guide (5%–24% Commission) – Livengage',
     enDescription:
       'Official Chamet (Chill Chat India) Host & Agency Policy Guide: 5%–24% 30-day rolling commission slabs, daily $10 withdrawals, MetWallet setup, cover photo standards, and PDF download.',
-    hiTitle: 'Chamet होस्ट और एजेंसी नीति गाइड (5%–24% कमीशन) – Livengage',
+    hiTitle: 'Chamet Host aur Agency Policy Guide (5%–24% Commission) – Livengage',
     hiDescription:
-      'Chamet (भारत में Chill Chat) की संपूर्ण होस्ट एवं एजेंसी नीति: 5%–24% रोलिंग कमीशन स्लैब, दैनिक $10 विथड्रॉल, MetWallet सेटअप और PDF डाउनलोड।',
+      'Chamet (India mein Chill Chat) ki poori Host aur Agency Policy: 5%–24% rolling commission slabs, daily $10 withdrawal, MetWallet setup aur PDF download.',
   });
 }
 

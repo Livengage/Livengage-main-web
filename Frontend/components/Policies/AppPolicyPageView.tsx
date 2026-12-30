@@ -51,7 +51,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
       {policy.status === 'unpublished' && (
         <div className="bg-amber-600 text-white py-3 px-4 text-center text-xs sm:text-sm font-bold">
           {isHi
-            ? 'संदर्भ नीति पृष्ठ (अप्रकाशित ड्राफ्ट) — स्वीकृति मिलने तक सार्वजनिक नेविगेशन और सर्च इंडेक्स से बाहर।'
+            ? 'Reference Policy Page (Unpublished Draft) — Approval milne tak public navigation aur search index se bahar.'
             : 'Internal Policy Reference (Unpublished / Noindex) — Excluded from public navigation and search indexing until approved.'}
         </div>
       )}
@@ -71,10 +71,10 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
               <span>
                 {policy.status === 'unpublished'
                   ? isHi
-                    ? 'सभी ऐप नीतियों पर लौटें'
+                    ? 'Sabhi App Policies par wapas jayein'
                     : 'Back to Application Policies'
                   : isHi
-                    ? `${displayName} पेज पर लौटें`
+                    ? `${displayName} page par wapas jayein`
                     : `Back to ${displayName} Agency Page`}
               </span>
             </Link>
@@ -88,14 +88,14 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
               <span>
                 {policy.status === 'verified'
                   ? isHi
-                    ? 'आधिकारिक नीति दस्तावेज़ से सत्यापित'
+                    ? 'Official Policy Document se Verified'
                     : 'Verified Policy Guide'
                   : policy.status === 'pending'
                     ? isHi
-                      ? 'नीति दस्तावेज़ लंबित'
+                      ? 'Policy Document Pending hai'
                       : 'Policy Document Pending'
                     : isHi
-                      ? 'संदर्भ ड्राफ्ट'
+                      ? 'Reference Draft'
                       : 'Reference Draft'}
               </span>
             </span>
@@ -115,7 +115,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
               </div>
               <div className="space-y-2">
                 <h1 className="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
-                  {isHi ? `${displayName} नीति एवं नियम गाइड` : `${displayName} Official Policy Guide`}
+                  {isHi ? `${displayName} Official Policy Guide` : `${displayName} Official Policy Guide`}
                 </h1>
                 <p style={{ color: p.heroSoft }} className="text-sm sm:text-base max-w-2xl leading-relaxed">
                   {isHi ? policy.overview.hi : policy.overview.en}
@@ -143,7 +143,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-extrabold text-sm shadow-lg hover:opacity-95 transition-opacity min-h-[48px]"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>{isHi ? 'नीति PDF डाउनलोड करें' : 'Download Policy PDF'}</span>
+                  <span>{isHi ? 'Policy PDF Download karein' : 'Download Policy PDF'}</span>
                 </a>
               )}
 
@@ -163,7 +163,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
                     }
                     className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full bg-white text-[#0F172A] border border-black/15 font-extrabold text-sm shadow-md hover:bg-gray-50 transition-colors min-h-[48px]"
                   >
-                    <span>{t('commonButtons.becomeAgent')}</span>
+                    <span>{isHi ? 'Agent Banein' : t('commonButtons.becomeAgent')}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 ) : (
@@ -171,7 +171,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
                     href={agentHref}
                     className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full bg-white text-[#0F172A] border border-black/15 font-extrabold text-sm shadow-md hover:bg-gray-50 transition-colors min-h-[48px]"
                   >
-                    <span>{t('commonButtons.becomeAgent')}</span>
+                    <span>{isHi ? 'Agent Banein' : t('commonButtons.becomeAgent')}</span>
                   </Link>
                 )
               )}
@@ -202,12 +202,12 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
         {/* Quick Jump Links */}
         {policy.sections.length > 1 && (
           <nav
-            aria-label={isHi ? 'नीति अनुभाग' : 'Policy sections'}
+            aria-label={isHi ? 'Policy sections' : 'Policy sections'}
             className="flex flex-wrap items-center gap-2.5 p-4 rounded-2xl bg-surface-container-low dark:bg-white/5 border border-outline-variant/30 dark:border-white/10"
           >
             <span className="text-xs font-extrabold uppercase tracking-wider text-on-surface-variant mr-2 inline-flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-              {isHi ? 'अनुभाग:' : 'Jump to:'}
+              {isHi ? 'Section:' : 'Jump to:'}
             </span>
             {policy.sections.map((sec) => (
               <a
@@ -336,7 +336,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
             {sec.images && sec.images.length > 0 && (
               <div className="pt-4 space-y-3">
                 <h3 className="font-bold text-sm uppercase tracking-wider text-on-surface-variant dark:text-[#CBD5E1]">
-                  {isHi ? 'आधिकारिक स्टेप-बाय-स्टेप गाइड स्क्रीनशॉट्स' : 'Official Visual Walkthrough Screenshots'}
+                  {isHi ? 'Official Step-by-Step Guide Screenshots' : 'Official Visual Walkthrough Screenshots'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {sec.images.map((img, iIdx) => (
@@ -369,7 +369,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
         {policy.faqs.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-display-md text-2xl sm:text-3xl font-black text-on-surface dark:text-white">
-              {isHi ? 'नीति से जुड़े सामान्य प्रश्न' : 'Policy Frequently Asked Questions'}
+              {isHi ? 'Policy se jude Sawal-Jawab (FAQ)' : 'Policy Frequently Asked Questions'}
             </h2>
             <div className="space-y-3">
               {policy.faqs.map((faq, idx) => (
@@ -411,7 +411,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full btn-gradient text-white font-bold text-sm shadow-md min-h-[46px]"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
-                <span>{isHi ? 'आधिकारिक PDF डाउनलोड करें' : 'Download Full Policy PDF'}</span>
+                <span>{isHi ? 'Official PDF Download karein' : 'Download Full Policy PDF'}</span>
               </a>
             )}
             <TrackedWhatsAppLink
@@ -421,7 +421,7 @@ export function AppPolicyPageView({ app, policy }: AppPolicyPageViewProps) {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-md transition-colors min-h-[46px]"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>{isHi ? 'WhatsApp पर नीति सहायता' : 'Policy Help on WhatsApp'}</span>
+              <span>{isHi ? 'WhatsApp par Policy Help' : 'Policy Help on WhatsApp'}</span>
             </TrackedWhatsAppLink>
           </div>
         </section>
