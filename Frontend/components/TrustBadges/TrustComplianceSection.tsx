@@ -13,6 +13,7 @@ import {
 } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
 import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
+import { PolicyDownloadDropdown } from '@/components/PartnerApps/PolicyDownloadDropdown';
 
 const ICONS = [ShieldCheck, CreditCard, Headphones, Lock];
 
@@ -21,6 +22,7 @@ export function TrustComplianceSection() {
   const isHi = locale === 'hi';
   const features = dict.home.trustFeatures;
   const [downloadApp, setDownloadApp] = useState<PartnerAppConfig | null>(null);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
 
   return (
     <section className="py-[90px] relative overflow-hidden bg-surface-container-lowest/60 dark:bg-[#070110]/80 border-t border-outline-variant/30 dark:border-white/5">
@@ -103,16 +105,25 @@ export function TrustComplianceSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {HOMEPAGE_PARTNER_APPS.map((appItem) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {HOMEPAGE_PARTNER_APPS.map((appItem, idx) => {
               const displayLabel = isHi ? appItem.displayName.hi : appItem.displayName.en;
               const agentHref = appItem.registration.agentUrl || `/become-an-agent?app=${appItem.querySlug}#apply`;
               const hostHref = appItem.registration.hostUrl;
+              const isDropdownOpen = openDropdownId === appItem.id;
+              const gridPlacementClass =
+                idx === 3
+                  ? 'lg:col-span-2 lg:col-start-2'
+                  : idx === 4
+                    ? 'sm:max-lg:col-span-2 sm:max-lg:w-full sm:max-lg:max-w-[calc(50%-0.5rem)] sm:max-lg:mx-auto lg:col-span-2 lg:col-start-4'
+                    : 'lg:col-span-2';
 
               return (
                 <div
                   key={appItem.id}
-                  className="rounded-2xl border border-outline-variant/30 dark:border-white/10 bg-surface dark:bg-white/5 p-5 flex flex-col justify-between gap-4 hover:border-primary/50 transition-colors"
+                  className={`${gridPlacementClass} ${
+                    isDropdownOpen ? 'z-40' : 'z-10'
+                  } relative rounded-2xl border border-outline-variant/30 dark:border-white/10 bg-surface dark:bg-white/5 p-5 flex flex-col justify-between gap-4 hover:border-primary/50 transition-colors`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
@@ -139,21 +150,13 @@ export function TrustComplianceSection() {
                         </p>
                       </div>
                     </div>
-                    <Link
-                      href={appItem.routePath}
-                      onClick={() =>
-                        trackAppClick({
-                          app: appItem.name,
-                          action: 'card',
-                          source: 'explore_partner_apps',
-                          destination: appItem.routePath,
-                        })
-                      }
-                      className="text-xs font-bold text-primary dark:text-[#FF5E89] hover:underline shrink-0 inline-flex items-center gap-1"
-                    >
-                      <span>{t('commonButtons.viewDetails')}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
+                    <PolicyDownloadDropdown
+                      app={appItem}
+                      source="explore_partner_apps"
+                      variant="surface"
+                      onOpenAppDownload={(targetApp) => setDownloadApp(targetApp)}
+                      onOpenChange={(isOpen) => setOpenDropdownId(isOpen ? appItem.id : null)}
+                    />
                   </div>
 
                   <div className="space-y-2">

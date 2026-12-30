@@ -11,6 +11,7 @@ import {
 } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
 import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
+import { PolicyDownloadDropdown } from '@/components/PartnerApps/PolicyDownloadDropdown';
 
 const FAQS_DATA = {
   en: [
@@ -54,6 +55,7 @@ export function EarningAppsView() {
   const ea = dict.earningApps;
   const faqs = isHindi ? FAQS_DATA.hi : FAQS_DATA.en;
   const [downloadApp, setDownloadApp] = useState<PartnerAppConfig | null>(null);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
 
   return (
     <section className="px-6 md:px-12 max-w-7xl mx-auto py-16">
@@ -67,19 +69,28 @@ export function EarningAppsView() {
         <p className="text-on-surface-variant text-lg leading-relaxed">{ea.subtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-20">
-        {HOMEPAGE_PARTNER_APPS.map((app) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7 mb-20">
+        {HOMEPAGE_PARTNER_APPS.map((app, idx) => {
           const displayName = isHindi ? app.displayName.hi : app.displayName.en;
           const agentHref = app.registration.agentUrl || `/become-an-agent?app=${app.querySlug}#apply`;
           const hostHref = app.registration.hostUrl;
+          const isDropdownOpen = openDropdownId === app.id;
+          const gridPlacementClass =
+            idx === 3
+              ? 'lg:col-span-2 lg:col-start-2'
+              : idx === 4
+                ? 'md:max-lg:col-span-2 md:max-lg:w-full md:max-lg:max-w-[calc(50%-0.875rem)] md:max-lg:mx-auto lg:col-span-2 lg:col-start-4'
+                : 'lg:col-span-2';
 
           return (
             <div
               key={app.id}
-              className="glass-card p-7 rounded-3xl border border-outline-variant/30 flex flex-col justify-between gap-6 hover:border-primary/50 transition-all hover:-translate-y-1"
+              className={`${gridPlacementClass} ${
+                isDropdownOpen ? 'z-40' : 'z-10'
+              } relative glass-card p-7 rounded-3xl border border-outline-variant/30 flex flex-col justify-between gap-6 hover:border-primary/50 transition-all`}
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-2xl bg-white p-1.5 border border-black/10 shrink-0 shadow-xs">
                       <Image
@@ -101,6 +112,13 @@ export function EarningAppsView() {
                       )}
                     </div>
                   </div>
+                  <PolicyDownloadDropdown
+                    app={app}
+                    source="earning_apps"
+                    variant="surface"
+                    onOpenAppDownload={(targetApp) => setDownloadApp(targetApp)}
+                    onOpenChange={(isOpen) => setOpenDropdownId(isOpen ? app.id : null)}
+                  />
                 </div>
 
                 <p className="text-sm text-on-surface-variant leading-relaxed">

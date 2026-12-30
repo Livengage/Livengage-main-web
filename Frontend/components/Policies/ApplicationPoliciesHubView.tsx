@@ -1,15 +1,20 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, Download, FileText, ShieldCheck } from 'lucide-react';
-import { HOMEPAGE_PARTNER_APPS } from '@/lib/partner-apps-config';
+import { HOMEPAGE_PARTNER_APPS, type PartnerAppConfig } from '@/lib/partner-apps-config';
 import { trackPolicyPdfDownload } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n';
+import { AppDownloadModal } from '@/components/PartnerApps/AppDownloadModal';
+import { PolicyDownloadDropdown } from '@/components/PartnerApps/PolicyDownloadDropdown';
 
 export function ApplicationPoliciesHubView() {
   const { locale } = useI18n();
   const isHi = locale === 'hi';
+  const [downloadApp, setDownloadApp] = useState<PartnerAppConfig | null>(null);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-background text-on-background pt-28 pb-24 overflow-x-clip">
@@ -29,17 +34,26 @@ export function ApplicationPoliciesHubView() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {HOMEPAGE_PARTNER_APPS.map((app) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {HOMEPAGE_PARTNER_APPS.map((app, idx) => {
             const isVerified = app.policy.status === 'verified';
+            const isDropdownOpen = openDropdownId === app.id;
+            const gridPlacementClass =
+              idx === 3
+                ? 'lg:col-span-2 lg:col-start-2'
+                : idx === 4
+                  ? 'md:max-lg:col-span-2 md:max-lg:w-full md:max-lg:max-w-[calc(50%-0.75rem)] md:max-lg:mx-auto lg:col-span-2 lg:col-start-4'
+                  : 'lg:col-span-2';
             return (
               <article
                 key={app.id}
-                className="rounded-3xl bg-surface-container-lowest dark:bg-[#140724] border border-outline-variant/30 dark:border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-sm hover:border-primary/50 transition-colors"
+                className={`${gridPlacementClass} ${
+                  isDropdownOpen ? 'z-40' : 'z-10'
+                } relative rounded-3xl bg-surface-container-lowest dark:bg-[#140724] border border-outline-variant/30 dark:border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-sm hover:border-primary/50 transition-colors`}
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-12 h-12 rounded-2xl bg-white p-1.5 border border-black/10 shrink-0 shadow-xs">
                         <Image
                           src={app.logo}
@@ -49,8 +63,8 @@ export function ApplicationPoliciesHubView() {
                           className="w-full h-full object-contain rounded-lg"
                         />
                       </div>
-                      <div>
-                        <h2 className="font-extrabold text-xl text-on-surface dark:text-white">
+                      <div className="min-w-0">
+                        <h2 className="font-extrabold text-xl text-on-surface dark:text-white truncate">
                           {isHi ? app.displayName.hi : app.displayName.en}
                         </h2>
                         <span
@@ -61,9 +75,9 @@ export function ApplicationPoliciesHubView() {
                           }`}
                         >
                           {isVerified ? (
-                            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           ) : (
-                            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                            <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           )}
                           {isVerified
                             ? isHi
@@ -75,6 +89,14 @@ export function ApplicationPoliciesHubView() {
                         </span>
                       </div>
                     </div>
+
+                    <PolicyDownloadDropdown
+                      app={app}
+                      source="application_policies_hub"
+                      variant="surface"
+                      onOpenAppDownload={(targetApp) => setDownloadApp(targetApp)}
+                      onOpenChange={(isOpen) => setOpenDropdownId(isOpen ? app.id : null)}
+                    />
                   </div>
 
                   <p className="text-sm text-on-surface-variant dark:text-[#CBD5E1] leading-relaxed">
@@ -139,6 +161,13 @@ export function ApplicationPoliciesHubView() {
           </div>
         </section>
       </div>
+
+      <AppDownloadModal
+        app={downloadApp}
+        open={Boolean(downloadApp)}
+        source="application_policies_hub"
+        onClose={() => setDownloadApp(null)}
+      />
     </div>
   );
 }
